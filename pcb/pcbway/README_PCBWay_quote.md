@@ -26,7 +26,7 @@ Design rule check on this board: 0 unconnected pads, 0 shorts, 0 clearance error
 | Layer order | Top, GND plane, signal, signal, power planes (battery bus and 3.3 V), bottom |
 | Material | FR-4, TG 150 or higher |
 | Thickness | 1.6 mm |
-| Min track / spacing | 0.15 / 0.15 mm (6 / 6 mil) |
+| Min track / spacing | 0.15 / 0.15 mm (6 / 6 mil). Only the tight spots are 0.15 mm: about a quarter of the signal track length. Every track is widened to 0.2 to 0.4 mm wherever spacing allows, and power runs on wider tracks and copper areas. |
 | Min hole size | 0.2 mm (thermal vias under the chips); signal vias are 0.25 mm and 0.3 mm |
 | Solder mask / silkscreen | Any (green / white is cheapest) |
 | Surface finish | ENIG (immersion gold) recommended because of the three QFN chips and USB-C; lead-free HASL is the cheaper alternative to price |
