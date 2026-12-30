@@ -14,6 +14,8 @@ struct MotionIn {
   uint8_t faults;       // currently latched fault bits
   int16_t maxFwd = 1000;  // travel-limit ceiling on positive output, 0..1000
   int16_t maxRev = 1000;  // travel-limit ceiling on negative output, 0..1000
+  int16_t localJog = 0;   // head buttons: -1000..1000, 0 = not jogging. Beats the remote.
+  bool localStop = false; // Stop from the head's Power button
 };
 
 struct Motion {
@@ -35,6 +37,16 @@ struct Motion {
       ramp = STOP_RAMP_MS;
       needNeutral = true;
       state = CE_STATE_FAULT;
+    } else if (in.localStop) {
+      ramp = STOP_RAMP_MS;
+      needNeutral = true;
+      state = CE_STATE_STOPPED;
+    } else if (in.localJog != 0) {
+      // Someone is at the head holding a button. That beats the remote and needs no link.
+      ramp = JOG_RAMP_MS;
+      needNeutral = true;  // the remote must go back to zero before it gets control again
+      want = clampf(in.localJog, -in.maxRev, in.maxFwd);
+      state = CE_STATE_RUN;
     } else if (!linked) {
       if (ramp > LINK_LOST_RAMP_MS) ramp = LINK_LOST_RAMP_MS;
       state = CE_STATE_NO_LINK;

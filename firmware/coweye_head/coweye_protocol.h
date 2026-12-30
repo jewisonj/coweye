@@ -3,12 +3,13 @@
 #pragma once
 #include <stdint.h>
 
-#define CE_MAGIC 0xCE03u  // protocol id + version; packets with another value are ignored
+#define CE_MAGIC 0xCE04u  // protocol id + version; packets with another value are ignored
 
 enum : uint8_t { CE_PKT_CMD = 1, CE_PKT_TLM = 2 };
 
 // Command flags (remote -> head)
 #define CE_CMD_STOP 0x01  // latched Stop: head ramps down quickly and ignores target
+#define CE_CMD_PAIR 0x02  // both remote buttons are being held: "pair with me"
 
 // Head states (head -> remote)
 enum : uint8_t {
@@ -36,6 +37,7 @@ enum : uint8_t {
 #define CE_TRV_AT_FWD 0x10    // held at the limit in the positive-output direction
 #define CE_TRV_AT_REV 0x20    // held at the limit in the negative-output direction
 #define CE_TRV_ACTIVE 0x40    // limits are being enforced right now
+#define CE_TRV_LOCAL 0x80     // the buttons on the head are in use (jog or Stop)
 #define CE_TRV_NO_POSITION (-32768)
 
 // Fault bits (head -> remote)
@@ -70,4 +72,5 @@ struct __attribute__((packed)) CeTlmPacket {
   uint8_t travel;      // CE_TRV_*
   int16_t travelPermille;  // 0 = negative-output end, 1000 = positive-output end, CE_TRV_NO_POSITION if unknown
   int16_t posTurns10;  // pulley position in tenths of a turn
+  uint8_t pairedMac[6]; // the remote this head is paired with, all zero if none
 };

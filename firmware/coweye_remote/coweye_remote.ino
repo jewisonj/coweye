@@ -89,6 +89,7 @@ static volatile uint32_t tlmAtMs = 0;
 static volatile bool tlmHave = false;
 static CeTlmPacket tlm = {};
 static volatile int8_t tlmRssi = 0;
+static uint8_t myMac[6] = {0};
 
 static BLECharacteristic *chSettings = nullptr;
 static BLECharacteristic *chStatus = nullptr;
@@ -175,6 +176,9 @@ static void onReceive(const esp_now_recv_info_t *info, const uint8_t *data, int 
   CeTlmPacket p;
   memcpy(&p, data, sizeof(p));
   if (p.magic != CE_MAGIC || p.type != CE_PKT_TLM || p.group != CE_GROUP_ID) return;
+  // A head that is paired with a different remote is not ours: ignore its status.
+  static const uint8_t none[6] = {0};
+  if (memcmp(p.pairedMac, none, 6) != 0 && memcmp(p.pairedMac, myMac, 6) != 0) return;
   portENTER_CRITICAL(&mux);
   tlm = p;
   tlmRssi = info->rx_ctrl ? info->rx_ctrl->rssi : 0;
@@ -228,6 +232,7 @@ void setup() {
   // ESP-NOW link to the head. Wi-Fi power save stays on, the chip needs it to share
   // its one radio with Bluetooth.
   WiFi.mode(WIFI_STA);
+  WiFi.macAddress(myMac);
   esp_wifi_set_channel(CE_WIFI_CHANNEL, WIFI_SECOND_CHAN_NONE);
   if (esp_now_init() != ESP_OK) {
     Serial.println("ESP-NOW init failed, restarting");
@@ -316,6 +321,16 @@ void loop() {
 
   control.step(in, settings, now);
 
+  // Both finger buttons held for 3 s = "pair with me". It only does anything while the
+  // head is in pairing mode (Left + Right held on the head). The flag stays stopped.
+  static uint32_t bothSince = 0;
+  if (in.btnL && in.btnR) {
+    if (!bothSince) bothSince = now ? now : 1;
+  } else {
+    bothSince = 0;
+  }
+  bool pairHeld = bothSince && (now - bothSince >= 3000);
+
   // Command to the head.
   if (now - lastSendMs >= SEND_INTERVAL_MS) {
     lastSendMs = now;
@@ -326,7 +341,7 @@ void loop() {
     p.seq = seq++;
     p.target = control.target;
     p.rampMs = settings.rampMs;
-    p.flags = control.stopLatched ? CE_CMD_STOP : 0;
+    p.flags = (control.stopLatched ? CE_CMD_STOP : 0) | (pairHeld ? CE_CMD_PAIR : 0);
     portENTER_CRITICAL(&mux);
     p.action = headAction;
     p.actionSeq = headActionSeq;

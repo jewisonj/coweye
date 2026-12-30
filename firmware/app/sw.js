@@ -1,6 +1,6 @@
 // CowEye Control service worker: keeps the app working with no signal at the arena.
 // Bump the version when index.html changes so phones pick up the new copy.
-const CACHE = 'coweye-v2';
+const CACHE = 'coweye-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

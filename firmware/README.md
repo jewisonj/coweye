@@ -30,6 +30,23 @@ off the pulley (see "First power-up").
   the head waits for a zero command before it will move.
 - **Faults:** a G2 fault, or estimated motor current above the cutout (20 A on the 24v13, 30 A on the 24v21) for 2 s, ramps the flag down. It clears after a
   second once the controls are back at zero.
+- **Buttons on the head (Left, Right, Power):**
+  - Hold **Left** or **Right** to jog the flag that way at 20 %, release to stop. This works with no remote
+    at all, and it beats the remote: while a head button is down the remote is ignored, and afterwards the
+    remote has to go back to zero before it gets control again.
+  - **Tap Power** to Stop. Any press shorter than 3 seconds counts. The flag stays stopped until the remote is
+    back at zero.
+  - **Hold Power for 3 seconds** to switch off. The flag ramps down, saves its position and the board goes to
+    sleep. Hold Power for 3 seconds again to switch on (the Power light blinks fast while you hold). Fitting
+    a battery switches it on by itself.
+  - **Hold Power, then press and release Left** (or Right) to set that travel end at the current spot.
+    Hold Power, press both, release: clears the limits. Once Left or Right has been pressed, that Power press
+    cannot switch the flag off, so there is no need to hurry.
+  - **Hold Left and Right together for 3 seconds** to start pairing (see "Pairing a remote").
+- **Lights in the buttons:** Left and Right light while the flag drives that way, blink fast when it is held
+  at that travel end, flash for a second when a limit is set or a remote is paired, and alternate during
+  pairing. Power is solid when a remote is connected, gives a short flash every 1.5 s when there is none,
+  blinks at a medium rate after a head Stop, and blinks fast on a fault or while switching off.
 - **Travel limits (needs the encoder):** teach a left end and a right end from the phone. The head then slows
   the flag as it nears an end and stops it a quarter turn short, whatever the speed or Soft Stop setting. Driving
   away from the end is always allowed. The limits and the position are kept through a power cycle.
@@ -60,6 +77,28 @@ amps reading off by a factor of two.
 | GPIO 4 | CS | Current sense, analog |
 | GND | GND | Logic ground, must be shared |
 | 5V | (from a 24 V to 5 V buck converter) | The G2 cannot power the DevKitC |
+
+### Head: buttons and their lights (optional)
+
+Three lighted momentary push buttons. Each has two switch wires and two lamp wires.
+
+| Button | Switch wire 1 | Switch wire 2 | Lamp + | Lamp - |
+|---|---|---|---|---|
+| Left | GPIO 10 | GND | GPIO 13 | GND |
+| Right | GPIO 11 | GND | GPIO 14 | GND |
+| Power | GPIO 12 | GND | GPIO 21 | GND |
+
+No resistors are needed on the switch wires. The lamps in "3 to 9 V" buttons have their resistor built in, so
+they can run straight from the pins at 3.3 V, at the dim end of their range. If they are too dim outdoors, or
+a lamp draws more than about 20 mA, switch each one from the 5 V rail with a small transistor instead (say
+so and the pins stay the same). With no buttons fitted the firmware behaves exactly as before.
+
+"Off" is a sleep, not a disconnect: the battery still feeds the 5 V converter and the board's own power LED,
+a few milliamps. Pull the battery for storage.
+
+Jog direction: Left is the same "left" as the remote's Left button before the app's "Swap left and right"
+option. If the head's Left button moves the flag right, set `DIR_INVERT 1` in the head's `config.h` (or swap
+the motor leads) and leave the app's swap option off, so head, remote and phone all agree.
 
 ### Head: MT6701 encoder module (optional)
 
@@ -156,7 +195,23 @@ Using it: switch the remote on, tap **Connect**, pick "CowEye Remote". The setti
 6. Watch the Motor amps reading. It is an estimate from the G2's CS pin and has not been checked against a
    meter. If it trips falsely, raise `OVERCURRENT_AMPS` or set `OVERCURRENT_ENABLE 0` in the head's config.
 
+## Pairing a remote
+
+Out of the box the head obeys any CowEye remote with the same group number, which is fine for one flag. To
+lock a head to one remote:
+
+1. On the head, hold **Left and Right together for 3 seconds**. The Left and Right lights alternate for
+   30 seconds.
+2. On the remote, hold **both finger buttons for 3 seconds**.
+3. Both lights on the head flash together: paired. The head now ignores every other remote, and remembers
+   this one through power cycles.
+
+Pairing again with a different remote replaces the old one. The flag does not move during pairing.
+
 ## Teaching the travel limits
+
+Limits can be taught from the phone (below) or with the buttons on the head: jog to the spot, hold Power, press
+and release Left or Right.
 
 1. Connect the app and open **Travel limits**. It should say "Encoder OK" and the turns number should change
    when you spin the pulley by hand. The head's serial monitor shows the same.
@@ -178,9 +233,8 @@ not, so after anyone has moved the flag by hand with the power off, check the en
 
 ## Known limits of this prototype
 
-- **No pairing.** Head and remote find each other by a shared group number (`CE_GROUP_ID`) and channel in
-  `config.h`. Any CowEye remote with the same number will drive the head, so give each flag its own number if
-  you build two. The head does stay with one remote while that remote is talking.
+- **Pairing is basic.** See "Pairing a remote". A head that has never been paired obeys any CowEye remote on
+  the same group number (`CE_GROUP_ID` in `config.h`) and channel.
 - **Bluetooth is open.** Anyone nearby with the app could connect to the remote. Fine on the bench, to be
   locked down for the product.
 - The remote's chip (C3 or S3) shares one radio between Bluetooth and ESP-NOW. That is a supported combination, but the status
@@ -193,5 +247,5 @@ not, so after anyone has moved the flag by hand with the power off, check the en
 
 - `coweye_head/config.h`, `coweye_remote/config.h`: pins, radio group, limits, default settings.
 - `coweye_protocol.h`: the radio packets. There is a copy in each sketch folder; keep them identical.
-- `coweye_head/motion.h`, `coweye_head/travel.h`, `coweye_remote/control_logic.h`: the behaviour rules, with no hardware code in them.
+- `coweye_head/motion.h`, `coweye_head/travel.h`, `coweye_head/head_buttons.h`, `coweye_remote/control_logic.h`: the behaviour rules, with no hardware code in them.
 - `tests/`: PC tests for those two files and a browser test for the app.

@@ -7,6 +7,8 @@
 //     Later than that, or after power-up: the remote must send zero before the flag moves.
 //   - Stop flag from the remote always wins and ramps down quickly.
 //   - Driver fault or sustained over-current: ramp down and wait for a zero command.
+//   - Buttons on the head (Left, Right, Power) jog the flag, stop it, switch it off and on,
+//     teach the travel limits and start pairing. See head_buttons.h for the rules.
 //   - Optional shaft encoder: taught travel limits. The flag slows and stops before each
 //     taught end. With no encoder the flag works the same, just without limits.
 //
@@ -18,10 +20,14 @@
 #include <esp_now.h>
 #include <Wire.h>
 #include <Preferences.h>
+#include <esp_sleep.h>
+#include <driver/rtc_io.h>
+#include <driver/gpio.h>
 #include "config.h"
 #include "coweye_protocol.h"
 #include "motion.h"
 #include "travel.h"
+#include "head_buttons.h"
 
 static const uint8_t BROADCAST[6] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
 static const uint32_t PWM_MAX = (1u << PWM_BITS) - 1;
@@ -38,6 +44,11 @@ static uint8_t rxMac[6] = {0};
 static volatile uint32_t rxCount = 0;
 static volatile uint8_t rxAction = 0, rxActionSeq = 0;
 static volatile bool rxNewSender = false;
+// Pairing. Once paired, only that remote is obeyed. Until then any remote in the group is.
+static volatile bool havePaired = false;
+static uint8_t pairedMac[6] = {0};
+static volatile bool pairingActive = false;
+static volatile bool pairedJustNow = false;
 
 static Motion motion;
 static uint8_t faults = 0;
@@ -46,6 +57,12 @@ static float csFiltMv = 0;
 static float currentA = 0;
 static float vbatFiltMv = 0;
 static uint16_t tlmSeq = 0;
+static HeadButtons headButtons;
+static bool localStop = false;      // Stop tapped on the head
+static bool shuttingDown = false;   // Power held: stop, then sleep
+static uint32_t pairingUntilMs = 0;
+static uint32_t flashUntilMs = 0;   // lights: confirmation flash
+static uint8_t flashMask = 0;       // bit0 left light, bit1 right light
 static Travel travel;
 static Preferences prefs;
 static int32_t savedPos = 0;
@@ -158,6 +175,17 @@ static void onReceive(const esp_now_recv_info_t *info, const uint8_t *data, int 
   if (p.magic != CE_MAGIC || p.type != CE_PKT_CMD || p.group != CE_GROUP_ID) return;
   uint32_t now = millis();
   portENTER_CRITICAL(&rxMux);
+  if (pairingActive && (p.flags & CE_CMD_PAIR)) {  // a remote is asking to pair while we are listening
+    memcpy(pairedMac, info->src_addr, 6);
+    havePaired = true;
+    pairingActive = false;
+    pairedJustNow = true;  // saved to flash from loop()
+    rxHave = false;        // start clean with the new remote
+  }
+  if (havePaired && memcmp(pairedMac, info->src_addr, 6) != 0) {
+    portEXIT_CRITICAL(&rxMux);
+    return;  // not our remote
+  }
   // Stay with one remote while it is talking. A second remote is only heard
   // once the first has been silent for longer than the link timeout.
   bool sameSender = memcmp(rxMac, info->src_addr, 6) == 0;
@@ -253,6 +281,105 @@ static void checkFaults(uint32_t now, bool neutralCmd) {
   }
 }
 
+// ---- Buttons, lights and power on the head --------------------------------------
+struct Debounce {
+  int pin;
+  uint8_t count = 0;
+  bool state = false;
+  void begin(int p) {
+    pin = p;
+    if (pin >= 0) pinMode(pin, INPUT_PULLUP);
+  }
+  bool update() {  // once per millisecond; pressed = pin pulled to GND
+    if (pin < 0) return false;
+    bool raw = digitalRead(pin) == LOW;
+    if (raw == state) count = 0;
+    else if (++count >= 8) { state = raw; count = 0; }
+    return state;
+  }
+};
+static Debounce btnLeft, btnRight, btnPower;
+
+static void light(int pin, bool on) {
+  if (pin >= 0) digitalWrite(pin, (on == (bool)LIGHT_ACTIVE_HIGH) ? HIGH : LOW);
+}
+static void lightsBegin() {
+  for (int pin : {PIN_LIGHT_LEFT, PIN_LIGHT_RIGHT, PIN_LIGHT_POWER}) {
+    if (pin >= 0) pinMode(pin, OUTPUT);
+    light(pin, false);
+  }
+}
+static void flashLights(uint8_t mask, uint32_t now) {
+  flashMask = mask;
+  flashUntilMs = now + 1200;
+}
+
+// What the three button lights show.
+static void updateLights(uint32_t now, bool linked) {
+  bool fast = (now / 125) & 1, slow = (now % 1500) < 150;
+  bool l, r, pw;
+  if (pairingActive) {                       // pairing: Left and Right alternate
+    l = (now / 250) & 1;
+    r = !l;
+  } else if (now < flashUntilMs) {           // limit set or cleared: quick flashes
+    l = (flashMask & 1) && fast;
+    r = (flashMask & 2) && fast;
+  } else {                                   // normal: lit while driving that way, blinking at the end of travel
+    // Negative output is "left" everywhere in this firmware (DIR_INVERT only flips the motor).
+    l = travel.atRev ? fast : motion.out < -1;
+    r = travel.atFwd ? fast : motion.out > 1;
+  }
+  if (faults || shuttingDown) pw = fast;     // Power: fast blink = fault or switching off
+  else if (localStop) pw = (now / 250) & 1;  //        medium blink = stopped from the head
+  else if (!linked) pw = slow;               //        short flash = on, no remote
+  else pw = true;                            //        solid = on, remote connected
+  light(PIN_LIGHT_LEFT, l);
+  light(PIN_LIGHT_RIGHT, r);
+  light(PIN_LIGHT_POWER, pw);
+}
+
+// Switch "off": the driver sleeps, the board goes into deep sleep and only the Power
+// button can wake it. The battery is still connected, so a little current still flows.
+static void powerDown() {
+  ledcWrite(PIN_PWM, 0);
+  digitalWrite(PIN_SLP, LOW);
+  gpio_hold_en((gpio_num_t)PIN_SLP);  // keep the driver asleep while the board sleeps
+  gpio_deep_sleep_hold_en();
+  light(PIN_LIGHT_LEFT, false);
+  light(PIN_LIGHT_RIGHT, false);
+  light(PIN_LIGHT_POWER, false);
+#if PIN_RGB_LED >= 0
+  rgbLedWrite(PIN_RGB_LED, 0, 0, 0);
+#endif
+  Serial.println("Power off (deep sleep). Hold Power to wake.");
+  Serial.flush();
+  // Wait for the button to be let go, or it would wake the board straight away.
+  uint32_t highSince = millis();
+  while (millis() - highSince < 100) {
+    if (digitalRead(PIN_BTN_HEAD_POWER) == LOW) highSince = millis();
+    delay(5);
+  }
+  rtc_gpio_pullup_en((gpio_num_t)PIN_BTN_HEAD_POWER);
+  rtc_gpio_pulldown_dis((gpio_num_t)PIN_BTN_HEAD_POWER);
+  esp_sleep_enable_ext0_wakeup((gpio_num_t)PIN_BTN_HEAD_POWER, 0);
+  esp_deep_sleep_start();
+}
+
+// After a wake-up by the Power button: only stay on if it is held long enough.
+static void confirmPowerOn() {
+  if (esp_sleep_get_wakeup_cause() != ESP_SLEEP_WAKEUP_EXT0) return;  // battery just fitted: on
+  uint32_t start = millis();
+  while (millis() - start < POWER_HOLD_MS) {
+    if (digitalRead(PIN_BTN_HEAD_POWER) == HIGH) {  // let go too early
+      delay(30);
+      if (digitalRead(PIN_BTN_HEAD_POWER) == HIGH) powerDown();
+    }
+    light(PIN_LIGHT_POWER, (millis() / 125) & 1);
+    delay(5);
+  }
+  light(PIN_LIGHT_POWER, true);
+}
+
 static void sendTelemetry(int8_t rssi) {
   CeTlmPacket t;
   t.magic = CE_MAGIC;
@@ -265,7 +392,10 @@ static void sendTelemetry(int8_t rssi) {
   t.currentDa = (int16_t)lroundf(currentA * 10);
   t.vbatMv = (uint16_t)vbatFiltMv;
   t.rssi = rssi;
-  t.travel = travel.flags();
+  t.travel = travel.flags() | ((localStop || headButtons.pL || headButtons.pR) ? CE_TRV_LOCAL : 0);
+  portENTER_CRITICAL(&rxMux);
+  memcpy(t.pairedMac, pairedMac, 6);
+  portEXIT_CRITICAL(&rxMux);
   t.travelPermille = travel.permille();
   long turns10 = lroundf(travel.pos * 10.0f / TRV_COUNTS_PER_TURN);
   t.posTurns10 = (int16_t)(turns10 > 32767 ? 32767 : (turns10 < -32767 ? -32767 : turns10));
@@ -274,6 +404,8 @@ static void sendTelemetry(int8_t rssi) {
 
 void setup() {
   // Motor off before anything else.
+  gpio_deep_sleep_hold_dis();
+  gpio_hold_dis((gpio_num_t)PIN_SLP);
   pinMode(PIN_SLP, OUTPUT);
   digitalWrite(PIN_SLP, LOW);
   pinMode(PIN_DIR, OUTPUT);
@@ -284,7 +416,15 @@ void setup() {
   pinMode(PIN_FLT, INPUT_PULLUP);
 #endif
 
+  btnLeft.begin(PIN_BTN_HEAD_LEFT);
+  btnRight.begin(PIN_BTN_HEAD_RIGHT);
+  btnPower.begin(PIN_BTN_HEAD_POWER);
+  rtc_gpio_deinit((gpio_num_t)PIN_BTN_HEAD_POWER);  // back to a normal pin after a wake-up
+  pinMode(PIN_BTN_HEAD_POWER, INPUT_PULLUP);
+  lightsBegin();
+
   Serial.begin(115200);
+  confirmPowerOn();  // returns only if the board should really be on
   delay(200);
   Serial.println("\nCowEye head starting");
 
@@ -293,6 +433,10 @@ void setup() {
   Wire.setTimeOut(4);
 #endif
   loadTravel();
+  if (prefs.getBytesLength("pairMac") == 6) {
+    prefs.getBytes("pairMac", pairedMac, 6);
+    havePaired = true;
+  }
   Serial.printf("Driver G2 %d. Encoder %s. Limits %s%s\n", DRIVER_MODEL, travel.present ? "found" : "not found",
                 travel.bothSet() ? "taught" : "not taught", travel.bothSet() && !travel.trusted ? " (position lost)" : "");
 
@@ -314,6 +458,8 @@ void setup() {
   Serial.print("Head MAC ");
   Serial.println(WiFi.macAddress());
   Serial.printf("Group %08lX, channel %d\n", (unsigned long)CE_GROUP_ID, CE_WIFI_CHANNEL);
+  if (havePaired) Serial.printf("Paired remote %02X:%02X:%02X:%02X:%02X:%02X\n", pairedMac[0], pairedMac[1], pairedMac[2], pairedMac[3], pairedMac[4], pairedMac[5]);
+  else Serial.println("Not paired: obeying any remote in this group");
 
   digitalWrite(PIN_SLP, HIGH);  // wake the driver, output still zero
   delay(20);
@@ -366,6 +512,36 @@ void loop() {
   checkFaults(now, linked && in.target == 0);
   in.faults = faults;
 
+  // Buttons on the head.
+  HeadButtonsOut hb = headButtons.step(btnLeft.update(), btnRight.update(), btnPower.update(), now);
+  if (hb.stopTap) localStop = true;
+  if (hb.jog != 0 && !headButtons.pP) localStop = false;  // a fresh jog press clears a head Stop
+  // A head Stop holds until the motor is at rest and the remote is back at zero (or absent).
+  if (localStop && hb.jog == 0 && motion.out == 0 && (!linked || in.target == 0)) localStop = false;
+  // Left is negative output, like the remote, before DIR_INVERT is applied at the motor.
+  if (hb.setLeft) { runAction(CE_ACT_SET_LIMIT_A); flashLights(1, now); }
+  if (hb.setRight) { runAction(CE_ACT_SET_LIMIT_B); flashLights(2, now); }
+  if (hb.clearLimits) { runAction(CE_ACT_CLEAR_LIMITS); flashLights(3, now); }
+  if (hb.pair) {
+    pairingUntilMs = now + PAIR_WINDOW_MS;
+    pairingActive = true;
+    Serial.println("Pairing: hold both buttons on the remote for 3 seconds");
+  }
+  if (pairingActive && (int32_t)(now - pairingUntilMs) > 0) pairingActive = false;
+  if (pairedJustNow) {
+    pairedJustNow = false;
+    uint8_t mac[6];
+    portENTER_CRITICAL(&rxMux);
+    memcpy(mac, pairedMac, 6);
+    portEXIT_CRITICAL(&rxMux);
+    prefs.putBytes("pairMac", mac, 6);
+    flashLights(3, now);
+    Serial.printf("Paired with remote %02X:%02X:%02X:%02X:%02X:%02X\n", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+  }
+  if (hb.powerOff) shuttingDown = true;
+  in.localStop = localStop || shuttingDown;
+  in.localJog = shuttingDown ? 0 : hb.jog * JOG_PERMILLE;
+
   // Actions from the remote (teach or clear the travel limits). An action runs once, when
   // its sequence number changes. The first packet from a remote only sets the baseline.
   static uint8_t lastActionSeq = 0;
@@ -396,7 +572,14 @@ void loop() {
   motion.step(in, dtMs);
   setMotor(motion.out);
   setLed(motion.state, now);
+  updateLights(now, linked);
   trackPosition(now);
+
+  // Power held: once the motor has stopped, save the position and go to sleep.
+  if (shuttingDown && motion.out == 0 && fabsf(travel.vel) < 0.2f * TRV_COUNTS_PER_TURN) {
+    if (travel.present && travel.trusted) savePosition();
+    powerDown();
+  }
 
   if (now - lastTlmMs >= 100) {
     lastTlmMs = now;

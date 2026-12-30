@@ -22,6 +22,23 @@
 // Set to -1 to turn the light off.
 #define PIN_RGB_LED 48
 
+// ---- Buttons and lights on the head -------------------------------------------
+// Three momentary buttons, each from its pin to GND. Nothing needs changing here if
+// they are not fitted: an unconnected button pin reads as "not pressed".
+#define PIN_BTN_HEAD_LEFT 10
+#define PIN_BTN_HEAD_RIGHT 11
+#define PIN_BTN_HEAD_POWER 12   // must be GPIO 0..21 so it can wake the board from sleep
+// The lamp inside each button: pin -> lamp + ... lamp - -> GND. -1 if not fitted.
+#define PIN_LIGHT_LEFT 13
+#define PIN_LIGHT_RIGHT 14
+#define PIN_LIGHT_POWER 21
+#define LIGHT_ACTIVE_HIGH 1     // 0 if the lamps are wired from 3V3 to the pin instead
+#define POWER_HOLD_MS 3000      // hold Power this long to switch on or off
+#define PAIR_HOLD_MS 3000       // hold Left + Right this long to start pairing
+#define PAIR_WINDOW_MS 30000    // pairing mode lasts this long
+#define JOG_PERMILLE 200        // head-button jog speed (20 %)
+#define JOG_RAMP_MS 400         // ramp used while jogging from the head
+
 // ---- Motor output ------------------------------------------------------------
 #define PWM_FREQ_HZ 20000
 #define PWM_BITS 10
