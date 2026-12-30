@@ -14,7 +14,7 @@ not yet on hardware, and the board is a rev A draft that has not been ordered.
 | `firmware/` | Arduino sketches for the prototype. `coweye_head/` runs on the ESP32-S3 at the motor, `coweye_remote/` on the wrist remote, and `tests/` are PC tests of the control logic. Start with `firmware/README.md`. |
 | `firmware/app/` | CowEye Control, the phone app (a single web page that talks Bluetooth to the remote). |
 | `pcb/` | The head control board, rev A draft. `kicad/` is the KiCad project, `generator/` the Python scripts that produced it, `images/` renders, plus the schematic PDF, parts list (`coweye_head_bom.csv`) and the rule-check reports. |
-| `head-cad/` | The control head enclosure that sits on the motor end cap. `v4/` is the current version and matches the rev A board; `v1/`, `v3/` and the files at the top level are earlier versions kept for reference. Each has STEP and STL files and the CadQuery script that made them. |
+| `head-cad/` | The control head enclosure that sits on the motor end cap. `v4/` is the current version and matches the rev A board; `v0/`, `v1/` and `v3/` are earlier versions kept for reference. `head_preview.png` at the top level shows the current version. Each has STEP and STL files and the CadQuery script that made them. |
 | `motor-cad/` | A model of the MY1016-style 24 V scooter motor used for the prototype, with its sprocket. |
 | `flag-spec/` | Drawings that go with the product spec. |
 
