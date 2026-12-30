@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1143" width="640" height="1143" role="img" aria-label="3. Charging: charger, BMS, balancer">
+<style>
+        .bg{fill:#fbfaf6}
+        .ttl{font:700 22px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#1b1f24}
+        .part{fill:#fff;stroke:#1b1f24;stroke-width:2}
+        .pt{font:700 16px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif}
+        .ps{font:500 12.5px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;opacity:.92}
+        .pin{font:700 19px 'IBM Plex Mono','DejaVu Sans Mono',monospace;fill:#1b1f24}
+        .pin.nc{fill:#9aa3ad;font-weight:500}
+        .term{fill:#e9edf1;stroke:#1b1f24;stroke-width:2}
+        .term.nc{stroke:#9aa3ad;fill:#fff}
+        .wire{fill:none;stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round}
+        .case{fill:none;stroke:#fbfaf6;stroke-width:10;stroke-linejoin:round}
+        .tag{font:700 13px 'IBM Plex Mono','DejaVu Sans Mono',monospace;fill:#1b1f24}
+        .pill{font:700 14px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#1b1f24}
+        .note{font:500 14px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#4b5560}
+        </style>
+<rect class="bg" width="640" height="1143"/>
+<text x="14" y="34" class="ttl">3. Charging: charger, BMS, balancer</text>
+<path d="M214,120 L426,120" class="case"/>
+<path d="M214,120 L426,120" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="120" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="125" text-anchor="middle" class="tag">C1</text>
+<rect x="292.2" y="106" width="91.6" height="28" rx="6" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="338.0" y="125" text-anchor="middle" class="pill">3 A fuse</text>
+<path d="M214,162 L426,162" class="case"/>
+<path d="M214,162 L426,162" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="162" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="167" text-anchor="middle" class="tag">C2</text>
+<path d="M214,271.20000000000005 L426,271.20000000000005" class="case"/>
+<path d="M214,271.20000000000005 L426,271.20000000000005" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="271.20000000000005" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="276.20000000000005" text-anchor="middle" class="tag">C3</text>
+<rect x="292.2" y="257.20000000000005" width="91.6" height="28" rx="6" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="338.0" y="276.20000000000005" text-anchor="middle" class="pill">5 A fuse</text>
+<path d="M214,313.2 L300,313.2 L300,374.1 L426,374.1" class="case"/>
+<path d="M214,313.2 L300,313.2 L300,374.1 L426,374.1" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="313.2" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="318.2" text-anchor="middle" class="tag">C4</text>
+<path d="M214,523.2 L426,523.2" class="case"/>
+<path d="M214,523.2 L426,523.2" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="523.2" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="528.2" text-anchor="middle" class="tag">C5</text>
+<path d="M214,565.2 L426,565.2" class="case"/>
+<path d="M214,565.2 L426,565.2" stroke="#8a5a2b" class="wire"/>
+<circle cx="244" cy="565.2" r="14" fill="#fff" stroke="#8a5a2b" stroke-width="2.5"/>
+<text x="244" y="570.2" text-anchor="middle" class="tag">C6</text>
+<path d="M214,607.2 L426,607.2" class="case"/>
+<path d="M214,607.2 L426,607.2" stroke="#e8820c" class="wire"/>
+<circle cx="244" cy="607.2" r="14" fill="#fff" stroke="#e8820c" stroke-width="2.5"/>
+<text x="244" y="612.2" text-anchor="middle" class="tag">C7</text>
+<path d="M214,649.1999999999999 L426,649.1999999999999" class="case"/>
+<path d="M214,649.1999999999999 L426,649.1999999999999" stroke="#c9a400" class="wire"/>
+<circle cx="244" cy="649.1999999999999" r="14" fill="#fff" stroke="#c9a400" stroke-width="2.5"/>
+<text x="244" y="654.1999999999999" text-anchor="middle" class="tag">C8</text>
+<path d="M214,691.1999999999999 L426,691.1999999999999" class="case"/>
+<path d="M214,691.1999999999999 L426,691.1999999999999" stroke="#1f9d4d" class="wire"/>
+<circle cx="244" cy="691.1999999999999" r="14" fill="#fff" stroke="#1f9d4d" stroke-width="2.5"/>
+<text x="244" y="696.1999999999999" text-anchor="middle" class="tag">C9</text>
+<path d="M214,733.1999999999999 L426,733.1999999999999" class="case"/>
+<path d="M214,733.1999999999999 L426,733.1999999999999" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="733.1999999999999" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="738.1999999999999" text-anchor="middle" class="tag">C10</text>
+<path d="M214,842.4 L426,842.4" class="case"/>
+<path d="M214,842.4 L426,842.4" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="842.4" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="847.4" text-anchor="middle" class="tag">C11</text>
+<path d="M214,884.4 L426,884.4" class="case"/>
+<path d="M214,884.4 L426,884.4" stroke="#8a5a2b" class="wire"/>
+<circle cx="244" cy="884.4" r="14" fill="#fff" stroke="#8a5a2b" stroke-width="2.5"/>
+<text x="244" y="889.4" text-anchor="middle" class="tag">C12</text>
+<path d="M214,926.4 L426,926.4" class="case"/>
+<path d="M214,926.4 L426,926.4" stroke="#e8820c" class="wire"/>
+<circle cx="244" cy="926.4" r="14" fill="#fff" stroke="#e8820c" stroke-width="2.5"/>
+<text x="244" y="931.4" text-anchor="middle" class="tag">C13</text>
+<path d="M214,968.4 L426,968.4" class="case"/>
+<path d="M214,968.4 L426,968.4" stroke="#c9a400" class="wire"/>
+<circle cx="244" cy="968.4" r="14" fill="#fff" stroke="#c9a400" stroke-width="2.5"/>
+<text x="244" y="973.4" text-anchor="middle" class="tag">C14</text>
+<path d="M214,1010.4 L426,1010.4" class="case"/>
+<path d="M214,1010.4 L426,1010.4" stroke="#1f9d4d" class="wire"/>
+<circle cx="244" cy="1010.4" r="14" fill="#fff" stroke="#1f9d4d" stroke-width="2.5"/>
+<text x="244" y="1015.4" text-anchor="middle" class="tag">C15</text>
+<path d="M214,1052.4 L426,1052.4" class="case"/>
+<path d="M214,1052.4 L426,1052.4" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="1052.4" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="1057.4" text-anchor="middle" class="tag">C16</text>
+<rect x="14" y="49.0" width="200" height="140" rx="8" class="part"/>
+<path d="M14,57.0 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#4a5560"/>
+<text x="24" y="70.0" class="pt" fill="#fff">M12 2-pin socket</text>
+<text x="24" y="87.0" class="ps" fill="#fff">solar panel or 24 V adapter</text>
+<rect x="207" y="113" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="126.5" text-anchor="end" class="pin">+</text>
+<rect x="207" y="155" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="168.5" text-anchor="end" class="pin">-</text>
+<rect x="426" y="49.0" width="200" height="140" rx="8" class="part"/>
+<path d="M426,57.0 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#0f8a96"/>
+<text x="436" y="70.0" class="pt" fill="#fff">ZK-4KX charger</text>
+<text x="436" y="87.0" class="ps" fill="#fff">input side</text>
+<rect x="419" y="113" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="126.5" text-anchor="start" class="pin">IN+</text>
+<rect x="419" y="155" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="168.5" text-anchor="start" class="pin">IN-</text>
+<rect x="14" y="200.20000000000005" width="200" height="140" rx="8" class="part"/>
+<path d="M14,208.20000000000005 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#0f8a96"/>
+<text x="24" y="221.20000000000005" class="pt" fill="#fff">ZK-4KX charger</text>
+<text x="24" y="238.20000000000005" class="ps" fill="#fff">output side, set 20.2 V</text>
+<rect x="207" y="264.20000000000005" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="277.70000000000005" text-anchor="end" class="pin">OUT+</text>
+<rect x="207" y="306.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="319.7" text-anchor="end" class="pin">OUT-</text>
+<rect x="426" y="200.20000000000005" width="200" height="98" rx="8" class="part"/>
+<path d="M426,208.20000000000005 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#f2c200"/>
+<text x="436" y="221.20000000000005" class="pt" fill="#1b1f24">DeWalt pack</text>
+<text x="436" y="238.20000000000005" class="ps" fill="#1b1f24">contact block</text>
+<rect x="419" y="264.20000000000005" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="277.70000000000005" text-anchor="start" class="pin">B+</text>
+<rect x="426" y="303.1" width="200" height="98" rx="8" class="part"/>
+<path d="M426,311.1 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#b03a5b"/>
+<text x="436" y="324.1" class="pt" fill="#fff">5S BMS (HXYP)</text>
+<text x="436" y="341.1" class="ps" fill="#fff">big pad</text>
+<rect x="419" y="367.1" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="380.6" text-anchor="start" class="pin">P-</text>
+<rect x="14" y="452.20000000000005" width="200" height="308" rx="8" class="part"/>
+<path d="M14,460.20000000000005 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#f2c200"/>
+<text x="24" y="473.20000000000005" class="pt" fill="#1b1f24">DeWalt pack</text>
+<text x="24" y="490.20000000000005" class="ps" fill="#1b1f24">volts measured to B-</text>
+<rect x="207" y="516.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="529.7" text-anchor="end" class="pin">B-</text>
+<rect x="207" y="558.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="571.7" text-anchor="end" class="pin">C1  ~4 V</text>
+<rect x="207" y="600.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="613.7" text-anchor="end" class="pin">C2  ~8 V</text>
+<rect x="207" y="642.1999999999999" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="655.6999999999999" text-anchor="end" class="pin">C3  ~12 V</text>
+<rect x="207" y="684.1999999999999" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="697.6999999999999" text-anchor="end" class="pin">C4  ~16 V</text>
+<rect x="207" y="726.1999999999999" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="739.6999999999999" text-anchor="end" class="pin">B+  ~20 V</text>
+<rect x="426" y="452.20000000000005" width="200" height="308" rx="8" class="part"/>
+<path d="M426,460.20000000000005 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#b03a5b"/>
+<text x="436" y="473.20000000000005" class="pt" fill="#fff">5S BMS (HXYP)</text>
+<text x="436" y="490.20000000000005" class="ps" fill="#fff">B- pad and balance plug</text>
+<rect x="419" y="516.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="529.7" text-anchor="start" class="pin">B- big pad</text>
+<rect x="419" y="558.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="571.7" text-anchor="start" class="pin">B1</text>
+<rect x="419" y="600.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="613.7" text-anchor="start" class="pin">B2</text>
+<rect x="419" y="642.1999999999999" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="655.6999999999999" text-anchor="start" class="pin">B3</text>
+<rect x="419" y="684.1999999999999" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="697.6999999999999" text-anchor="start" class="pin">B4</text>
+<rect x="419" y="726.1999999999999" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="739.6999999999999" text-anchor="start" class="pin">B+ / B5</text>
+<rect x="14" y="771.4" width="200" height="308" rx="8" class="part"/>
+<path d="M14,779.4 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#f2c200"/>
+<text x="24" y="792.4" class="pt" fill="#1b1f24">DeWalt pack</text>
+<text x="24" y="809.4" class="ps" fill="#1b1f24">same contacts again</text>
+<rect x="207" y="835.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="848.9" text-anchor="end" class="pin">B-</text>
+<rect x="207" y="877.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="890.9" text-anchor="end" class="pin">C1  ~4 V</text>
+<rect x="207" y="919.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="932.9" text-anchor="end" class="pin">C2  ~8 V</text>
+<rect x="207" y="961.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="974.9" text-anchor="end" class="pin">C3  ~12 V</text>
+<rect x="207" y="1003.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="1016.9" text-anchor="end" class="pin">C4  ~16 V</text>
+<rect x="207" y="1045.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="1058.9" text-anchor="end" class="pin">B+  ~20 V</text>
+<rect x="426" y="771.4" width="200" height="350" rx="8" class="part"/>
+<path d="M426,779.4 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#c2571a"/>
+<text x="436" y="792.4" class="pt" fill="#fff">5S active balancer</text>
+<text x="436" y="809.4" class="ps" fill="#fff">QINIZX, plug in LAST</text>
+<rect x="419" y="835.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="848.9" text-anchor="start" class="pin">B-</text>
+<rect x="419" y="877.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="890.9" text-anchor="start" class="pin">B1+</text>
+<rect x="419" y="919.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="932.9" text-anchor="start" class="pin">B2+</text>
+<rect x="419" y="961.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="974.9" text-anchor="start" class="pin">B3+</text>
+<rect x="419" y="1003.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="1016.9" text-anchor="start" class="pin">B4+</text>
+<rect x="419" y="1045.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="1058.9" text-anchor="start" class="pin">B5+</text>
+<rect x="419" y="1087.4" width="14" height="14" rx="2" class="term nc"/>
+<text x="442" y="1100.9" text-anchor="start" class="pin nc">B6+</text>
+</svg>

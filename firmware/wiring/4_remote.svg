@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 523" width="640" height="523" role="img" aria-label="4. Remote: XIAO, buttons, LED, LiPo">
+<style>
+        .bg{fill:#fbfaf6}
+        .ttl{font:700 22px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#1b1f24}
+        .part{fill:#fff;stroke:#1b1f24;stroke-width:2}
+        .pt{font:700 16px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif}
+        .ps{font:500 12.5px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;opacity:.92}
+        .pin{font:700 19px 'IBM Plex Mono','DejaVu Sans Mono',monospace;fill:#1b1f24}
+        .pin.nc{fill:#9aa3ad;font-weight:500}
+        .term{fill:#e9edf1;stroke:#1b1f24;stroke-width:2}
+        .term.nc{stroke:#9aa3ad;fill:#fff}
+        .wire{fill:none;stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round}
+        .case{fill:none;stroke:#fbfaf6;stroke-width:10;stroke-linejoin:round}
+        .tag{font:700 13px 'IBM Plex Mono','DejaVu Sans Mono',monospace;fill:#1b1f24}
+        .pill{font:700 14px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#1b1f24}
+        .note{font:500 14px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#4b5560}
+        </style>
+<rect class="bg" width="640" height="523"/>
+<text x="14" y="34" class="ttl">4. Remote: XIAO, buttons, LED, LiPo</text>
+<path d="M214,120 L426,120" class="case"/>
+<path d="M214,120 L426,120" stroke="#2a6fdb" class="wire"/>
+<circle cx="244" cy="120" r="14" fill="#fff" stroke="#2a6fdb" stroke-width="2.5"/>
+<text x="244" y="125" text-anchor="middle" class="tag">R1</text>
+<path d="M214,162 L426,162" class="case"/>
+<path d="M214,162 L426,162" stroke="#1f9d4d" class="wire"/>
+<circle cx="244" cy="162" r="14" fill="#fff" stroke="#1f9d4d" stroke-width="2.5"/>
+<text x="244" y="167" text-anchor="middle" class="tag">R2</text>
+<path d="M214,204 L426,204" class="case"/>
+<path d="M214,204 L426,204" stroke="#e8820c" class="wire"/>
+<circle cx="244" cy="204" r="14" fill="#fff" stroke="#e8820c" stroke-width="2.5"/>
+<text x="244" y="209" text-anchor="middle" class="tag">R3</text>
+<path d="M214,246 L426,246" class="case"/>
+<path d="M214,246 L426,246" stroke="#c9a400" class="wire"/>
+<circle cx="244" cy="246" r="14" fill="#fff" stroke="#c9a400" stroke-width="2.5"/>
+<text x="244" y="251" text-anchor="middle" class="tag">R4</text>
+<rect x="296.8" y="232" width="82.39999999999999" height="28" rx="6" fill="#fff" stroke="#c9a400" stroke-width="2.5"/>
+<text x="338.0" y="251" text-anchor="middle" class="pill">330 ohm</text>
+<path d="M576,120 L610,120" class="case"/>
+<path d="M576,120 L610,120" stroke="#22262b" class="wire"/>
+<path d="M576,162 L610,162" class="case"/>
+<path d="M576,162 L610,162" stroke="#22262b" class="wire"/>
+<path d="M576,204 L610,204" class="case"/>
+<path d="M576,204 L610,204" stroke="#22262b" class="wire"/>
+<path d="M576,246 L610,246" class="case"/>
+<path d="M576,246 L610,246" stroke="#22262b" class="wire"/>
+<path d="M214,288 L610,288 L610,120" class="case"/>
+<path d="M214,288 L610,288 L610,120" stroke="#22262b" class="wire"/>
+<circle cx="610" cy="162" r="6.5" fill="#22262b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="610" cy="204" r="6.5" fill="#22262b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="610" cy="246" r="6.5" fill="#22262b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="244" cy="288" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="293" text-anchor="middle" class="tag">R5</text>
+<path d="M214,397.2 L426,397.2" class="case"/>
+<path d="M214,397.2 L426,397.2" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="397.2" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="402.2" text-anchor="middle" class="tag">R6</text>
+<rect x="273.8" y="383.2" width="128.39999999999998" height="28" rx="6" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="338.0" y="402.2" text-anchor="middle" class="pill">slide switch</text>
+<path d="M214,439.2 L426,439.2" class="case"/>
+<path d="M214,439.2 L426,439.2" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="439.2" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="444.2" text-anchor="middle" class="tag">R7</text>
+<rect x="14" y="49.0" width="200" height="266" rx="8" class="part"/>
+<path d="M14,57.0 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#2f5fa8"/>
+<text x="24" y="70.0" class="pt" fill="#fff">XIAO ESP32-C3</text>
+<text x="24" y="87.0" class="ps" fill="#fff">top side pins</text>
+<rect x="207" y="113" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="126.5" text-anchor="end" class="pin">D1</text>
+<rect x="207" y="155" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="168.5" text-anchor="end" class="pin">D2</text>
+<rect x="207" y="197" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="210.5" text-anchor="end" class="pin">D3</text>
+<rect x="207" y="239" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="252.5" text-anchor="end" class="pin">D10</text>
+<rect x="207" y="281" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="294.5" text-anchor="end" class="pin">GND</text>
+<rect x="426" y="103" width="150" height="34" rx="8" class="part"/><text x="501.0" y="126" text-anchor="middle" class="pt" fill="#1b1f24">Left button</text><rect x="419" y="113" width="14" height="14" rx="2" class="term"/><rect x="569" y="113" width="14" height="14" rx="2" class="term"/>
+<rect x="426" y="145" width="150" height="34" rx="8" class="part"/><text x="501.0" y="168" text-anchor="middle" class="pt" fill="#1b1f24">Right button</text><rect x="419" y="155" width="14" height="14" rx="2" class="term"/><rect x="569" y="155" width="14" height="14" rx="2" class="term"/>
+<rect x="426" y="187" width="150" height="34" rx="8" class="part"/><text x="501.0" y="210" text-anchor="middle" class="pt" fill="#1b1f24">Stop button</text><rect x="419" y="197" width="14" height="14" rx="2" class="term"/><rect x="569" y="197" width="14" height="14" rx="2" class="term"/>
+<rect x="426" y="229" width="150" height="34" rx="8" class="part"/><text x="501.0" y="252" text-anchor="middle" class="pt" fill="#1b1f24">LED</text><rect x="419" y="239" width="14" height="14" rx="2" class="term"/><rect x="569" y="239" width="14" height="14" rx="2" class="term"/>
+<text x="600" y="312" text-anchor="end" class="note">all four returns join the one GND pin</text>
+<rect x="14" y="326.2" width="200" height="140" rx="8" class="part"/>
+<path d="M14,334.2 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#2f5fa8"/>
+<text x="24" y="347.2" class="pt" fill="#fff">XIAO ESP32-C3</text>
+<text x="24" y="364.2" class="ps" fill="#fff">same board, pads underneath</text>
+<rect x="207" y="390.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="403.7" text-anchor="end" class="pin">BAT+</text>
+<rect x="207" y="432.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="445.7" text-anchor="end" class="pin">BAT-</text>
+<rect x="426" y="326.2" width="200" height="140" rx="8" class="part"/>
+<path d="M426,334.2 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#b03a5b"/>
+<text x="436" y="347.2" class="pt" fill="#fff">LiPo 3.7 V</text>
+<text x="436" y="364.2" class="ps" fill="#fff">1,000 mAh, check polarity</text>
+<rect x="419" y="390.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="403.7" text-anchor="start" class="pin">red +</text>
+<rect x="419" y="432.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="445.7" text-anchor="start" class="pin">black -</text>
+<text x="14" y="495.2" text-anchor="start" class="note">LED: long leg to the resistor, short leg to GND.</text>
+</svg>
