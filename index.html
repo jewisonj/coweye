@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>CowEye Control</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root {
+    --bg: #14110f; --panel: #221d19; --line: #3a322c; --text: #f3ece4; --dim: #a59a8e;
+    --green: #6fc27c; --amber: #e7a83a; --red: #e2574c; --blue: #6aa7e8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 16px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; overscroll-behavior: none;
+    user-select: none; -webkit-user-select: none; touch-action: manipulation;
+    padding: env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+  }
+  header { display: flex; align-items: center; gap: 10px; padding: 10px 0 8px; }
+  header h1 { font-size: 20px; margin: 0; flex: 1; letter-spacing: .3px; }
+  button { font: inherit; color: inherit; border: 0; border-radius: 10px; cursor: pointer; }
+  #connect { background: var(--blue); color: #08131f; font-weight: 600; padding: 10px 16px; }
+  #connect.on { background: var(--panel); color: var(--dim); border: 1px solid var(--line); }
+
+  #status {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px;
+  }
+  #status div { text-align: center; }
+  #status .k { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .5px; }
+  #status .v { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #banner { min-height: 22px; margin: 6px 2px 0; font-size: 14px; color: var(--amber); text-align: center; }
+  #banner.bad { color: var(--red); }
+  #banner.ok { color: var(--dim); }
+
+  .settings { margin-top: 4px; overflow-y: auto; flex: 0 1 auto; }
+  .row { padding: 8px 2px 2px; }
+  .row label { display: flex; justify-content: space-between; font-weight: 600; }
+  .row label span { color: var(--green); font-variant-numeric: tabular-nums; }
+  input[type=range] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 40px; margin: 2px 0 0;
+    background: transparent; touch-action: pan-y;
+  }
+  input[type=range]::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: var(--line); }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--green); margin-top: -10px; border: 3px solid var(--bg);
+  }
+  input[type=range]::-moz-range-track { height: 14px; border-radius: 7px; background: var(--line); }
+  input[type=range]::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; background: var(--green); border: 3px solid var(--bg); }
+  details { margin-top: 4px; border-top: 1px solid var(--line); }
+  summary { padding: 10px 2px; color: var(--dim); font-weight: 600; }
+  .check { display: flex; align-items: center; gap: 10px; padding: 8px 2px; }
+  .check input { width: 22px; height: 22px; accent-color: var(--green); }
+  .hint { color: var(--dim); font-size: 13px; padding: 0 2px 8px; }
+
+  .btnrow { display: flex; gap: 8px; padding: 4px 2px; }
+  .btnrow button { flex: 1; padding: 14px 6px; background: var(--panel); border: 1px solid var(--green); color: var(--green); font-weight: 700; }
+  .btnrow button.done { background: var(--green); color: #0c1a0e; }
+  button.plain { width: 100%; padding: 12px; margin: 6px 0; background: var(--panel); border: 1px solid var(--line); color: var(--dim); }
+  button.plain.arm { border-color: var(--red); color: var(--red); }
+  button:disabled { opacity: .4; }
+  #limSummary { font-weight: 400; margin-left: 6px; }
+  #posbar { position: relative; height: 10px; margin: 0 2px 6px; border-radius: 5px; background: var(--line); display: none; }
+  #posbar.on { display: block; }
+  #posdot { position: absolute; top: -3px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--amber); left: 50%; transition: left .2s linear; }
+  .spacer { flex: 1 1 8px; min-height: 8px; }
+  #stop {
+    width: 100%; padding: 16px; font-size: 22px; font-weight: 800; letter-spacing: 2px;
+    background: var(--red); color: #fff; margin-bottom: 10px;
+  }
+  #stop.latched { background: var(--amber); color: #201400; }
+
+  #drive { padding-bottom: 12px; }
+  #drive .cap { display: flex; justify-content: space-between; color: var(--dim); font-size: 13px; padding: 0 2px 4px; }
+  #drive .cap b { color: var(--text); font-size: 18px; font-variant-numeric: tabular-nums; }
+  #track {
+    position: relative; height: 30vh; min-height: 150px; max-height: 300px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    touch-action: none; overflow: hidden;
+  }
+  #track::before {  /* centre mark */
+    content: ""; position: absolute; left: 50%; top: 12%; bottom: 12%; width: 2px; margin-left: -1px; background: var(--line);
+  }
+  #fill { position: absolute; top: 0; bottom: 0; background: rgba(111, 194, 124, .18); }
+  #knob {
+    position: absolute; top: 6px; bottom: 6px; width: 64px; margin-left: -32px; left: 50%;
+    background: var(--green); border-radius: 12px; transition: left .12s ease-out;
+  }
+  #track.held #knob { transition: none; }
+  #track.off #knob { background: var(--dim); }
+  #track .side { position: absolute; top: 50%; transform: translateY(-50%); color: var(--line); font-size: 34px; font-weight: 800; pointer-events: none; }
+  #track .side.l { left: 14px; } #track .side.r { right: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CowEye Control</h1>
+  <button id="connect">Connect</button>
+</header>
+
+<div id="status">
+  <div><div class="k">Remote</div><div class="v" id="sRemote">off</div></div>
+  <div><div class="k">Flag</div><div class="v" id="sHead">--</div></div>
+  <div><div class="k">Output</div><div class="v" id="sOut">--</div></div>
+  <div><div class="k">Motor</div><div class="v" id="sAmps">--</div></div>
+</div>
+<div id="banner" class="ok"></div>
+
+<div class="settings">
+  <div class="row">
+    <label>Soft Stop <span id="vRamp"></span></label>
+    <input type="range" id="ramp" min="100" max="3000" step="50">
+  </div>
+  <div class="row">
+    <label>Max Speed <span id="vMax"></span></label>
+    <input type="range" id="max" min="5" max="100" step="1">
+  </div>
+  <details>
+    <summary>Finger buttons and options</summary>
+    <div class="row">
+      <label>Button slow speed <span id="vSlow"></span></label>
+      <input type="range" id="slow" min="5" max="100" step="1">
+    </div>
+    <div class="row">
+      <label>Button fast speed <span id="vFast"></span></label>
+      <input type="range" id="fast" min="5" max="100" step="1">
+    </div>
+    <div class="row">
+      <label>Double-press window <span id="vRepress"></span></label>
+      <input type="range" id="repress" min="100" max="600" step="10">
+    </div>
+    <label class="check"><input type="checkbox" id="dirSlow"> Start slow after a direction change</label>
+    <label class="check"><input type="checkbox" id="invert"> Swap left and right</label>
+    <div class="hint">Settings are stored in the remote, so the finger buttons use them with or without the phone.</div>
+  </details>
+  <details id="limits">
+    <summary>Travel limits <span id="limSummary"></span></summary>
+    <div class="hint" id="limText">Connect to the remote to see the encoder.</div>
+    <div class="btnrow">
+      <button id="setA">Set LEFT end here</button>
+      <button id="setB">Set RIGHT end here</button>
+    </div>
+    <button id="clearLim" class="plain">Clear limits</button>
+    <div class="hint">Drive the flag to where it should stop at each end and tap the matching button. Clear the limits first if the old ones are in the way.</div>
+  </details>
+</div>
+
+<div class="spacer"></div>
+<button id="stop">STOP</button>
+
+<div id="drive">
+  <div class="cap"><span>Left</span><b id="vDrive">0%</b><span>Right</span></div>
+  <div id="posbar"><div id="posdot"></div></div>
+  <div id="track" class="off">
+    <div id="fill"></div>
+    <span class="side l">&#9664;</span><span class="side r">&#9654;</span>
+    <div id="knob"></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const UUID = {
+  service:  'c0e7e000-5f0a-4c3b-9d2e-6b1f8a4d7e10',
+  control:  'c0e7e001-5f0a-4c3b-9d2e-6b1f8a4d7e10',
+  settings: 'c0e7e002-5f0a-4c3b-9d2e-6b1f8a4d7e10',
+  status:   'c0e7e003-5f0a-4c3b-9d2e-6b1f8a4d7e10',
+  action:   'c0e7e004-5f0a-4c3b-9d2e-6b1f8a4d7e10',
+};
+const SEND_MS = 50;       // slider packets to the remote, 20 per second
+const DEAD_ZONE = 0.08;   // centre 8 % of travel counts as zero
+const HEAD_STATES = ['no link', 'ready', 'running', 'stopped', 'fault', 'centre first'];
+const $ = id => document.getElementById(id);
+
+// ---------- pure helpers (also used by the tests) ----------
+function sliderFromFraction(f) {             // f: -1..1 across the track -> -1000..1000
+  const a = Math.abs(f);
+  if (a <= DEAD_ZONE) return 0;
+  const v = Math.min(1, (a - DEAD_ZONE) / (1 - DEAD_ZONE));
+  return Math.round(Math.sign(f) * v * 1000);
+}
+function encodeControl(slider, stop, resume) {
+  const d = new DataView(new ArrayBuffer(3));
+  d.setInt16(0, slider, true);
+  d.setUint8(2, (stop ? 1 : 0) | (resume ? 2 : 0));
+  return d;
+}
+function encodeSettings(s) {
+  const d = new DataView(new ArrayBuffer(8));
+  d.setUint8(0, s.maxSpeedPct); d.setUint16(1, s.rampMs, true);
+  d.setUint8(3, s.slowPct); d.setUint8(4, s.fastPct);
+  d.setUint8(5, (s.dirSlow ? 1 : 0) | (s.invert ? 2 : 0));
+  d.setUint16(6, s.repressMs, true);
+  return d;
+}
+function decodeSettings(d) {
+  if (d.byteLength < 8) return null;
+  const f = d.getUint8(5);
+  return { maxSpeedPct: d.getUint8(0), rampMs: d.getUint16(1, true), slowPct: d.getUint8(3),
+           fastPct: d.getUint8(4), dirSlow: !!(f & 1), invert: !!(f & 2), repressMs: d.getUint16(6, true) };
+}
+function decodeStatus(d) {
+  if (d.byteLength < 14) return null;
+  const f = d.getUint8(1);
+  const tv = d.byteLength >= 19 ? d.getUint8(14) : 0;
+  return { encoder: !!(tv & 1), posTrusted: !!(tv & 2), limitA: !!(tv & 4), limitB: !!(tv & 8),
+           atFwd: !!(tv & 16), atRev: !!(tv & 32), limitsActive: !!(tv & 64),
+           travel: d.byteLength >= 19 && d.getInt16(15, true) !== -32768 ? d.getInt16(15, true) / 1000 : null,
+           turns: d.byteLength >= 19 ? d.getInt16(17, true) / 10 : 0,
+           headLinked: !!(f & 1), stopLatched: !!(f & 2), fast: !!(f & 4), btnL: !!(f & 8), btnR: !!(f & 16),
+           phoneDriving: !!(f & 32), phoneLocked: !!(f & 64),
+           headState: d.getUint8(2), headFaults: d.getUint8(3), output: d.getInt16(4, true),
+           amps: d.getInt16(6, true) / 10, volts: d.getUint16(8, true) / 1000,
+           rssiAtHead: d.getInt8(10), rssiAtRemote: d.getInt8(11), target: d.getInt16(12, true) };
+}
+
+// ---------- state ----------
+let link = null;            // { control, settings, status, device } once connected
+let wantConnected = false;
+let busy = false;           // one Bluetooth operation at a time
+let slider = 0;             // -1000..1000
+let stopReq = 0, resumeReq = 0;   // timestamps until which the flag is sent
+let lastStatus = null, lastStatusAt = 0;
+let settings = { maxSpeedPct: 50, rampMs: 600, slowPct: 25, fastPct: 50, dirSlow: false, invert: false, repressMs: 250 };
+let settingsTimer = null, settingsDirty = false;
+let wakeLock = null;
+
+// ---------- settings UI ----------
+function showSettings() {
+  $('ramp').value = settings.rampMs; $('max').value = settings.maxSpeedPct;
+  $('slow').value = settings.slowPct; $('fast').value = settings.fastPct; $('repress').value = settings.repressMs;
+  $('dirSlow').checked = settings.dirSlow; $('invert').checked = settings.invert;
+  showSettingLabels();
+}
+function showSettingLabels() {
+  $('vRamp').textContent = (settings.rampMs / 1000).toFixed(2) + ' s';
+  $('vMax').textContent = settings.maxSpeedPct + '%';
+  $('vSlow').textContent = settings.slowPct + '%';
+  $('vFast').textContent = settings.fastPct + '%';
+  $('vRepress').textContent = settings.repressMs + ' ms';
+}
+function readSettingsUi() {
+  settings = { rampMs: +$('ramp').value, maxSpeedPct: +$('max').value, slowPct: +$('slow').value,
+               fastPct: +$('fast').value, repressMs: +$('repress').value,
+               dirSlow: $('dirSlow').checked, invert: $('invert').checked };
+  showSettingLabels();
+  try { localStorage.setItem('coweye-settings', JSON.stringify(settings)); } catch (e) {}
+  settingsDirty = true;
+  clearTimeout(settingsTimer);
+  settingsTimer = setTimeout(pushSettings, 200);
+}
+async function pushSettings() {
+  if (!link || !settingsDirty) return;
+  if (busy) { settingsTimer = setTimeout(pushSettings, 60); return; }
+  busy = true; settingsDirty = false;
+  try { await link.settings.writeValueWithResponse(encodeSettings(settings)); }
+  catch (e) { settingsDirty = true; console.warn('settings write failed', e); }
+  busy = false;
+}
+for (const id of ['ramp', 'max', 'slow', 'fast', 'repress', 'dirSlow', 'invert']) $(id).addEventListener('input', readSettingsUi);
+
+// ---------- drive slider (springs back to centre) ----------
+const track = $('track'), knob = $('knob'), fill = $('fill');
+let dragId = null;
+function setSlider(v, frac) {
+  slider = v;
+  const pct = 50 + (frac || 0) * 50;
+  knob.style.left = pct + '%';
+  fill.style.left = Math.min(50, pct) + '%'; fill.style.width = Math.abs(pct - 50) + '%';
+  $('vDrive').textContent = Math.round(Math.abs(v) / 1000 * settings.maxSpeedPct) + '%' + (v < 0 ? ' L' : v > 0 ? ' R' : '');
+}
+function dragTo(ev) {
+  const r = track.getBoundingClientRect();
+  const half = r.width / 2 - 32;                       // knob centre travel
+  const f = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / half));
+  setSlider(sliderFromFraction(f), f * half / (r.width / 2));
+}
+function release() {
+  dragId = null; track.classList.remove('held'); setSlider(0, 0);
+}
+track.addEventListener('pointerdown', ev => {
+  if (dragId !== null) return;
+  dragId = ev.pointerId; track.setPointerCapture(ev.pointerId); track.classList.add('held'); dragTo(ev); ev.preventDefault();
+});
+track.addEventListener('pointermove', ev => { if (ev.pointerId === dragId) dragTo(ev); });
+for (const t of ['pointerup', 'pointercancel', 'lostpointercapture'])
+  track.addEventListener(t, ev => { if (ev.pointerId === dragId) release(); });
+window.addEventListener('blur', release);
+document.addEventListener('visibilitychange', () => { if (document.hidden) release(); else keepAwake(); });
+track.addEventListener('contextmenu', ev => ev.preventDefault());
+
+// ---------- Stop ----------
+$('stop').addEventListener('click', () => {
+  const latched = lastStatus && lastStatus.stopLatched;
+  if (latched) { resumeReq = Date.now() + 1500; stopReq = 0; }
+  else { stopReq = Date.now() + 1500; resumeReq = 0; }
+  release();
+});
+
+// ---------- travel limits ----------
+async function sendAction(code, tries) {
+  if (!link || !link.action) return;
+  if (busy) { if ((tries || 0) < 40) setTimeout(() => sendAction(code, (tries || 0) + 1), 50); return; }
+  busy = true;
+  try { await link.action.writeValueWithResponse(new Uint8Array([code])); }
+  catch (e) { banner('Could not send that to the remote. Try again.', 'bad'); }
+  busy = false;
+}
+$('setA').addEventListener('click', () => sendAction(1));
+$('setB').addEventListener('click', () => sendAction(2));
+let clearArmed = 0;
+$('clearLim').addEventListener('click', () => {
+  if (Date.now() < clearArmed) { clearArmed = 0; sendAction(3); }
+  else { clearArmed = Date.now() + 3000; setTimeout(renderLimits, 3100); }
+  renderLimits();
+});
+function renderLimits() {
+  const s = lastStatus, ok = !!(link && link.action && s && s.headLinked);
+  const both = ok && s.limitA && s.limitB;
+  $('setA').disabled = $('setB').disabled = !ok || !s.encoder;
+  $('clearLim').disabled = !ok || !(s.limitA || s.limitB);
+  $('setA').classList.toggle('done', ok && s.limitA); $('setB').classList.toggle('done', ok && s.limitB);
+  const armed = Date.now() < clearArmed;
+  $('clearLim').textContent = armed ? 'Tap again to clear' : 'Clear limits'; $('clearLim').classList.toggle('arm', armed);
+  let text, sum = '';
+  if (!ok) text = link ? 'Waiting for the flag.' : 'Connect to the remote to see the encoder.';
+  else if (!s.encoder) { text = both ? 'Encoder not answering. Limits are taught but cannot be used, so speed is capped. Check the encoder wiring, or clear the limits.' : 'No encoder found. The flag runs without travel limits.'; sum = both ? 'LOST' : 'no encoder'; }
+  else if (both && !s.limitsActive) { text = 'The flag lost track of its position, so speed is capped. Teach both ends again, or clear the limits.'; sum = 'LOST'; }
+  else if (both) { text = 'Limits are on. Position ' + s.turns.toFixed(1) + ' turns.'; sum = 'on'; }
+  else if (s.limitA) { text = 'Left end set. Drive to the right end and set it.'; sum = 'half taught'; }
+  else if (s.limitB) { text = 'Right end set. Drive to the left end and set it.'; sum = 'half taught'; }
+  else { text = 'Encoder OK (' + s.turns.toFixed(1) + ' turns). No limits taught yet.'; sum = 'off'; }
+  $('limText').textContent = text; $('limSummary').textContent = sum ? '(' + sum + ')' : '';
+  $('limSummary').style.color = sum === 'LOST' ? 'var(--red)' : sum === 'on' ? 'var(--green)' : '';
+  const show = ok && s.travel !== null;
+  $('posbar').classList.toggle('on', show);
+  if (show) { const f = Math.max(0, Math.min(1, settings.invert ? 1 - s.travel : s.travel)); $('posdot').style.left = (f * 100) + '%'; }
+}
+
+// ---------- Bluetooth ----------
+async function connect() {
+  if (!navigator.bluetooth) { banner('This browser has no Web Bluetooth. Use Chrome on Android or on a PC.', 'bad'); return; }
+  try {
+    banner('Pick "CowEye Remote" in the list...', 'ok');
+    const device = await navigator.bluetooth.requestDevice({ filters: [{ services: [UUID.service] }] });
+    device.addEventListener('gattserverdisconnected', onDisconnected);
+    wantConnected = true;
+    await openLink(device);
+  } catch (e) {
+    if (e.name !== 'NotFoundError') banner('Could not connect: ' + e.message, 'bad'); else banner('', 'ok');
+  }
+}
+async function openLink(device) {
+  banner('Connecting...', 'ok');
+  const gatt = await device.gatt.connect();
+  const svc = await gatt.getPrimaryService(UUID.service);
+  const l = { device,
+    control: await svc.getCharacteristic(UUID.control),
+    settings: await svc.getCharacteristic(UUID.settings),
+    status: await svc.getCharacteristic(UUID.status), action: null };
+  try { l.action = await svc.getCharacteristic(UUID.action); } catch (e) { /* older remote firmware */ }
+  const s = decodeSettings(await l.settings.readValue());
+  if (s) { settings = s; showSettings(); }
+  l.status.addEventListener('characteristicvaluechanged', ev => { onStatus(decodeStatus(ev.target.value)); });
+  await l.status.startNotifications();
+  busy = false; link = l;
+  $('connect').textContent = 'Disconnect'; $('connect').classList.add('on');
+  track.classList.remove('off');
+  keepAwake(); render();
+}
+function onDisconnected(ev) {
+  const device = ev.target;
+  link = null; lastStatus = null; busy = false; release();
+  track.classList.add('off'); render();
+  if (!wantConnected) return;
+  banner('Remote link dropped, reconnecting...', 'bad');
+  let tries = 0;
+  const retry = async () => {
+    if (!wantConnected || link) return;
+    try { await openLink(device); }
+    catch (e) { if (++tries < 8) setTimeout(retry, 1500); else { wantConnected = false; render(); banner('Lost the remote. Tap Connect.', 'bad'); } }
+  };
+  setTimeout(retry, 500);
+}
+function disconnect() {
+  wantConnected = false;
+  if (link && link.device.gatt.connected) link.device.gatt.disconnect();
+  link = null; lastStatus = null; render();
+}
+$('connect').addEventListener('click', () => { (link || wantConnected) ? disconnect() : connect(); });
+
+// Slider packets, 20 a second. The remote stops the flag if these stop arriving.
+setInterval(async () => {
+  if (!link || busy) return;
+  const now = Date.now();
+  busy = true;
+  try { await link.control.writeValueWithoutResponse(encodeControl(slider, now < stopReq, now < resumeReq)); }
+  catch (e) { /* a dropped packet is fine, the next one follows in 50 ms */ }
+  busy = false;
+}, SEND_MS);
+
+function onStatus(s) {
+  if (!s) return;
+  lastStatus = s; lastStatusAt = Date.now();
+  if (s.stopLatched) stopReq = 0; else resumeReq = 0;
+  render();
+}
+
+// ---------- display ----------
+function banner(text, cls) { const b = $('banner'); b.textContent = text; b.className = cls || ''; }
+function render() {
+  const s = lastStatus;
+  $('connect').textContent = link ? 'Disconnect' : (wantConnected ? 'Cancel' : 'Connect');
+  $('connect').classList.toggle('on', !!link || wantConnected);
+  $('sRemote').textContent = link ? 'on' : 'off';
+  $('sRemote').style.color = link ? 'var(--green)' : 'var(--dim)';
+  const stop = $('stop');
+  renderLimits();
+  if (!link || !s) {
+    $('sHead').textContent = '--'; $('sOut').textContent = '--'; $('sAmps').textContent = '--';
+    $('sHead').style.color = ''; stop.textContent = 'STOP'; stop.classList.remove('latched');
+    if (!link && !wantConnected) banner('Switch the remote on, then tap Connect.', 'ok');
+    return;
+  }
+  $('sHead').textContent = s.headLinked ? HEAD_STATES[s.headState] || '?' : 'no link';
+  $('sHead').style.color = !s.headLinked ? 'var(--red)' : s.headState === 4 ? 'var(--red)' : s.headState === 2 ? 'var(--green)' : '';
+  $('sOut').textContent = s.headLinked ? Math.round(Math.abs(s.output) / 10) + '%' + (s.output < 0 ? ' L' : s.output > 0 ? ' R' : '') : '--';
+  $('sAmps').textContent = s.headLinked ? s.amps.toFixed(1) + ' A' : '--';
+  stop.textContent = s.stopLatched ? 'RESUME' : 'STOP'; stop.classList.toggle('latched', s.stopLatched);
+
+  if (!s.headLinked) banner('The remote cannot hear the flag. Is the flag powered?', 'bad');
+  else if (s.headState === 4) banner(s.headFaults & 2 ? 'Flag fault: motor current too high. Let go, then try again.' : 'Flag fault: motor driver. Let go, then try again.', 'bad');
+  else if (s.stopLatched) banner('Stopped. Tap RESUME or press a finger button.', '');
+  else if (s.btnL || s.btnR) banner('Finger button in use' + (s.fast ? ' (fast)' : ' (slow)') + '. Phone slider is paused.', '');
+  else if (s.phoneLocked && slider !== 0) banner('Let the slider return to centre first.', '');
+  else if (s.limitA && s.limitB && !s.limitsActive) banner('Travel limits lost their position. Speed is capped. See Travel limits.', 'bad');
+  else if (s.atFwd || s.atRev) banner('At the ' + ((s.atFwd !== settings.invert) ? 'right' : 'left') + ' end of travel.', '');
+  else banner(s.volts > 1 ? 'Battery ' + s.volts.toFixed(1) + ' V   signal ' + s.rssiAtHead + ' dBm' : 'Signal at flag ' + s.rssiAtHead + ' dBm', 'ok');
+}
+setInterval(() => { if (link && lastStatus && Date.now() - lastStatusAt > 1500) { lastStatus = null; render(); banner('No status from the remote...', 'bad'); } }, 500);
+
+async function keepAwake() {
+  if (!link || !('wakeLock' in navigator) || document.hidden) return;
+  try { wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+}
+
+// ---------- start ----------
+try { const saved = JSON.parse(localStorage.getItem('coweye-settings')); if (saved) settings = Object.assign(settings, saved); } catch (e) {}
+showSettings(); setSlider(0, 0); render();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
