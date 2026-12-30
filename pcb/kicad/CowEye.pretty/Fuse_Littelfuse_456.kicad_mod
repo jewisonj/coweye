@@ -1,0 +1,103 @@
+(footprint "Fuse_Littelfuse_456"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Littelfuse NANO2 456 series 10.1 x 3.1 mm SMD fuse. LAND PATTERN APPROXIMATE: check against the datasheet before fab")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "f0a11eb1-18c9-49b9-8c0f-27cc23174d6c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Fuse_Littelfuse_456"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "986376cc-7f22-4514-9c40-140ea30693e9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3e992b40-601d-4745-a326-fc42051191bd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e6e34501-7d1f-4e6d-8dce-81bd5bb1307c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_rect
+		(start -2.4 -1.7)
+		(end 2.4 1.7)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "ee9fe92b-56be-480b-84d5-6fe55b48863d")
+	)
+	(fp_rect
+		(start -6.2 -2.2)
+		(end 6.2 2.2)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "34066158-f3fb-48ce-b1f6-e5e4da82f1c8")
+	)
+	(fp_rect
+		(start -5.05 -1.56)
+		(end 5.05 1.56)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "4122a7d5-86fa-4ecb-adbd-e90f54edb868")
+	)
+	(pad "1" smd roundrect
+		(at -4.3 0)
+		(size 3.2 3.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(thermal_bridge_angle 45)
+		(uuid "f6a6b99b-c8ad-45d0-b78a-71aaaaaa9b30")
+	)
+	(pad "2" smd roundrect
+		(at 4.3 0)
+		(size 3.2 3.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(thermal_bridge_angle 45)
+		(uuid "abf8b952-6028-4ade-967a-a7fd7e220ae8")
+	)
+	(embedded_fonts no)
+)

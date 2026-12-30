@@ -1,0 +1,106 @@
+(footprint "StudTube_Hole_7.4"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "7.4 mm unplated hole for a moulded M4 stud tube (head CAD v3); 10.5 mm sleeve/seat land both sides")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "eba7e4c7-ffaa-4ae2-8c24-d274caf3b930")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "StudTube_Hole_7.4"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "cb850463-a7ed-4df6-9b2b-d5d35371c868")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "acc14cbb-d278-4028-b91c-2835241d3a36")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ade44bc6-1adb-415d-928a-42b5e60413d9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(fp_circle
+		(center 0 0)
+		(end 5.25 0)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "ca6f3efa-bd84-4c58-9596-8f7c5c01e636")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 5.25 0)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "B.SilkS")
+		(uuid "a945bc5f-2be4-4b59-90f3-7d58b5e34426")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 5.5 0)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "B.CrtYd")
+		(uuid "eceff6f9-7ba5-45e0-ba74-ac1203a60b07")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 5.5 0)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "ba563acd-2186-4903-8bbd-8843ba6a58f6")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 7.4 7.4)
+		(drill 7.4)
+		(layers "*.Cu" "*.Mask")
+		(uuid "7833906d-289a-44a3-9ddb-a7965721acfe")
+	)
+	(embedded_fonts no)
+)

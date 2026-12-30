@@ -1,0 +1,31 @@
+# Copies firmware/app/ to the root of the gh-pages branch, which GitHub Pages serves at
+# https://jewisonj.github.io/coweye/ . Runs whenever the app changes on main.
+name: Publish phone app
+on:
+  push:
+    branches: [main]
+    paths: ['firmware/app/**', '.github/workflows/publish-app.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: publish-app
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Copy app to gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git worktree add ../site origin/gh-pages
+          cd ../site
+          git rm -rq --ignore-unmatch .
+          cp -r "$GITHUB_WORKSPACE"/firmware/app/. .
+          touch .nojekyll
+          git add -A
+          if git diff --cached --quiet; then echo "App unchanged"; exit 0; fi
+          git commit -m "Publish phone app from main@${GITHUB_SHA::7}"
+          git push origin HEAD:gh-pages

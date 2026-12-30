@@ -1,0 +1,187 @@
+# CowEye prototype firmware and phone app
+
+Three pieces that work together:
+
+| Folder | Runs on | Job |
+|---|---|---|
+| `coweye_head/` | ESP32-S3-DevKitC-1 | Drives the Pololu G2 (24v13 or 24v21). Reads the optional shaft encoder for travel limits. Listens for the remote over ESP-NOW. Owns the ramping and the failsafe. |
+| `coweye_remote/` | Seeed XIAO ESP32-C3 | Reads the finger buttons, sends to the head 50 times a second, and hosts the Bluetooth link for the phone. |
+| `app/` | Android Chrome (or Chrome on a PC) | The phone page: spring-to-centre slider, Max Speed, Soft Stop, Stop. Talks Bluetooth to the remote only. |
+
+Status: both firmwares compile cleanly and the control logic passes its PC tests, and the app passes browser
+tests against a simulated remote, and the travel limits pass a simulated-motor test. **Nothing has run on real hardware yet.** Do the first power-up with the line
+off the pulley (see "First power-up").
+
+## How it behaves
+
+- **Finger buttons:** the flag runs only while Left or Right is held. Release and re-press the same button within
+  250 ms to switch between slow and fast. The speed choice sticks until you switch it again, including through a
+  change of direction (there is an option to drop back to slow on a direction change instead).
+- **Both buttons at once:** output goes to zero until both are released.
+- **Phone slider:** left/right of centre sets direction and speed, scaled by Max Speed. Let go and it springs to
+  zero. The centre 8 % is a dead zone.
+- **Remote beats phone:** while a finger button is down the phone is ignored, and afterwards the slider has to
+  return to centre before it works again.
+- **Stop:** the phone's STOP button, or an optional Stop button on the remote, latches a stop and uses a fast
+  ramp (0.2 s from full). It clears on a fresh finger-button press or the phone's RESUME.
+- **Soft Stop:** the time to go from zero to 100 % output (and back). Used for every start, stop and reversal.
+- **Failsafe (in the head):** no packet for 150 ms and the flag ramps to a stop (0.5 s from full, or the Soft
+  Stop time if that is shorter). If the link returns within 2 s it carries on. After longer, and at power-up,
+  the head waits for a zero command before it will move.
+- **Faults:** a G2 fault, or estimated motor current above the cutout (20 A on the 24v13, 30 A on the 24v21) for 2 s, ramps the flag down. It clears after a
+  second once the controls are back at zero.
+- **Travel limits (needs the encoder):** teach a left end and a right end from the phone. The head then slows
+  the flag as it nears an end and stops it a quarter turn short, whatever the speed or Soft Stop setting. Driving
+  away from the end is always allowed. The limits and the position are kept through a power cycle.
+- **No encoder, or it comes unplugged:** the flag works as before with no limits. If limits were already taught
+  and the head loses track of the position, speed is capped at 30 % until you teach the ends again or clear them.
+- **Settings** (Max Speed, Soft Stop, button slow/fast speeds, options) are saved in the remote, so the buttons
+  use them without the phone.
+
+Head status light (the RGB LED on the DevKitC): blinking blue = no remote, green = ready, cyan = running,
+amber = stopped, blinking amber = waiting for a zero command, red = fault.
+
+## Wiring
+
+**Set the driver model first.** `coweye_head/config.h` has `#define DRIVER_MODEL 2413` (G2 24v13). Change it
+to `2421` for the G2 24v21. It sets the current-sense scale and the stall cutout. The wrong value makes the
+amps reading off by a factor of two.
+
+### Head: ESP32-S3-DevKitC-1 to Pololu G2
+
+| DevKitC pin | G2 pin | Notes |
+|---|---|---|
+| GPIO 5 | PWM | 20 kHz |
+| GPIO 6 | DIR | |
+| GPIO 7 | SLP | High = driver awake |
+| GPIO 15 | FLT | Low = fault |
+| GPIO 4 | CS | Current sense, analog |
+| GND | GND | Logic ground, must be shared |
+| 5V | (from a 24 V to 5 V buck converter) | The G2 cannot power the DevKitC |
+
+### Head: MT6701 encoder module (optional)
+
+| Module pin | DevKitC pin |
+|---|---|
+| VDD | 3V3 (not 5 V) |
+| GND | GND |
+| SDA | GPIO 8 |
+| SCL | GPIO 9 |
+| Analog/PWM | not connected |
+
+Glue the round magnet that comes with the module to the centre of the rear end of the motor shaft and mount
+the module so the chip sits over the magnet centre with a 1 to 2 mm gap. Keep the wires short (under about
+20 cm) and away from the motor leads. An AS5600 module also works: set `ENCODER_TYPE 5600`. With no encoder,
+leave it as is or set `ENCODER_TYPE 0`.
+
+Battery goes to G2 VIN/GND, motor to OUTA/OUTB, with the bulk capacitor across VIN/GND as on the old prototype.
+Optional battery voltage readout: set `PIN_VBAT` in `coweye_head/config.h` and add a 100k/10k divider.
+If your DevKitC is a v1.1 board, the RGB LED is on GPIO 38: change `PIN_RGB_LED`.
+
+### Remote: Seeed XIAO ESP32-C3
+
+| XIAO pin | Goes to |
+|---|---|
+| D1 (GPIO 3) | Left button, other leg to GND |
+| D2 (GPIO 4) | Right button, other leg to GND |
+| D3 (GPIO 5) | Optional Stop button to GND |
+| D10 (GPIO 10) | Optional LED through 330 ohm to GND |
+| BAT+ / BAT- pads | 3.7 V LiPo, through a small slide switch on BAT+ |
+
+Fit the antenna that comes with the XIAO. Without it the range is a few metres.
+LED: solid = head heard, short flash = no head, fast blink = Stop latched.
+
+Every pin is a `#define` in the `config.h` of each sketch.
+
+## Build and flash on Windows
+
+1. Install **Arduino IDE 2** from arduino.cc.
+2. File > Preferences > "Additional boards manager URLs", add:
+   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
+3. Tools > Board > Boards Manager, search "esp32", pick **esp32 by Espressif Systems** and choose
+   **version 3.3.13** from the version drop-down. Do not take 4.x: it changed the Bluetooth library and the
+   remote will not build (the sketch stops with a clear message if you try).
+4. **Head:** open `coweye_head\coweye_head.ino`. Plug the DevKitC in by its **UART** USB port.
+   Tools > Board > esp32 > **ESP32S3 Dev Module**, pick the COM port, click Upload.
+5. **Remote:** open `coweye_remote\coweye_remote.ino`. Plug in the XIAO.
+   Tools > Board > esp32 > **XIAO_ESP32C3**, pick the COM port, click Upload.
+   If the upload cannot find the board, hold the XIAO's BOOT button while plugging it in, then upload.
+6. Tools > Serial Monitor at 115200 shows a status line twice a second on either board.
+
+No extra libraries are needed.
+
+Command-line alternative (PowerShell, after `winget install ArduinoSA.CLI`):
+
+```powershell
+arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli core update-index
+arduino-cli core install esp32:esp32@3.3.13
+arduino-cli compile --fqbn esp32:esp32:esp32s3 --upload -p COM5 .\coweye_head
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 --upload -p COM6 .\coweye_remote
+```
+
+(`arduino-cli board list` shows which COM port is which.)
+
+## Phone app
+
+Web Bluetooth only runs on a page served over **https** (or from `localhost`). It works in Chrome on Android
+and Chrome or Edge on a PC. It does not work on an iPhone.
+
+- **Bench test from the PC:** in PowerShell, `cd app` then `python -m http.server 8000`, and open
+  `http://localhost:8000` in Chrome. Your PC's Bluetooth connects to the remote.
+- **On the phone:** the `app` folder has to sit on any https web host (GitHub Pages, Netlify, Cloudflare Pages
+  all work, and it is five small static files with nothing private in them). Open the address once in Chrome,
+  then menu > "Add to Home screen". After that it opens like an app and works with no signal.
+
+Using it: switch the remote on, tap **Connect**, pick "CowEye Remote". The settings shown are read from the remote.
+
+## First power-up
+
+1. Take the line off the pulley, or lift the motor so the pulley spins free.
+2. Flash both boards. Power the head: blinking blue. Power the remote: the head goes green.
+3. Connect the app, set Max Speed to about 20 %, and move the slider. Check direction. If it is backwards, tick
+   "Swap left and right" (or set `DIR_INVERT 1` in the head).
+4. Hold a finger button: slow. Quick release and re-press: fast.
+5. Switch the remote off while the motor runs: it should ramp to a stop within about a second.
+6. Watch the Motor amps reading. It is an estimate from the G2's CS pin and has not been checked against a
+   meter. If it trips falsely, raise `OVERCURRENT_AMPS` or set `OVERCURRENT_ENABLE 0` in the head's config.
+
+## Teaching the travel limits
+
+1. Connect the app and open **Travel limits**. It should say "Encoder OK" and the turns number should change
+   when you spin the pulley by hand. The head's serial monitor shows the same.
+2. Drive the flag to where it should stop on the left and tap **Set LEFT end here**.
+3. Drive to the right stop point and tap **Set RIGHT end here**. Limits are now on, and a dot above the slider
+   shows where the flag is between the ends.
+4. Run at the ends slowly first, then faster. If the flag runs past an end at speed, raise `LIMIT_LAG_MS` in the
+   head's `config.h` (start 200, try 300). If it slows down too early, lower it.
+5. To move an end, drive there and tap its button again. If the old limits are in the way, tap
+   **Clear limits** twice and teach both again.
+
+It does not matter which way round the encoder or motor is wired: the head works out the direction by watching
+the motor run for half a second, which happens on the drive to the first end.
+
+What it cannot know: the encoder only reports the angle within one turn, and the head counts the turns. If the
+line is pulled more than half a turn while the power is off, or the battery is pulled while the flag is moving,
+the count can be wrong. The second case is detected and the limits go to "lost" (speed capped). The first is
+not, so after anyone has moved the flag by hand with the power off, check the ends at low speed.
+
+## Known limits of this prototype
+
+- **No pairing.** Head and remote find each other by a shared group number (`CE_GROUP_ID`) and channel in
+  `config.h`. Any CowEye remote with the same number will drive the head, so give each flag its own number if
+  you build two. The head does stay with one remote while that remote is talking.
+- **Bluetooth is open.** Anyone nearby with the app could connect to the remote. Fine on the bench, to be
+  locked down for the product.
+- The C3 shares one radio between Bluetooth and ESP-NOW. That is a supported combination, but the status
+  coming back from the head may update less smoothly while the phone is connected. Commands to the head are
+  not affected in theory; worth watching on the first range test.
+- The remote never sleeps. Use the slide switch.
+- Speed is open loop (a percentage of battery voltage), the same as the old prototype.
+
+## Files
+
+- `coweye_head/config.h`, `coweye_remote/config.h`: pins, radio group, limits, default settings.
+- `coweye_protocol.h`: the radio packets. There is a copy in each sketch folder; keep them identical.
+- `coweye_head/motion.h`, `coweye_head/travel.h`, `coweye_remote/control_logic.h`: the behaviour rules, with no hardware code in them.
+- `tests/`: PC tests for those two files and a browser test for the app.
