@@ -1,5 +1,6 @@
 // CowEye remote firmware (prototype)
-// Board: Seeed XIAO ESP32-C3 ("XIAO_ESP32C3" in the Arduino IDE)
+// Board: Seeed XIAO ESP32-C3 or XIAO ESP32-S3 ("XIAO_ESP32C3" or "XIAO_ESP32S3" in the
+// Arduino IDE). The same sketch and the same wiring work on both.
 //
 // What it does:
 //   - Reads the Left and Right finger buttons (and an optional Stop button).
@@ -206,22 +207,19 @@ struct Button {
 static Button btnL, btnR, btnStop;
 
 static void setLed(bool headLinked, uint32_t now) {
-#if PIN_LED >= 0
+  if (PIN_LED < 0) return;
   bool on;
   if (control.stopLatched) on = (now / 100) & 1;        // fast blink: Stop latched
   else if (!headLinked) on = (now % 1000) < 100;        // short flash: no head
   else on = true;                                       // solid: head linked
   digitalWrite(PIN_LED, on ? HIGH : LOW);
-#endif
 }
 
 void setup() {
   btnL.begin(PIN_BTN_LEFT);
   btnR.begin(PIN_BTN_RIGHT);
   btnStop.begin(PIN_BTN_STOP);
-#if PIN_LED >= 0
-  pinMode(PIN_LED, OUTPUT);
-#endif
+  if (PIN_LED >= 0) pinMode(PIN_LED, OUTPUT);
   Serial.begin(115200);
   delay(200);
   Serial.println("\nCowEye remote starting");
@@ -267,6 +265,7 @@ void setup() {
   adv->setScanResponse(true);
   BLEDevice::startAdvertising();
 
+  Serial.println("Board: " ARDUINO_BOARD);
   Serial.print("Remote MAC ");
   Serial.println(WiFi.macAddress());
   Serial.printf("Group %08lX, channel %d, Bluetooth name \"%s\"\n",

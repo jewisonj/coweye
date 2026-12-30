@@ -5,7 +5,7 @@ Three pieces that work together:
 | Folder | Runs on | Job |
 |---|---|---|
 | `coweye_head/` | ESP32-S3-DevKitC-1 | Drives the Pololu G2 (24v13 or 24v21). Reads the optional shaft encoder for travel limits. Listens for the remote over ESP-NOW. Owns the ramping and the failsafe. |
-| `coweye_remote/` | Seeed XIAO ESP32-C3 | Reads the finger buttons, sends to the head 50 times a second, and hosts the Bluetooth link for the phone. |
+| `coweye_remote/` | Seeed XIAO ESP32-C3 or XIAO ESP32-S3 | Reads the finger buttons, sends to the head 50 times a second, and hosts the Bluetooth link for the phone. |
 | `app/` | Android Chrome (or Chrome on a PC) | The phone page: spring-to-centre slider, Max Speed, Soft Stop, Stop. Talks Bluetooth to the remote only. |
 
 Status: both firmwares compile cleanly and the control logic passes its PC tests, and the app passes browser
@@ -80,15 +80,22 @@ Battery goes to G2 VIN/GND, motor to OUTA/OUTB, with the bulk capacitor across V
 Optional battery voltage readout: set `PIN_VBAT` in `coweye_head/config.h` and add a 100k/10k divider.
 If your DevKitC is a v1.1 board, the RGB LED is on GPIO 38: change `PIN_RGB_LED`.
 
-### Remote: Seeed XIAO ESP32-C3
+### Remote: Seeed XIAO ESP32-C3 or XIAO ESP32-S3
 
-| XIAO pin | Goes to |
-|---|---|
-| D1 (GPIO 3) | Left button, other leg to GND |
-| D2 (GPIO 4) | Right button, other leg to GND |
-| D3 (GPIO 5) | Optional Stop button to GND |
-| D10 (GPIO 10) | Optional LED through 330 ohm to GND |
-| BAT+ / BAT- pads | 3.7 V LiPo, through a small slide switch on BAT+ |
+The same sketch runs on either board and the wiring is identical, because the firmware uses the labels
+printed on the XIAO. Pick the matching board in the Arduino IDE and it sorts out the chip pins itself.
+
+| XIAO label | Goes to | Chip pin on the C3 | Chip pin on the S3 |
+|---|---|---|---|
+| D1 | Left button, other leg to GND | GPIO 3 | GPIO 2 |
+| D2 | Right button, other leg to GND | GPIO 4 | GPIO 3 |
+| D3 | Optional Stop button to GND | GPIO 5 | GPIO 4 |
+| D10 | Optional LED through 330 ohm to GND | GPIO 10 | GPIO 9 |
+| BAT+ / BAT- pads | 3.7 V LiPo, through a small slide switch on BAT+ | | |
+
+Differences between the two boards that matter here: none in behaviour. The S3 has more memory and a
+faster chip that this firmware does not need, draws a little more current, and its battery pads are
+also on the underside. Both charge the LiPo from USB.
 
 Fit the antenna that comes with the XIAO. Without it the range is a few metres.
 LED: solid = head heard, short flash = no head, fast blink = Stop latched.
@@ -106,7 +113,8 @@ Every pin is a `#define` in the `config.h` of each sketch.
 4. **Head:** open `coweye_head\coweye_head.ino`. Plug the DevKitC in by its **UART** USB port.
    Tools > Board > esp32 > **ESP32S3 Dev Module**, pick the COM port, click Upload.
 5. **Remote:** open `coweye_remote\coweye_remote.ino`. Plug in the XIAO.
-   Tools > Board > esp32 > **XIAO_ESP32C3**, pick the COM port, click Upload.
+   Tools > Board > esp32 > **XIAO_ESP32C3** or **XIAO_ESP32S3**, whichever you have, pick the COM port,
+   click Upload. Picking the wrong one of the two makes the upload fail, it cannot damage the board.
    If the upload cannot find the board, hold the XIAO's BOOT button while plugging it in, then upload.
 6. Tools > Serial Monitor at 115200 shows a status line twice a second on either board.
 
@@ -119,7 +127,7 @@ arduino-cli config add board_manager.additional_urls https://espressif.github.io
 arduino-cli core update-index
 arduino-cli core install esp32:esp32@3.3.13
 arduino-cli compile --fqbn esp32:esp32:esp32s3 --upload -p COM5 .\coweye_head
-arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 --upload -p COM6 .\coweye_remote
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 --upload -p COM6 .\coweye_remote   # or XIAO_ESP32S3
 ```
 
 (`arduino-cli board list` shows which COM port is which.)
@@ -175,7 +183,7 @@ not, so after anyone has moved the flag by hand with the power off, check the en
   you build two. The head does stay with one remote while that remote is talking.
 - **Bluetooth is open.** Anyone nearby with the app could connect to the remote. Fine on the bench, to be
   locked down for the product.
-- The C3 shares one radio between Bluetooth and ESP-NOW. That is a supported combination, but the status
+- The remote's chip (C3 or S3) shares one radio between Bluetooth and ESP-NOW. That is a supported combination, but the status
   coming back from the head may update less smoothly while the phone is connected. Commands to the head are
   not affected in theory; worth watching on the first range test.
 - The remote never sleeps. Use the slide switch.

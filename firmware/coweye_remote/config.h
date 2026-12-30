@@ -5,12 +5,24 @@
 #define CE_GROUP_ID 0xC0E7E001u
 #define CE_WIFI_CHANNEL 1
 
-// ---- Pins: Seeed XIAO ESP32-C3. Numbers are GPIO numbers, label in the comment.
+// ---- Pins: Seeed XIAO ESP32-C3 or XIAO ESP32-S3 ------------------------------
+// The pins are named by the labels printed on the XIAO (D1, D2...), so the wiring is
+// the same on both boards. The Arduino IDE picks the right chip pins from the board
+// you select under Tools > Board.
 // Each button connects its pin to GND when pressed. No resistors needed.
-#define PIN_BTN_LEFT 3    // D1
-#define PIN_BTN_RIGHT 4   // D2
-#define PIN_BTN_STOP 5    // D3, optional Stop button. -1 if not fitted.
-#define PIN_LED 10        // D10, optional LED to GND through 330 ohm. -1 if not fitted.
+#if defined(ARDUINO_XIAO_ESP32C3) || defined(ARDUINO_XIAO_ESP32S3)
+#define PIN_BTN_LEFT D1
+#define PIN_BTN_RIGHT D2
+#define PIN_BTN_STOP D3   // optional Stop button. -1 if not fitted.
+#define PIN_LED D10       // optional LED to GND through 330 ohm. -1 if not fitted.
+#elif defined(ARDUINO)
+// Another ESP32 board: put its GPIO numbers here and delete the #error line.
+#error "Select XIAO_ESP32C3 or XIAO_ESP32S3 under Tools > Board, or set the pins for your board in config.h"
+#define PIN_BTN_LEFT 3
+#define PIN_BTN_RIGHT 4
+#define PIN_BTN_STOP 5
+#define PIN_LED 10
+#endif
 
 // ---- Bluetooth --------------------------------------------------------------
 #define BLE_NAME "CowEye Remote"
