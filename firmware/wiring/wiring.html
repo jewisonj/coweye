@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CowEye prototype wiring</title>
+<meta name="claude:search" content="Wiring diagram for the CowEye mechanical cow flag prototype. Four drawings with pin labels and a table of every wire: battery, motor driver and 5 V supply, ESP32-S3 controller with driver and encoder, solar or adapter charging with BMS and balancer, and the handheld remote. Also called a hookup guide, schematic or connection list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one reading column, drawings full width, tables scroll sideways on their own */
+  --paper:#f3f1ea; --card:#fbfaf6; --ink:#1b1f24; --muted:#56606b; --line:#d5d1c4;
+  --accent:#2f5fa8; --danger:#b3261e; --danger-bg:#fbe9e7;
+  --display:'IBM Plex Sans Condensed','Arial Narrow',Arial,sans-serif;
+  --body:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'IBM Plex Mono',Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:22px}
+h1{font:700 30px/1.15 var(--display);margin:6px 0 0;text-wrap:balance}
+h2{font:700 21px/1.2 var(--display);margin:0;text-wrap:balance}
+p{margin:0;max-width:65ch}
+.lede{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font:600 14px var(--body);color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:7px 13px;background:var(--card)}
+nav a:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:12px}
+.danger{background:var(--danger-bg);border:2px solid var(--danger);border-radius:10px;padding:14px 16px}
+.danger h2{color:var(--danger)}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:9px}
+li b{font-weight:700}
+.fig{background:var(--card);border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.tw{overflow-x:auto;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font:700 12.5px var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+td:first-child{font:700 14px var(--mono);white-space:nowrap}
+td:nth-child(2),td:nth-child(3){font-weight:600}
+td:nth-child(5){color:var(--muted)}
+.src a{color:var(--accent)}
+footer{color:var(--muted);font-size:14px}
+</style></head><body><main>
+<header><h1>CowEye prototype wiring</h1></header>
+<p class="lede">Four drawings, one per part of the build. Every wire has a tag (P1, S3 ...) that matches a row in the table under it. Pin names are the labels printed on the boards. Parts are drawn by where the wires go, not by where the pins sit on the board, and a part that appears twice (same header colour, same name) is the same physical part. Wires that cross without a dot are not joined.</p>
+<nav aria-label="Drawings">
+<a href="#head-power">1. Head power</a>
+<a href="#head-signals">2. Head signals</a>
+<a href="#charging">3. Charging</a>
+<a href="#remote">4. Remote</a>
+</nav>
+<section class="danger"><h2>Read these before powering anything</h2><ul>
+<li><b>Encoder VDD goes to 3V3, never 5V.</b> The module pulls SDA and SCL up to whatever VDD is. On 5 V that drives 5 V into GPIO 8 and 9, which are 3.3 V only.</li>
+<li><b>Check the buck converter reads 5.0 V before it touches the 5V terminal.</b> Power it from the pack with the output wire off and measure. Pack voltage on the 5V terminal destroys the board.</li>
+<li><b>The DeWalt pack has no cut-off of its own.</b> B+ and B- go straight to the cells. A short melts wire. Fit all three fuses before the pack goes on, each one close to the pack contact. Nothing in this build stops the pack running flat either, so pull it or charge it when the flag slows down.</li>
+<li><b>Electrolytic capacitors are polarised.</b> The stripe is negative. Fitted backwards on 20 V they vent or burst. Expect a spark at the contacts when the pack first goes on: that is the caps filling.</li>
+<li><b>Diode direction.</b> 1N5822 band toward the buck converter. Backwards, the board simply never powers up.</li>
+<li><b>Measure every cell tap before plugging in the BMS or balancer.</b> With the pack in the donor block, measure each contact against B-: about 4, 8, 12, 16 and 20 V. Wire them in that rising order. One tap out of order destroys the balancer or BMS at once. Connect B- first, plug the balancer in last. I could not open the BMS maker&#x27;s sheet, so match its balance pins by the labels on your board, not by position.</li>
+<li><b>Set the charger before it meets the pack.</b> Power the ZK-4KX from the panel or adapter with nothing on its output, set 20.2 V, set the current (0.7 A for the 30 W panel, about 1.5 A for the wall adapter), then connect. Its OUT- goes only to BMS P-, and IN- only to the M12.</li>
+<li><b>LiPo polarity on the XIAO.</b> The battery pads have no reverse protection and plug-in LiPo leads are not always red = plus. Check the lead with a meter. BAT- is the pad that has continuity to the GND pin.</li>
+<li><b>USB and pack power together.</b> Espressif says to power the board from one source at a time. Genuine boards have a diode that makes USB plus the 5V terminal harmless, but I could not confirm the AITRIP clone has it. To be safe, lift wire S1 while the USB cable is in.</li>
+<li><b>Never connect the G2&#x27;s 3V3 or VM pins to the DevKit.</b> They are outputs. The only wires between the two boards are S3 to S8.</li>
+</ul></section>
+<section id="head-power"><h2>1. Head power: pack, driver, motor, 5 V</h2><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 916" width="640" height="916" role="img" aria-label="1. Head power: pack, driver, motor, 5 V">
+<style>
+        .bg{fill:#fbfaf6}
+        .ttl{font:700 22px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#1b1f24}
+        .part{fill:#fff;stroke:#1b1f24;stroke-width:2}
+        .pt{font:700 16px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif}
+        .ps{font:500 12.5px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;opacity:.92}
+        .pin{font:700 19px 'IBM Plex Mono','DejaVu Sans Mono',monospace;fill:#1b1f24}
+        .pin.nc{fill:#9aa3ad;font-weight:500}
+        .term{fill:#e9edf1;stroke:#1b1f24;stroke-width:2}
+        .term.nc{stroke:#9aa3ad;fill:#fff}
+        .wire{fill:none;stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round}
+        .case{fill:none;stroke:#fbfaf6;stroke-width:10;stroke-linejoin:round}
+        .tag{font:700 13px 'IBM Plex Mono','DejaVu Sans Mono',monospace;fill:#1b1f24}
+        .pill{font:700 14px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#1b1f24}
+        .note{font:500 14px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#4b5560}
+        </style>
+<rect class="bg" width="640" height="916"/>
+<text x="14" y="34" class="ttl">1. Head power: pack, driver, motor, 5 V</text>
+<path d="M214,120 L426,120" class="case"/>
+<path d="M214,120 L426,120" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="120" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="125" text-anchor="middle" class="tag">P1</text>
+<rect x="287.6" y="106" width="100.8" height="28" rx="6" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="338.0" y="125" text-anchor="middle" class="pill">30 A fuse</text>
+<path d="M214,162 L426,162" class="case"/>
+<path d="M214,162 L426,162" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="162" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="167" text-anchor="middle" class="tag">P2</text>
+<path d="M214,355.2 L300,355.2 L300,204 L426,204" class="case"/>
+<path d="M214,355.2 L300,355.2 L300,204 L426,204" stroke="#2a6fdb" class="wire"/>
+<circle cx="244" cy="355.2" r="14" fill="#fff" stroke="#2a6fdb" stroke-width="2.5"/>
+<text x="244" y="360.2" text-anchor="middle" class="tag">P3</text>
+<path d="M214,397.2 L340,397.2 L340,246 L426,246" class="case"/>
+<path d="M214,397.2 L340,397.2 L340,246 L426,246" stroke="#8a4fd3" class="wire"/>
+<circle cx="244" cy="397.2" r="14" fill="#fff" stroke="#8a4fd3" stroke-width="2.5"/>
+<text x="244" y="402.2" text-anchor="middle" class="tag">P4</text>
+<path d="M214,506.4 L380,506.4 L380,288 L426,288" class="case"/>
+<path d="M214,506.4 L380,506.4 L380,288 L426,288" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="506.4" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="511.4" text-anchor="middle" class="tag">P5</text>
+<path d="M214,548.4 L410,548.4 L410,330 L426,330" class="case"/>
+<path d="M214,548.4 L410,548.4 L410,330 L426,330" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="548.4" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="553.4" text-anchor="middle" class="tag">P6</text>
+<path d="M214,674.4 L426,674.4" class="case"/>
+<path d="M214,674.4 L426,674.4" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="674.4" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="679.4" text-anchor="middle" class="tag">P7</text>
+<rect x="281.4" y="660.4" width="73.19999999999999" height="28" rx="6" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="318" y="679.4" text-anchor="middle" class="pill">1N5822</text>
+<path d="M214,716.4 L426,716.4" class="case"/>
+<path d="M214,716.4 L426,716.4" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="716.4" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="721.4" text-anchor="middle" class="tag">P8</text>
+<path d="M214,825.6 L398,825.6 L398,674.4" class="case"/>
+<path d="M214,825.6 L398,825.6 L398,674.4" stroke="#d62f2f" class="wire"/>
+<circle cx="398" cy="674.4" r="6.5" fill="#d62f2f" stroke="#fff" stroke-width="1.5"/>
+<circle cx="244" cy="825.6" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="830.6" text-anchor="middle" class="tag">P9</text>
+<path d="M214,867.6 L362,867.6 L362,716.4" class="case"/>
+<path d="M214,867.6 L362,867.6 L362,716.4" stroke="#22262b" class="wire"/>
+<circle cx="362" cy="716.4" r="6.5" fill="#22262b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="244" cy="867.6" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="872.6" text-anchor="middle" class="tag">P10</text>
+<rect x="14" y="49.0" width="200" height="224" rx="8" class="part"/>
+<path d="M14,57.0 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#f2c200"/>
+<text x="24" y="70.0" class="pt" fill="#1b1f24">DeWalt pack</text>
+<text x="24" y="87.0" class="ps" fill="#1b1f24">contact block from DCB1102</text>
+<rect x="207" y="113" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="126.5" text-anchor="end" class="pin">B+</text>
+<rect x="207" y="155" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="168.5" text-anchor="end" class="pin">B-</text>
+<rect x="207" y="197" width="14" height="14" rx="2" class="term nc"/>
+<text x="198" y="210.5" text-anchor="end" class="pin nc">TH</text>
+<rect x="207" y="239" width="14" height="14" rx="2" class="term nc"/>
+<text x="198" y="252.5" text-anchor="end" class="pin nc">ID</text>
+<rect x="426" y="49.0" width="200" height="308" rx="8" class="part"/>
+<path d="M426,57.0 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#3f8f4a"/>
+<text x="436" y="70.0" class="pt" fill="#fff">Pololu G2 24v13</text>
+<text x="436" y="87.0" class="ps" fill="#fff">big terminals</text>
+<rect x="419" y="113" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="126.5" text-anchor="start" class="pin">VIN</text>
+<rect x="419" y="155" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="168.5" text-anchor="start" class="pin">GND</text>
+<rect x="419" y="197" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="210.5" text-anchor="start" class="pin">OUTA</text>
+<rect x="419" y="239" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="252.5" text-anchor="start" class="pin">OUTB</text>
+<rect x="419" y="281" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="294.5" text-anchor="start" class="pin">+ (cap)</text>
+<rect x="419" y="323" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="336.5" text-anchor="start" class="pin">- (cap)</text>
+<rect x="14" y="284.2" width="200" height="140" rx="8" class="part"/>
+<path d="M14,292.2 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#8c8c8c"/>
+<text x="24" y="305.2" class="pt" fill="#fff">Motor 24 V 250 W</text>
+<text x="24" y="322.2" class="ps" fill="#fff">MY1016 style</text>
+<rect x="207" y="348.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="361.7" text-anchor="end" class="pin">lead 1</text>
+<rect x="207" y="390.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="403.7" text-anchor="end" class="pin">lead 2</text>
+<rect x="14" y="435.4" width="200" height="140" rx="8" class="part"/>
+<path d="M14,443.4 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#5c6b7a"/>
+<text x="24" y="456.4" class="pt" fill="#fff">Bulk cap 2,200 uF</text>
+<text x="24" y="473.4" class="ps" fill="#fff">50 V, one or two, at the driver</text>
+<rect x="207" y="499.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="512.9" text-anchor="end" class="pin">+</text>
+<rect x="207" y="541.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="554.9" text-anchor="end" class="pin">- stripe</text>
+<rect x="14" y="603.4" width="200" height="140" rx="8" class="part"/>
+<path d="M14,611.4 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#3f8f4a"/>
+<text x="24" y="624.4" class="pt" fill="#fff">Pololu G2 24v13</text>
+<text x="24" y="641.4" class="ps" fill="#fff">same board, same terminals</text>
+<rect x="207" y="667.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="680.9" text-anchor="end" class="pin">VIN</text>
+<rect x="207" y="709.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="722.9" text-anchor="end" class="pin">GND</text>
+<rect x="426" y="603.4" width="200" height="140" rx="8" class="part"/>
+<path d="M426,611.4 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#b5651d"/>
+<text x="436" y="624.4" class="pt" fill="#fff">5 V mini buck</text>
+<text x="436" y="641.4" class="ps" fill="#fff">input side</text>
+<rect x="419" y="667.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="680.9" text-anchor="start" class="pin">IN+</text>
+<rect x="419" y="709.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="722.9" text-anchor="start" class="pin">IN-</text>
+<rect x="14" y="754.6" width="200" height="140" rx="8" class="part"/>
+<path d="M14,762.6 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#5c6b7a"/>
+<text x="24" y="775.6" class="pt" fill="#fff">Hold-up cap 2,200 uF</text>
+<text x="24" y="792.6" class="ps" fill="#fff">50 V, beside the buck</text>
+<rect x="207" y="818.6" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="832.1" text-anchor="end" class="pin">+</text>
+<rect x="207" y="860.6" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="874.1" text-anchor="end" class="pin">- stripe</text>
+<text x="426" y="819.6" text-anchor="start" class="note">Diode band faces the buck.</text>
+<text x="426" y="839.6" text-anchor="start" class="note">Cap joins AFTER the diode</text>
+<text x="426" y="859.6" text-anchor="start" class="note">(dot = joined).</text>
+</svg>
+</div>
+<div class="tw"><table><thead><tr><th>Wire</th><th>From</th><th>To</th><th>Wire size</th><th>Notes</th></tr></thead><tbody>
+<tr><td>P1</td><td>Pack B+</td><td>G2 VIN</td><td>12 or 14 AWG red</td><td>Through the 30 A fuse, fuse within a few inches of the pack contact.</td></tr>
+<tr><td>P2</td><td>Pack B-</td><td>G2 GND (big terminal)</td><td>12 or 14 AWG black</td><td></td></tr>
+<tr><td>P3</td><td>Motor lead 1</td><td>G2 OUTA</td><td>12 or 14 AWG</td><td>Either lead can go to either output. Direction is set in the app.</td></tr>
+<tr><td>P4</td><td>Motor lead 2</td><td>G2 OUTB</td><td>12 or 14 AWG</td><td></td></tr>
+<tr><td>P5</td><td>Bulk cap +</td><td>G2 capacitor pad + (or VIN)</td><td>cap leg</td><td>As close to the driver as it will go.</td></tr>
+<tr><td>P6</td><td>Bulk cap - (striped side)</td><td>G2 capacitor pad - (or GND)</td><td>cap leg</td><td>Reversed, the cap bursts.</td></tr>
+<tr><td>P7</td><td>G2 VIN</td><td>Buck IN+</td><td>22 AWG red</td><td>Through the 1N5822. Band (cathode) toward the buck.</td></tr>
+<tr><td>P8</td><td>G2 GND</td><td>Buck IN-</td><td>22 AWG black</td><td></td></tr>
+<tr><td>P9</td><td>Hold-up cap +</td><td>Buck IN+ (buck side of the diode)</td><td>cap leg</td><td>This is what keeps the board alive when the motor sags the pack.</td></tr>
+<tr><td>P10</td><td>Hold-up cap - (striped side)</td><td>Buck IN-</td><td>cap leg</td><td></td></tr>
+</tbody></table></div></section>
+<section id="head-signals"><h2>2. Head signals: ESP32-S3, driver, encoder</h2><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 940" width="640" height="940" role="img" aria-label="2. Head signals: ESP32-S3, driver, encoder">
+<style>
+        .bg{fill:#fbfaf6}
+        .ttl{font:700 22px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#1b1f24}
+        .part{fill:#fff;stroke:#1b1f24;stroke-width:2}
+        .pt{font:700 16px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif}
+        .ps{font:500 12.5px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;opacity:.92}
+        .pin{font:700 19px 'IBM Plex Mono','DejaVu Sans Mono',monospace;fill:#1b1f24}
+        .pin.nc{fill:#9aa3ad;font-weight:500}
+        .term{fill:#e9edf1;stroke:#1b1f24;stroke-width:2}
+        .term.nc{stroke:#9aa3ad;fill:#fff}
+        .wire{fill:none;stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round}
+        .case{fill:none;stroke:#fbfaf6;stroke-width:10;stroke-linejoin:round}
+        .tag{font:700 13px 'IBM Plex Mono','DejaVu Sans Mono',monospace;fill:#1b1f24}
+        .pill{font:700 14px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#1b1f24}
+        .note{font:500 14px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#4b5560}
+        </style>
+<rect class="bg" width="640" height="940"/>
+<text x="14" y="34" class="ttl">2. Head signals: ESP32-S3, driver, encoder</text>
+<path d="M214,120 L426,120" class="case"/>
+<path d="M214,120 L426,120" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="120" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="125" text-anchor="middle" class="tag">S1</text>
+<rect x="278.4" y="106" width="119.19999999999999" height="28" rx="6" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="338.0" y="125" text-anchor="middle" class="pill">check 5.0 V</text>
+<path d="M214,162 L426,162" class="case"/>
+<path d="M214,162 L426,162" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="162" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="167" text-anchor="middle" class="tag">S2</text>
+<path d="M214,271.20000000000005 L426,271.20000000000005" class="case"/>
+<path d="M214,271.20000000000005 L426,271.20000000000005" stroke="#e8820c" class="wire"/>
+<circle cx="244" cy="271.20000000000005" r="14" fill="#fff" stroke="#e8820c" stroke-width="2.5"/>
+<text x="244" y="276.20000000000005" text-anchor="middle" class="tag">S3</text>
+<path d="M214,313.2 L426,313.2" class="case"/>
+<path d="M214,313.2 L426,313.2" stroke="#c9a400" class="wire"/>
+<circle cx="244" cy="313.2" r="14" fill="#fff" stroke="#c9a400" stroke-width="2.5"/>
+<text x="244" y="318.2" text-anchor="middle" class="tag">S4</text>
+<path d="M214,355.2 L426,355.2" class="case"/>
+<path d="M214,355.2 L426,355.2" stroke="#1f9d4d" class="wire"/>
+<circle cx="244" cy="355.2" r="14" fill="#fff" stroke="#1f9d4d" stroke-width="2.5"/>
+<text x="244" y="360.2" text-anchor="middle" class="tag">S5</text>
+<path d="M214,397.2 L426,397.2" class="case"/>
+<path d="M214,397.2 L426,397.2" stroke="#8a4fd3" class="wire"/>
+<circle cx="244" cy="397.2" r="14" fill="#fff" stroke="#8a4fd3" stroke-width="2.5"/>
+<text x="244" y="402.2" text-anchor="middle" class="tag">S6</text>
+<path d="M214,439.2 L426,439.2" class="case"/>
+<path d="M214,439.2 L426,439.2" stroke="#2a6fdb" class="wire"/>
+<circle cx="244" cy="439.2" r="14" fill="#fff" stroke="#2a6fdb" stroke-width="2.5"/>
+<text x="244" y="444.2" text-anchor="middle" class="tag">S7</text>
+<path d="M214,481.2 L426,481.2" class="case"/>
+<path d="M214,481.2 L426,481.2" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="481.2" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="486.2" text-anchor="middle" class="tag">S8</text>
+<path d="M214,716.4 L426,716.4" class="case"/>
+<path d="M214,716.4 L426,716.4" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="716.4" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="721.4" text-anchor="middle" class="tag">S9</text>
+<rect x="278.4" y="702.4" width="119.19999999999999" height="28" rx="6" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="338.0" y="721.4" text-anchor="middle" class="pill">3V3, not 5V</text>
+<path d="M214,758.4 L426,758.4" class="case"/>
+<path d="M214,758.4 L426,758.4" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="758.4" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="763.4" text-anchor="middle" class="tag">S10</text>
+<path d="M214,800.4 L426,800.4" class="case"/>
+<path d="M214,800.4 L426,800.4" stroke="#1f9d4d" class="wire"/>
+<circle cx="244" cy="800.4" r="14" fill="#fff" stroke="#1f9d4d" stroke-width="2.5"/>
+<text x="244" y="805.4" text-anchor="middle" class="tag">S11</text>
+<path d="M214,842.4 L426,842.4" class="case"/>
+<path d="M214,842.4 L426,842.4" stroke="#c9a400" class="wire"/>
+<circle cx="244" cy="842.4" r="14" fill="#fff" stroke="#c9a400" stroke-width="2.5"/>
+<text x="244" y="847.4" text-anchor="middle" class="tag">S12</text>
+<rect x="14" y="49.0" width="200" height="140" rx="8" class="part"/>
+<path d="M14,57.0 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#2f5fa8"/>
+<text x="24" y="70.0" class="pt" fill="#fff">ESP32-S3-DevKitC-1</text>
+<text x="24" y="87.0" class="ps" fill="#fff">screw terminals, same labels</text>
+<rect x="207" y="113" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="126.5" text-anchor="end" class="pin">5V</text>
+<rect x="207" y="155" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="168.5" text-anchor="end" class="pin">G</text>
+<rect x="426" y="49.0" width="200" height="140" rx="8" class="part"/>
+<path d="M426,57.0 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#b5651d"/>
+<text x="436" y="70.0" class="pt" fill="#fff">5 V mini buck</text>
+<text x="436" y="87.0" class="ps" fill="#fff">output side</text>
+<rect x="419" y="113" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="126.5" text-anchor="start" class="pin">OUT+</text>
+<rect x="419" y="155" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="168.5" text-anchor="start" class="pin">OUT-</text>
+<rect x="14" y="200.20000000000005" width="200" height="308" rx="8" class="part"/>
+<path d="M14,208.20000000000005 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#2f5fa8"/>
+<text x="24" y="221.20000000000005" class="pt" fill="#fff">ESP32-S3-DevKitC-1</text>
+<text x="24" y="238.20000000000005" class="ps" fill="#fff">same board</text>
+<rect x="207" y="264.20000000000005" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="277.70000000000005" text-anchor="end" class="pin">5</text>
+<rect x="207" y="306.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="319.7" text-anchor="end" class="pin">6</text>
+<rect x="207" y="348.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="361.7" text-anchor="end" class="pin">7</text>
+<rect x="207" y="390.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="403.7" text-anchor="end" class="pin">15</text>
+<rect x="207" y="432.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="445.7" text-anchor="end" class="pin">4</text>
+<rect x="207" y="474.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="487.7" text-anchor="end" class="pin">G</text>
+<rect x="426" y="200.20000000000005" width="200" height="434" rx="8" class="part"/>
+<path d="M426,208.20000000000005 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#3f8f4a"/>
+<text x="436" y="221.20000000000005" class="pt" fill="#fff">Pololu G2 24v13</text>
+<text x="436" y="238.20000000000005" class="ps" fill="#fff">small pins</text>
+<rect x="419" y="264.20000000000005" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="277.70000000000005" text-anchor="start" class="pin">PWM</text>
+<rect x="419" y="306.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="319.7" text-anchor="start" class="pin">DIR</text>
+<rect x="419" y="348.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="361.7" text-anchor="start" class="pin">SLP</text>
+<rect x="419" y="390.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="403.7" text-anchor="start" class="pin">FLT</text>
+<rect x="419" y="432.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="445.7" text-anchor="start" class="pin">CS</text>
+<rect x="419" y="474.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="487.7" text-anchor="start" class="pin">GND</text>
+<rect x="419" y="516.2" width="14" height="14" rx="2" class="term nc"/>
+<text x="442" y="529.7" text-anchor="start" class="pin nc">VREF</text>
+<rect x="419" y="558.2" width="14" height="14" rx="2" class="term nc"/>
+<text x="442" y="571.7" text-anchor="start" class="pin nc">3V3</text>
+<rect x="419" y="600.2" width="14" height="14" rx="2" class="term nc"/>
+<text x="442" y="613.7" text-anchor="start" class="pin nc">VM</text>
+<rect x="14" y="645.4" width="200" height="224" rx="8" class="part"/>
+<path d="M14,653.4 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#2f5fa8"/>
+<text x="24" y="666.4" class="pt" fill="#fff">ESP32-S3-DevKitC-1</text>
+<text x="24" y="683.4" class="ps" fill="#fff">same board</text>
+<rect x="207" y="709.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="722.9" text-anchor="end" class="pin">3V3</text>
+<rect x="207" y="751.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="764.9" text-anchor="end" class="pin">G</text>
+<rect x="207" y="793.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="806.9" text-anchor="end" class="pin">8</text>
+<rect x="207" y="835.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="848.9" text-anchor="end" class="pin">9</text>
+<rect x="426" y="645.4" width="200" height="266" rx="8" class="part"/>
+<path d="M426,653.4 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#7a4fb0"/>
+<text x="436" y="666.4" class="pt" fill="#fff">MT6701 encoder</text>
+<text x="436" y="683.4" class="ps" fill="#fff">3.3 V ONLY</text>
+<rect x="419" y="709.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="722.9" text-anchor="start" class="pin">VDD</text>
+<rect x="419" y="751.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="764.9" text-anchor="start" class="pin">GND</text>
+<rect x="419" y="793.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="806.9" text-anchor="start" class="pin">SDA</text>
+<rect x="419" y="835.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="848.9" text-anchor="start" class="pin">SCL</text>
+<rect x="419" y="877.4" width="14" height="14" rx="2" class="term nc"/>
+<text x="442" y="890.9" text-anchor="start" class="pin nc">Analog/PWM</text>
+<text x="14" y="892.4" text-anchor="start" class="note">Grey pins stay empty.</text>
+<text x="14" y="912.4" text-anchor="start" class="note">Any G terminal will do.</text>
+</svg>
+</div>
+<div class="tw"><table><thead><tr><th>Wire</th><th>From</th><th>To</th><th>Wire size</th><th>Notes</th></tr></thead><tbody>
+<tr><td>S1</td><td>Buck OUT+</td><td>DevKit 5V</td><td>22 AWG red</td><td>Check the buck reads 5.0 V with a meter BEFORE this wire goes on.</td></tr>
+<tr><td>S2</td><td>Buck OUT-</td><td>DevKit G</td><td>22 AWG black</td><td></td></tr>
+<tr><td>S3</td><td>DevKit 5</td><td>G2 PWM</td><td>22 AWG</td><td>20 kHz speed signal.</td></tr>
+<tr><td>S4</td><td>DevKit 6</td><td>G2 DIR</td><td>22 AWG</td><td></td></tr>
+<tr><td>S5</td><td>DevKit 7</td><td>G2 SLP</td><td>22 AWG</td><td>High = driver awake.</td></tr>
+<tr><td>S6</td><td>DevKit 15</td><td>G2 FLT</td><td>22 AWG</td><td>Low = fault. The firmware turns on the pull-up, no resistor needed.</td></tr>
+<tr><td>S7</td><td>DevKit 4</td><td>G2 CS</td><td>22 AWG</td><td>Motor current reading, 40 mV per amp.</td></tr>
+<tr><td>S8</td><td>DevKit G</td><td>G2 GND (small pin)</td><td>22 AWG black</td><td>Must be fitted or nothing works properly.</td></tr>
+<tr><td>S9</td><td>DevKit 3V3</td><td>Encoder VDD</td><td>22 AWG red</td><td>3V3 ONLY. 5 V here puts 5 V on GPIO 8 and 9 and kills them.</td></tr>
+<tr><td>S10</td><td>DevKit G</td><td>Encoder GND</td><td>22 AWG black</td><td></td></tr>
+<tr><td>S11</td><td>DevKit 8</td><td>Encoder SDA</td><td>22 AWG</td><td>Keep under about 20 cm, away from the motor leads.</td></tr>
+<tr><td>S12</td><td>DevKit 9</td><td>Encoder SCL</td><td>22 AWG</td><td></td></tr>
+</tbody></table></div></section>
+<section id="charging"><h2>3. Charging: charger, BMS, balancer</h2><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1143" width="640" height="1143" role="img" aria-label="3. Charging: charger, BMS, balancer">
+<style>
+        .bg{fill:#fbfaf6}
+        .ttl{font:700 22px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#1b1f24}
+        .part{fill:#fff;stroke:#1b1f24;stroke-width:2}
+        .pt{font:700 16px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif}
+        .ps{font:500 12.5px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;opacity:.92}
+        .pin{font:700 19px 'IBM Plex Mono','DejaVu Sans Mono',monospace;fill:#1b1f24}
+        .pin.nc{fill:#9aa3ad;font-weight:500}
+        .term{fill:#e9edf1;stroke:#1b1f24;stroke-width:2}
+        .term.nc{stroke:#9aa3ad;fill:#fff}
+        .wire{fill:none;stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round}
+        .case{fill:none;stroke:#fbfaf6;stroke-width:10;stroke-linejoin:round}
+        .tag{font:700 13px 'IBM Plex Mono','DejaVu Sans Mono',monospace;fill:#1b1f24}
+        .pill{font:700 14px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#1b1f24}
+        .note{font:500 14px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#4b5560}
+        </style>
+<rect class="bg" width="640" height="1143"/>
+<text x="14" y="34" class="ttl">3. Charging: charger, BMS, balancer</text>
+<path d="M214,120 L426,120" class="case"/>
+<path d="M214,120 L426,120" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="120" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="125" text-anchor="middle" class="tag">C1</text>
+<rect x="292.2" y="106" width="91.6" height="28" rx="6" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="338.0" y="125" text-anchor="middle" class="pill">3 A fuse</text>
+<path d="M214,162 L426,162" class="case"/>
+<path d="M214,162 L426,162" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="162" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="167" text-anchor="middle" class="tag">C2</text>
+<path d="M214,271.20000000000005 L426,271.20000000000005" class="case"/>
+<path d="M214,271.20000000000005 L426,271.20000000000005" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="271.20000000000005" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="276.20000000000005" text-anchor="middle" class="tag">C3</text>
+<rect x="292.2" y="257.20000000000005" width="91.6" height="28" rx="6" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="338.0" y="276.20000000000005" text-anchor="middle" class="pill">5 A fuse</text>
+<path d="M214,313.2 L300,313.2 L300,374.1 L426,374.1" class="case"/>
+<path d="M214,313.2 L300,313.2 L300,374.1 L426,374.1" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="313.2" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="318.2" text-anchor="middle" class="tag">C4</text>
+<path d="M214,523.2 L426,523.2" class="case"/>
+<path d="M214,523.2 L426,523.2" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="523.2" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="528.2" text-anchor="middle" class="tag">C5</text>
+<path d="M214,565.2 L426,565.2" class="case"/>
+<path d="M214,565.2 L426,565.2" stroke="#8a5a2b" class="wire"/>
+<circle cx="244" cy="565.2" r="14" fill="#fff" stroke="#8a5a2b" stroke-width="2.5"/>
+<text x="244" y="570.2" text-anchor="middle" class="tag">C6</text>
+<path d="M214,607.2 L426,607.2" class="case"/>
+<path d="M214,607.2 L426,607.2" stroke="#e8820c" class="wire"/>
+<circle cx="244" cy="607.2" r="14" fill="#fff" stroke="#e8820c" stroke-width="2.5"/>
+<text x="244" y="612.2" text-anchor="middle" class="tag">C7</text>
+<path d="M214,649.1999999999999 L426,649.1999999999999" class="case"/>
+<path d="M214,649.1999999999999 L426,649.1999999999999" stroke="#c9a400" class="wire"/>
+<circle cx="244" cy="649.1999999999999" r="14" fill="#fff" stroke="#c9a400" stroke-width="2.5"/>
+<text x="244" y="654.1999999999999" text-anchor="middle" class="tag">C8</text>
+<path d="M214,691.1999999999999 L426,691.1999999999999" class="case"/>
+<path d="M214,691.1999999999999 L426,691.1999999999999" stroke="#1f9d4d" class="wire"/>
+<circle cx="244" cy="691.1999999999999" r="14" fill="#fff" stroke="#1f9d4d" stroke-width="2.5"/>
+<text x="244" y="696.1999999999999" text-anchor="middle" class="tag">C9</text>
+<path d="M214,733.1999999999999 L426,733.1999999999999" class="case"/>
+<path d="M214,733.1999999999999 L426,733.1999999999999" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="733.1999999999999" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="738.1999999999999" text-anchor="middle" class="tag">C10</text>
+<path d="M214,842.4 L426,842.4" class="case"/>
+<path d="M214,842.4 L426,842.4" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="842.4" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="847.4" text-anchor="middle" class="tag">C11</text>
+<path d="M214,884.4 L426,884.4" class="case"/>
+<path d="M214,884.4 L426,884.4" stroke="#8a5a2b" class="wire"/>
+<circle cx="244" cy="884.4" r="14" fill="#fff" stroke="#8a5a2b" stroke-width="2.5"/>
+<text x="244" y="889.4" text-anchor="middle" class="tag">C12</text>
+<path d="M214,926.4 L426,926.4" class="case"/>
+<path d="M214,926.4 L426,926.4" stroke="#e8820c" class="wire"/>
+<circle cx="244" cy="926.4" r="14" fill="#fff" stroke="#e8820c" stroke-width="2.5"/>
+<text x="244" y="931.4" text-anchor="middle" class="tag">C13</text>
+<path d="M214,968.4 L426,968.4" class="case"/>
+<path d="M214,968.4 L426,968.4" stroke="#c9a400" class="wire"/>
+<circle cx="244" cy="968.4" r="14" fill="#fff" stroke="#c9a400" stroke-width="2.5"/>
+<text x="244" y="973.4" text-anchor="middle" class="tag">C14</text>
+<path d="M214,1010.4 L426,1010.4" class="case"/>
+<path d="M214,1010.4 L426,1010.4" stroke="#1f9d4d" class="wire"/>
+<circle cx="244" cy="1010.4" r="14" fill="#fff" stroke="#1f9d4d" stroke-width="2.5"/>
+<text x="244" y="1015.4" text-anchor="middle" class="tag">C15</text>
+<path d="M214,1052.4 L426,1052.4" class="case"/>
+<path d="M214,1052.4 L426,1052.4" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="1052.4" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="1057.4" text-anchor="middle" class="tag">C16</text>
+<rect x="14" y="49.0" width="200" height="140" rx="8" class="part"/>
+<path d="M14,57.0 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#4a5560"/>
+<text x="24" y="70.0" class="pt" fill="#fff">M12 2-pin socket</text>
+<text x="24" y="87.0" class="ps" fill="#fff">solar panel or 24 V adapter</text>
+<rect x="207" y="113" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="126.5" text-anchor="end" class="pin">+</text>
+<rect x="207" y="155" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="168.5" text-anchor="end" class="pin">-</text>
+<rect x="426" y="49.0" width="200" height="140" rx="8" class="part"/>
+<path d="M426,57.0 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#0f8a96"/>
+<text x="436" y="70.0" class="pt" fill="#fff">ZK-4KX charger</text>
+<text x="436" y="87.0" class="ps" fill="#fff">input side</text>
+<rect x="419" y="113" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="126.5" text-anchor="start" class="pin">IN+</text>
+<rect x="419" y="155" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="168.5" text-anchor="start" class="pin">IN-</text>
+<rect x="14" y="200.20000000000005" width="200" height="140" rx="8" class="part"/>
+<path d="M14,208.20000000000005 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#0f8a96"/>
+<text x="24" y="221.20000000000005" class="pt" fill="#fff">ZK-4KX charger</text>
+<text x="24" y="238.20000000000005" class="ps" fill="#fff">output side, set 20.2 V</text>
+<rect x="207" y="264.20000000000005" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="277.70000000000005" text-anchor="end" class="pin">OUT+</text>
+<rect x="207" y="306.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="319.7" text-anchor="end" class="pin">OUT-</text>
+<rect x="426" y="200.20000000000005" width="200" height="98" rx="8" class="part"/>
+<path d="M426,208.20000000000005 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#f2c200"/>
+<text x="436" y="221.20000000000005" class="pt" fill="#1b1f24">DeWalt pack</text>
+<text x="436" y="238.20000000000005" class="ps" fill="#1b1f24">contact block</text>
+<rect x="419" y="264.20000000000005" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="277.70000000000005" text-anchor="start" class="pin">B+</text>
+<rect x="426" y="303.1" width="200" height="98" rx="8" class="part"/>
+<path d="M426,311.1 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#b03a5b"/>
+<text x="436" y="324.1" class="pt" fill="#fff">5S BMS (HXYP)</text>
+<text x="436" y="341.1" class="ps" fill="#fff">big pad</text>
+<rect x="419" y="367.1" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="380.6" text-anchor="start" class="pin">P-</text>
+<rect x="14" y="452.20000000000005" width="200" height="308" rx="8" class="part"/>
+<path d="M14,460.20000000000005 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#f2c200"/>
+<text x="24" y="473.20000000000005" class="pt" fill="#1b1f24">DeWalt pack</text>
+<text x="24" y="490.20000000000005" class="ps" fill="#1b1f24">volts measured to B-</text>
+<rect x="207" y="516.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="529.7" text-anchor="end" class="pin">B-</text>
+<rect x="207" y="558.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="571.7" text-anchor="end" class="pin">C1  ~4 V</text>
+<rect x="207" y="600.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="613.7" text-anchor="end" class="pin">C2  ~8 V</text>
+<rect x="207" y="642.1999999999999" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="655.6999999999999" text-anchor="end" class="pin">C3  ~12 V</text>
+<rect x="207" y="684.1999999999999" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="697.6999999999999" text-anchor="end" class="pin">C4  ~16 V</text>
+<rect x="207" y="726.1999999999999" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="739.6999999999999" text-anchor="end" class="pin">B+  ~20 V</text>
+<rect x="426" y="452.20000000000005" width="200" height="308" rx="8" class="part"/>
+<path d="M426,460.20000000000005 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#b03a5b"/>
+<text x="436" y="473.20000000000005" class="pt" fill="#fff">5S BMS (HXYP)</text>
+<text x="436" y="490.20000000000005" class="ps" fill="#fff">B- pad and balance plug</text>
+<rect x="419" y="516.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="529.7" text-anchor="start" class="pin">B- big pad</text>
+<rect x="419" y="558.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="571.7" text-anchor="start" class="pin">B1</text>
+<rect x="419" y="600.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="613.7" text-anchor="start" class="pin">B2</text>
+<rect x="419" y="642.1999999999999" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="655.6999999999999" text-anchor="start" class="pin">B3</text>
+<rect x="419" y="684.1999999999999" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="697.6999999999999" text-anchor="start" class="pin">B4</text>
+<rect x="419" y="726.1999999999999" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="739.6999999999999" text-anchor="start" class="pin">B+ / B5</text>
+<rect x="14" y="771.4" width="200" height="308" rx="8" class="part"/>
+<path d="M14,779.4 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#f2c200"/>
+<text x="24" y="792.4" class="pt" fill="#1b1f24">DeWalt pack</text>
+<text x="24" y="809.4" class="ps" fill="#1b1f24">same contacts again</text>
+<rect x="207" y="835.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="848.9" text-anchor="end" class="pin">B-</text>
+<rect x="207" y="877.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="890.9" text-anchor="end" class="pin">C1  ~4 V</text>
+<rect x="207" y="919.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="932.9" text-anchor="end" class="pin">C2  ~8 V</text>
+<rect x="207" y="961.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="974.9" text-anchor="end" class="pin">C3  ~12 V</text>
+<rect x="207" y="1003.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="1016.9" text-anchor="end" class="pin">C4  ~16 V</text>
+<rect x="207" y="1045.4" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="1058.9" text-anchor="end" class="pin">B+  ~20 V</text>
+<rect x="426" y="771.4" width="200" height="350" rx="8" class="part"/>
+<path d="M426,779.4 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#c2571a"/>
+<text x="436" y="792.4" class="pt" fill="#fff">5S active balancer</text>
+<text x="436" y="809.4" class="ps" fill="#fff">QINIZX, plug in LAST</text>
+<rect x="419" y="835.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="848.9" text-anchor="start" class="pin">B-</text>
+<rect x="419" y="877.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="890.9" text-anchor="start" class="pin">B1+</text>
+<rect x="419" y="919.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="932.9" text-anchor="start" class="pin">B2+</text>
+<rect x="419" y="961.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="974.9" text-anchor="start" class="pin">B3+</text>
+<rect x="419" y="1003.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="1016.9" text-anchor="start" class="pin">B4+</text>
+<rect x="419" y="1045.4" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="1058.9" text-anchor="start" class="pin">B5+</text>
+<rect x="419" y="1087.4" width="14" height="14" rx="2" class="term nc"/>
+<text x="442" y="1100.9" text-anchor="start" class="pin nc">B6+</text>
+</svg>
+</div>
+<div class="tw"><table><thead><tr><th>Wire</th><th>From</th><th>To</th><th>Wire size</th><th>Notes</th></tr></thead><tbody>
+<tr><td>C1</td><td>M12 +</td><td>ZK-4KX IN+</td><td>18 to 20 AWG red</td><td>Through the 3 A fuse.</td></tr>
+<tr><td>C2</td><td>M12 -</td><td>ZK-4KX IN-</td><td>18 to 20 AWG black</td><td>Goes nowhere else. Do not join it to pack negative.</td></tr>
+<tr><td>C3</td><td>ZK-4KX OUT+</td><td>Pack B+</td><td>18 to 20 AWG red</td><td>Through the 5 A fuse, fuse at the pack end. Joins B+ on the pack side of the 30 A fuse.</td></tr>
+<tr><td>C4</td><td>ZK-4KX OUT-</td><td>BMS P-</td><td>18 to 20 AWG black</td><td>Only to P-. Not straight to the pack.</td></tr>
+<tr><td>C5</td><td>BMS B- (big pad)</td><td>Pack B-</td><td>18 to 20 AWG black</td><td>Connect this before the balance plug.</td></tr>
+<tr><td>C6</td><td>BMS B1</td><td>Pack C1 (about 4 V)</td><td>22 AWG</td><td>Lowest tap.</td></tr>
+<tr><td>C7</td><td>BMS B2</td><td>Pack C2 (about 8 V)</td><td>22 AWG</td><td></td></tr>
+<tr><td>C8</td><td>BMS B3</td><td>Pack C3 (about 12 V)</td><td>22 AWG</td><td></td></tr>
+<tr><td>C9</td><td>BMS B4</td><td>Pack C4 (about 16 V)</td><td>22 AWG</td><td></td></tr>
+<tr><td>C10</td><td>BMS B+ (or B5)</td><td>Pack B+ (about 20 V)</td><td>22 AWG</td><td>Some boards also have a 0 V pin on the plug: that one goes to pack B-.</td></tr>
+<tr><td>C11</td><td>Balancer B-</td><td>Pack B-</td><td>22 AWG black</td><td></td></tr>
+<tr><td>C12</td><td>Balancer B1+</td><td>Pack C1 (about 4 V)</td><td>22 AWG</td><td></td></tr>
+<tr><td>C13</td><td>Balancer B2+</td><td>Pack C2 (about 8 V)</td><td>22 AWG</td><td></td></tr>
+<tr><td>C14</td><td>Balancer B3+</td><td>Pack C3 (about 12 V)</td><td>22 AWG</td><td></td></tr>
+<tr><td>C15</td><td>Balancer B4+</td><td>Pack C4 (about 16 V)</td><td>22 AWG</td><td></td></tr>
+<tr><td>C16</td><td>Balancer B5+</td><td>Pack B+ (about 20 V)</td><td>22 AWG</td><td>B6+ stays empty.</td></tr>
+</tbody></table></div></section>
+<section id="remote"><h2>4. Remote: XIAO, buttons, LED, LiPo</h2><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 523" width="640" height="523" role="img" aria-label="4. Remote: XIAO, buttons, LED, LiPo">
+<style>
+        .bg{fill:#fbfaf6}
+        .ttl{font:700 22px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#1b1f24}
+        .part{fill:#fff;stroke:#1b1f24;stroke-width:2}
+        .pt{font:700 16px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif}
+        .ps{font:500 12.5px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;opacity:.92}
+        .pin{font:700 19px 'IBM Plex Mono','DejaVu Sans Mono',monospace;fill:#1b1f24}
+        .pin.nc{fill:#9aa3ad;font-weight:500}
+        .term{fill:#e9edf1;stroke:#1b1f24;stroke-width:2}
+        .term.nc{stroke:#9aa3ad;fill:#fff}
+        .wire{fill:none;stroke-width:4.5;stroke-linejoin:round;stroke-linecap:round}
+        .case{fill:none;stroke:#fbfaf6;stroke-width:10;stroke-linejoin:round}
+        .tag{font:700 13px 'IBM Plex Mono','DejaVu Sans Mono',monospace;fill:#1b1f24}
+        .pill{font:700 14px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#1b1f24}
+        .note{font:500 14px 'IBM Plex Sans','DejaVu Sans',Arial,sans-serif;fill:#4b5560}
+        </style>
+<rect class="bg" width="640" height="523"/>
+<text x="14" y="34" class="ttl">4. Remote: XIAO, buttons, LED, LiPo</text>
+<path d="M214,120 L426,120" class="case"/>
+<path d="M214,120 L426,120" stroke="#2a6fdb" class="wire"/>
+<circle cx="244" cy="120" r="14" fill="#fff" stroke="#2a6fdb" stroke-width="2.5"/>
+<text x="244" y="125" text-anchor="middle" class="tag">R1</text>
+<path d="M214,162 L426,162" class="case"/>
+<path d="M214,162 L426,162" stroke="#1f9d4d" class="wire"/>
+<circle cx="244" cy="162" r="14" fill="#fff" stroke="#1f9d4d" stroke-width="2.5"/>
+<text x="244" y="167" text-anchor="middle" class="tag">R2</text>
+<path d="M214,204 L426,204" class="case"/>
+<path d="M214,204 L426,204" stroke="#e8820c" class="wire"/>
+<circle cx="244" cy="204" r="14" fill="#fff" stroke="#e8820c" stroke-width="2.5"/>
+<text x="244" y="209" text-anchor="middle" class="tag">R3</text>
+<path d="M214,246 L426,246" class="case"/>
+<path d="M214,246 L426,246" stroke="#c9a400" class="wire"/>
+<circle cx="244" cy="246" r="14" fill="#fff" stroke="#c9a400" stroke-width="2.5"/>
+<text x="244" y="251" text-anchor="middle" class="tag">R4</text>
+<rect x="296.8" y="232" width="82.39999999999999" height="28" rx="6" fill="#fff" stroke="#c9a400" stroke-width="2.5"/>
+<text x="338.0" y="251" text-anchor="middle" class="pill">330 ohm</text>
+<path d="M576,120 L610,120" class="case"/>
+<path d="M576,120 L610,120" stroke="#22262b" class="wire"/>
+<path d="M576,162 L610,162" class="case"/>
+<path d="M576,162 L610,162" stroke="#22262b" class="wire"/>
+<path d="M576,204 L610,204" class="case"/>
+<path d="M576,204 L610,204" stroke="#22262b" class="wire"/>
+<path d="M576,246 L610,246" class="case"/>
+<path d="M576,246 L610,246" stroke="#22262b" class="wire"/>
+<path d="M214,288 L610,288 L610,120" class="case"/>
+<path d="M214,288 L610,288 L610,120" stroke="#22262b" class="wire"/>
+<circle cx="610" cy="162" r="6.5" fill="#22262b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="610" cy="204" r="6.5" fill="#22262b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="610" cy="246" r="6.5" fill="#22262b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="244" cy="288" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="293" text-anchor="middle" class="tag">R5</text>
+<path d="M214,397.2 L426,397.2" class="case"/>
+<path d="M214,397.2 L426,397.2" stroke="#d62f2f" class="wire"/>
+<circle cx="244" cy="397.2" r="14" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="244" y="402.2" text-anchor="middle" class="tag">R6</text>
+<rect x="273.8" y="383.2" width="128.39999999999998" height="28" rx="6" fill="#fff" stroke="#d62f2f" stroke-width="2.5"/>
+<text x="338.0" y="402.2" text-anchor="middle" class="pill">slide switch</text>
+<path d="M214,439.2 L426,439.2" class="case"/>
+<path d="M214,439.2 L426,439.2" stroke="#22262b" class="wire"/>
+<circle cx="244" cy="439.2" r="14" fill="#fff" stroke="#22262b" stroke-width="2.5"/>
+<text x="244" y="444.2" text-anchor="middle" class="tag">R7</text>
+<rect x="14" y="49.0" width="200" height="266" rx="8" class="part"/>
+<path d="M14,57.0 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#2f5fa8"/>
+<text x="24" y="70.0" class="pt" fill="#fff">XIAO ESP32-C3</text>
+<text x="24" y="87.0" class="ps" fill="#fff">top side pins</text>
+<rect x="207" y="113" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="126.5" text-anchor="end" class="pin">D1</text>
+<rect x="207" y="155" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="168.5" text-anchor="end" class="pin">D2</text>
+<rect x="207" y="197" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="210.5" text-anchor="end" class="pin">D3</text>
+<rect x="207" y="239" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="252.5" text-anchor="end" class="pin">D10</text>
+<rect x="207" y="281" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="294.5" text-anchor="end" class="pin">GND</text>
+<rect x="426" y="103" width="150" height="34" rx="8" class="part"/><text x="501.0" y="126" text-anchor="middle" class="pt" fill="#1b1f24">Left button</text><rect x="419" y="113" width="14" height="14" rx="2" class="term"/><rect x="569" y="113" width="14" height="14" rx="2" class="term"/>
+<rect x="426" y="145" width="150" height="34" rx="8" class="part"/><text x="501.0" y="168" text-anchor="middle" class="pt" fill="#1b1f24">Right button</text><rect x="419" y="155" width="14" height="14" rx="2" class="term"/><rect x="569" y="155" width="14" height="14" rx="2" class="term"/>
+<rect x="426" y="187" width="150" height="34" rx="8" class="part"/><text x="501.0" y="210" text-anchor="middle" class="pt" fill="#1b1f24">Stop button</text><rect x="419" y="197" width="14" height="14" rx="2" class="term"/><rect x="569" y="197" width="14" height="14" rx="2" class="term"/>
+<rect x="426" y="229" width="150" height="34" rx="8" class="part"/><text x="501.0" y="252" text-anchor="middle" class="pt" fill="#1b1f24">LED</text><rect x="419" y="239" width="14" height="14" rx="2" class="term"/><rect x="569" y="239" width="14" height="14" rx="2" class="term"/>
+<text x="600" y="312" text-anchor="end" class="note">all four returns join the one GND pin</text>
+<rect x="14" y="326.2" width="200" height="140" rx="8" class="part"/>
+<path d="M14,334.2 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#2f5fa8"/>
+<text x="24" y="347.2" class="pt" fill="#fff">XIAO ESP32-C3</text>
+<text x="24" y="364.2" class="ps" fill="#fff">same board, pads underneath</text>
+<rect x="207" y="390.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="403.7" text-anchor="end" class="pin">BAT+</text>
+<rect x="207" y="432.2" width="14" height="14" rx="2" class="term"/>
+<text x="198" y="445.7" text-anchor="end" class="pin">BAT-</text>
+<rect x="426" y="326.2" width="200" height="140" rx="8" class="part"/>
+<path d="M426,334.2 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v36 h-200 z" fill="#b03a5b"/>
+<text x="436" y="347.2" class="pt" fill="#fff">LiPo 3.7 V</text>
+<text x="436" y="364.2" class="ps" fill="#fff">1,000 mAh, check polarity</text>
+<rect x="419" y="390.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="403.7" text-anchor="start" class="pin">red +</text>
+<rect x="419" y="432.2" width="14" height="14" rx="2" class="term"/>
+<text x="442" y="445.7" text-anchor="start" class="pin">black -</text>
+<text x="14" y="495.2" text-anchor="start" class="note">LED: long leg to the resistor, short leg to GND.</text>
+</svg>
+</div>
+<div class="tw"><table><thead><tr><th>Wire</th><th>From</th><th>To</th><th>Wire size</th><th>Notes</th></tr></thead><tbody>
+<tr><td>R1</td><td>XIAO D1 (GPIO 3)</td><td>Left button, other leg to GND</td><td>thin wire</td><td>No resistor needed.</td></tr>
+<tr><td>R2</td><td>XIAO D2 (GPIO 4)</td><td>Right button, other leg to GND</td><td>thin wire</td><td></td></tr>
+<tr><td>R3</td><td>XIAO D3 (GPIO 5)</td><td>Stop button, other leg to GND</td><td>thin wire</td><td>Optional. Leave it off if you like.</td></tr>
+<tr><td>R4</td><td>XIAO D10 (GPIO 10)</td><td>330 ohm resistor, then LED long leg</td><td>thin wire</td><td>LED short leg to GND.</td></tr>
+<tr><td>R5</td><td>XIAO GND</td><td>Button legs and LED short leg</td><td>thin wire</td><td>The XIAO has one GND pin. Join all four returns to it.</td></tr>
+<tr><td>R6</td><td>XIAO BAT+ pad (underside)</td><td>LiPo red +</td><td>thin wire</td><td>Through the slide switch. No reverse protection on these pads.</td></tr>
+<tr><td>R7</td><td>XIAO BAT- pad (underside)</td><td>LiPo black -</td><td>thin wire</td><td>BAT- is the pad that beeps to the GND pin on a continuity test.</td></tr>
+</tbody></table></div></section>
+<section><h2>Checked against the firmware</h2><ul>
+<li><b>Head pins all work on the N16R8 board.</b> The firmware uses GPIO 4, 5, 6, 7, 15, 8 and 9. None of them is taken by the N16R8 module&#x27;s memory (that is GPIO 35, 36, 37), by the boot-mode pins (0, 3, 45, 46) or by USB (19, 20). No firmware change needed.</li>
+<li><b>Status light pin is the one thing I could not confirm.</b> The firmware drives the RGB light on GPIO 48 (DevKitC-1 v1.0). Version 1.1 boards use GPIO 38, and some clones leave the light disconnected behind two small solder pads marked RGB. If the light stays dark, change PIN_RGB_LED to 38 in coweye_head/config.h, and if that does not help, bridge the RGB pads. The motor control does not depend on it.</li>
+<li><b>Remote pins all work on the XIAO ESP32-C3.</b> D1, D2, D3 and D10 are GPIO 3, 4, 5 and 10. None is a boot-mode pin (those are D0, D8, D9).</li>
+<li><b>Driver setting already matches.</b> config.h has DRIVER_MODEL 2413, which is the G2 24v13 you ordered.</li>
+<li><b>Not wired in this build.</b> Pack TH and ID, the G2&#x27;s VREF, 3V3 and VM pins, the encoder&#x27;s Analog/PWM pin, and battery voltage sensing (PIN_VBAT is off in the firmware).</li>
+</ul></section><section><h2>Handy to know</h2><ul>
+<li>DevKit terminal order along the board, for finding them: one side reads 3V3, 3V3, RST, 4, 5, 6, 7, 15, 16, 17, 18, 8, 3, 46, 9, 10, 11, 12, 13, 14, 5V, G. The other side has G at one end and two more G at the far end.</li>
+<li>XIAO pin order with the USB socket at the top: left side D0, D1, D2, D3, D4, D5, D6. Right side 5V, GND, 3V3, D10, D9, D8, D7.</li>
+<li>If the app says no encoder, add a 4.7 k resistor from SDA to 3V3 and another from SCL to 3V3. Some MT6701 breakouts have no pull-ups.</li>
+<li>The balancer draws about 7 mA all the time. With no sun or adapter for a few weeks it will run the pack down, so unplug it for storage.</li>
+<li>The mini buck boards differ: yours may be marked VIN / GND / VOUT (one shared GND) instead of IN+ / IN- / OUT+ / OUT-.</li>
+</ul></section><section class="src"><h2>Where the pin information came from</h2><ul>
+<li><a href="https://www.pololu.com/product/2992">Pololu G2 24v13 product page (pins, 40 mV/A, capacitor pads)</a></li>
+<li><a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html">Espressif ESP32-S3-DevKitC-1 user guide (header order, GPIO 35 to 37, RGB pin)</a></li>
+<li><a href="https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/">Seeed XIAO ESP32C3 wiki (pin map, boot pins, battery)</a></li>
+<li><a href="https://mirror.sevarg.net/2016/09/11/dewalt-20v-max-30ah-battery-pack/">DeWalt 20V Max pack teardown (terminals, tap voltages, no cut-off)</a></li>
+<li><a href="https://manuals.plus/asin/B0D44JVLTM">ZK-4KX manual (terminals, setting voltage and current)</a></li>
+<li><a href="https://manuals.plus/asin/B096NMSNC7">QINIZX active balancer manual (wire order, 7 mA draw)</a></li>
+</ul><p>The HXYP-5S-B530 BMS sheet could not be opened, so its balance pin labels are the usual ones for this style of board and need checking against the board itself.</p></section>
+<footer>Pin numbers match coweye_head/config.h and coweye_remote/config.h in the firmware folder.</footer>
+</main></body></html>

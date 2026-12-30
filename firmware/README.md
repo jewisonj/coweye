@@ -43,6 +43,8 @@ amber = stopped, blinking amber = waiting for a zero command, red = fault.
 
 ## Wiring
 
+**Full wiring diagram of the prototype, with every wire listed: [wiring/WIRING.md](wiring/WIRING.md)** (phone-friendly page: `wiring/wiring.html`).
+
 **Set the driver model first.** `coweye_head/config.h` has `#define DRIVER_MODEL 2413` (G2 24v13). Change it
 to `2421` for the G2 24v21. It sets the current-sense scale and the stall cutout. The wrong value makes the
 amps reading off by a factor of two.
