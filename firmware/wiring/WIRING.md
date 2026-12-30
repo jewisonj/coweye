@@ -13,7 +13,7 @@ Phone-friendly page with the same content: open `wiring.html`. Pin numbers come 
 - **Diode direction.** 1N5822 band toward the buck converter. Backwards, the board simply never powers up.
 - **Measure every cell tap before plugging in the BMS or balancer.** With the pack in the donor block, measure each contact against B-: about 4, 8, 12, 16 and 20 V. Wire them in that rising order. One tap out of order destroys the balancer or BMS at once. Connect B- first, plug the balancer in last. I could not open the BMS maker's sheet, so match its balance pins by the labels on your board, not by position.
 - **Set the charger before it meets the pack.** Power the ZK-4KX from the panel or adapter with nothing on its output, set 20.2 V, set the current (0.7 A for the 30 W panel, about 1.5 A for the wall adapter), then connect. Its OUT- goes only to BMS P-, and IN- only to the M12.
-- **LiPo polarity on the XIAO.** The battery pads have no reverse protection and plug-in LiPo leads are not always red = plus. Check the lead with a meter. BAT- is the pad that has continuity to the GND pin.
+- **LiPo polarity on the XIAO.** Plug-in LiPo leads are not always red = plus, and a reversed cell can destroy the board. Check the lead with a meter. BAT- is the pad that has continuity to the GND pin. On the S3, Seeed says it is the pad nearer the USB socket.
 - **USB and pack power together.** Espressif says to power the board from one source at a time. Genuine boards have a diode that makes USB plus the 5V terminal harmless, but I could not confirm the AITRIP clone has it. To be safe, lift wire S1 while the USB cable is in.
 - **Never connect the G2's 3V3 or VM pins to the DevKit.** They are outputs. The only wires between the two boards are S3 to S8.
 
@@ -82,26 +82,27 @@ Phone-friendly page with the same content: open `wiring.html`. Pin numbers come 
 
 | Wire | From | To | Wire size | Notes |
 |---|---|---|---|---|
-| R1 | XIAO D1 (GPIO 3) | Left button, other leg to GND | thin wire | No resistor needed. |
-| R2 | XIAO D2 (GPIO 4) | Right button, other leg to GND | thin wire |  |
-| R3 | XIAO D3 (GPIO 5) | Stop button, other leg to GND | thin wire | Optional. Leave it off if you like. |
-| R4 | XIAO D10 (GPIO 10) | 330 ohm resistor, then LED long leg | thin wire | LED short leg to GND. |
+| R1 | XIAO D1 | Left button, other leg to GND | thin wire | No resistor needed. |
+| R2 | XIAO D2 | Right button, other leg to GND | thin wire |  |
+| R3 | XIAO D3 | Stop button, other leg to GND | thin wire | Optional. Leave it off if you like. |
+| R4 | XIAO D10 | 330 ohm resistor, then LED long leg | thin wire | LED short leg to GND. |
 | R5 | XIAO GND | Button legs and LED short leg | thin wire | The XIAO has one GND pin. Join all four returns to it. |
-| R6 | XIAO BAT+ pad (underside) | LiPo red + | thin wire | Through the slide switch. No reverse protection on these pads. |
-| R7 | XIAO BAT- pad (underside) | LiPo black - | thin wire | BAT- is the pad that beeps to the GND pin on a continuity test. |
+| R6 | XIAO BAT+ pad (underside) | LiPo red + | thin wire | Through the slide switch. Wrong way round can destroy the board. |
+| R7 | XIAO BAT- pad (underside) | LiPo black - | thin wire | BAT- is the pad that beeps to the GND pin on a continuity test. On the S3 that is the pad nearer the USB socket. |
 
 ## Checked against the firmware
 
 - **Head pins all work on the N16R8 board.** The firmware uses GPIO 4, 5, 6, 7, 15, 8 and 9. None of them is taken by the N16R8 module's memory (that is GPIO 35, 36, 37), by the boot-mode pins (0, 3, 45, 46) or by USB (19, 20). No firmware change needed.
 - **Status light pin is the one thing I could not confirm.** The firmware drives the RGB light on GPIO 48 (DevKitC-1 v1.0). Version 1.1 boards use GPIO 38, and some clones leave the light disconnected behind two small solder pads marked RGB. If the light stays dark, change PIN_RGB_LED to 38 in coweye_head/config.h, and if that does not help, bridge the RGB pads. The motor control does not depend on it.
-- **Remote pins all work on the XIAO ESP32-C3.** D1, D2, D3 and D10 are GPIO 3, 4, 5 and 10. None is a boot-mode pin (those are D0, D8, D9).
+- **Remote wiring is the same on the XIAO ESP32-C3 and the XIAO ESP32-S3.** The firmware now names the pins D1, D2, D3 and D10 as printed on the board, and both boards have them, GND and the battery pads in the same places. Inside, D1, D2, D3, D10 are GPIO 3, 4, 5, 10 on the C3 and GPIO 2, 3, 4, 9 on the S3. In the Arduino IDE pick the board you actually have.
+- **Two real differences on the S3.** It charges the LiPo much more slowly: about 50 mA against about 380 mA on the C3, so a flat 1,000 mAh cell takes most of a day on USB instead of about three hours. And D2 (the Right button) is one of the S3's start-up option pins. With the chip's factory settings that option is ignored, so holding Right while switching on is harmless.
 - **Driver setting already matches.** config.h has DRIVER_MODEL 2413, which is the G2 24v13 you ordered.
 - **Not wired in this build.** Pack TH and ID, the G2's VREF, 3V3 and VM pins, the encoder's Analog/PWM pin, and battery voltage sensing (PIN_VBAT is off in the firmware).
 
 ## Handy to know
 
 - DevKit terminal order along the board, for finding them: one side reads 3V3, 3V3, RST, 4, 5, 6, 7, 15, 16, 17, 18, 8, 3, 46, 9, 10, 11, 12, 13, 14, 5V, G. The other side has G at one end and two more G at the far end.
-- XIAO pin order with the USB socket at the top: left side D0, D1, D2, D3, D4, D5, D6. Right side 5V, GND, 3V3, D10, D9, D8, D7.
+- XIAO pin order with the USB socket at the top, the same on the C3 and S3: left side D0, D1, D2, D3, D4, D5, D6. Right side 5V, GND, 3V3, D10, D9, D8, D7.
 - If the app says no encoder, add a 4.7 k resistor from SDA to 3V3 and another from SCL to 3V3. Some MT6701 breakouts have no pull-ups.
 - The balancer draws about 7 mA all the time. With no sun or adapter for a few weeks it will run the pack down, so unplug it for storage.
 - The mini buck boards differ: yours may be marked VIN / GND / VOUT (one shared GND) instead of IN+ / IN- / OUT+ / OUT-.
@@ -111,6 +112,7 @@ Phone-friendly page with the same content: open `wiring.html`. Pin numbers come 
 - [Pololu G2 24v13 product page (pins, 40 mV/A, capacitor pads)](https://www.pololu.com/product/2992)
 - [Espressif ESP32-S3-DevKitC-1 user guide (header order, GPIO 35 to 37, RGB pin)](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html)
 - [Seeed XIAO ESP32C3 wiki (pin map, boot pins, battery)](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/)
+- [Seeed XIAO ESP32-S3 wiki (pin map, battery pads, 50 mA charging)](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started)
 - [DeWalt 20V Max pack teardown (terminals, tap voltages, no cut-off)](https://mirror.sevarg.net/2016/09/11/dewalt-20v-max-30ah-battery-pack/)
 - [ZK-4KX manual (terminals, setting voltage and current)](https://manuals.plus/asin/B0D44JVLTM)
 - [QINIZX active balancer manual (wire order, 7 mA draw)](https://manuals.plus/asin/B096NMSNC7)
