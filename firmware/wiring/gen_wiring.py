@@ -222,12 +222,13 @@ b1 = p4.box("btn", RX, bw, 0, ["Left"], "Button", "", side="left", rail_pins=[0]
 p4.items.pop()  # buttons are drawn compactly below instead
 
 
-def small(part, row, label, title):
+def small(part, row, label, title, p=None):
     """One-row part with a terminal on each side."""
+    p = p or p4
     x, w = RX, 150
-    y = p4.rowy(row)
-    col = PART[part]
-    p4.items.append(
+    y = p.rowy(row)
+    p.maxy = max(p.maxy, y + 17)
+    p.items.append(
         f'<rect x="{x}" y="{y-17}" width="{w}" height="34" rx="8" class="part"/>'
         f'<text x="{x+w/2}" y="{y+6}" text-anchor="middle" class="pt" fill="#1b1f24">{html.escape(title)}</text>'
         f'<rect x="{x-7}" y="{y-7}" width="14" height="14" rx="2" class="term"/>'
@@ -258,7 +259,36 @@ p4.wire([xb["BAT+"], lp["red +"]], "red", "R6", "slide switch")
 p4.wire([xb["BAT-"], lp["black -"]], "black", "R7")
 p4.note(LX, p4.rowy(8.6) + 14, "LED: long leg to the resistor, short leg to GND.")
 
-PANELS = [p1, p2, p3, p4]
+# =====================================================================
+# 5. Head buttons
+# =====================================================================
+p5 = Panel("5_head_buttons", "5. Head buttons: Left, Right, Power")
+rail = 610
+eb = p5.box("esp", LX, LW, 0, ["10", "11", "12", "G"], "ESP32-S3-DevKitC-1", "switch wires")
+ends = []
+for i, (pin, name, col, tag) in enumerate([("10", "Left switch", "blue", "B1"), ("11", "Right switch", "green", "B2"),
+                                           ("12", "Power switch", "orange", "B3")]):
+    a, b = small("btn", i, pin, name, p5)
+    p5.wire([eb[pin], a], col, tag)
+    ends.append(b)
+for e_ in ends:
+    p5.wire([e_, (rail, e_[1])], "black")
+p5.wire([eb["G"], (rail, eb["G"][1]), (rail, ends[0][1])], "black", "B4", dots=[(rail, e_[1]) for e_ in ends[1:]])
+r = 5.4
+el = p5.box("esp", LX, LW, r, ["13", "14", "21", "G"], "ESP32-S3-DevKitC-1", "same board, lamp wires")
+ends = []
+for i, (pin, name, col, tag) in enumerate([("13", "Left lamp", "blue", "B5"), ("14", "Right lamp", "green", "B6"),
+                                           ("21", "Power lamp", "orange", "B7")]):
+    a, b = small("btn", r + i, pin, name, p5)
+    p5.wire([el[pin], a], col, tag, "to lamp +")
+    ends.append(b)
+for e_ in ends:
+    p5.wire([e_, (rail, e_[1])], "black")
+p5.wire([el["G"], (rail, el["G"][1]), (rail, ends[0][1])], "black", "B8", dots=[(rail, e_[1]) for e_ in ends[1:]])
+p5.note(LX, p5.rowy(r + 4) + 12, "Each button has 2 switch tags and 2 lamp tags (+ and -).")
+p5.note(LX, p5.rowy(r + 4) + 32, "Right-hand side of each part = its other tag, to G.")
+
+PANELS = [p1, p2, p3, p4, p5]
 
 # =====================================================================
 # Connection tables (one row per wire, tag matches the drawing)
@@ -308,6 +338,16 @@ T = {
         ("C15", "Balancer B4+", "Pack C4 (about 16 V)", "22 AWG", ""),
         ("C16", "Balancer B5+", "Pack B+ (about 20 V)", "22 AWG", "B6+ stays empty."),
     ],
+    "5_head_buttons": [
+        ("B1", "DevKit 10", "Left button, switch tag", "22 AWG", "Other switch tag to G. No resistor needed."),
+        ("B2", "DevKit 11", "Right button, switch tag", "22 AWG", "Other switch tag to G."),
+        ("B3", "DevKit 12", "Power button, switch tag", "22 AWG", "Other switch tag to G. This pin also wakes the board from sleep."),
+        ("B4", "DevKit G", "Second switch tag of all three buttons", "22 AWG black", "Daisy-chain one black wire button to button."),
+        ("B5", "DevKit 13", "Left button, lamp +", "22 AWG", "Lamp - to G."),
+        ("B6", "DevKit 14", "Right button, lamp +", "22 AWG", "Lamp - to G."),
+        ("B7", "DevKit 21", "Power button, lamp +", "22 AWG", "Lamp - to G."),
+        ("B8", "DevKit G", "Lamp - of all three buttons", "22 AWG black", "Can share the B4 wire."),
+    ],
     "4_remote": [
         ("R1", "XIAO D1", "Left button, other leg to GND", "thin wire", "No resistor needed."),
         ("R2", "XIAO D2", "Right button, other leg to GND", "thin wire", ""),
@@ -319,7 +359,7 @@ T = {
     ],
 }
 
-INTRO = ("Four drawings, one per part of the build. Every wire has a tag (P1, S3 ...) that matches a row in the table "
+INTRO = ("Five drawings, one per part of the build. Every wire has a tag (P1, S3 ...) that matches a row in the table "
          "under it. Pin names are the labels printed on the boards. Parts are drawn by where the wires go, not by "
          "where the pins sit on the board, and a part that appears twice (same header colour, same name) is the same "
          "physical part. Wires that cross without a dot are not joined.")
@@ -328,6 +368,8 @@ CHECKS = [
     ("Head pins all work on the N16R8 board",
      "The firmware uses GPIO 4, 5, 6, 7, 15, 8 and 9. None of them is taken by the N16R8 module's memory "
      "(that is GPIO 35, 36, 37), by the boot-mode pins (0, 3, 45, 46) or by USB (19, 20). No firmware change needed."),
+    ("Head button pins work too",
+     "The lighted buttons use GPIO 10, 11, 12 (switches) and 13, 14, 21 (lamps). All six are free on the N16R8 board and have their own screw terminals."),
     ("Status light pin is the one thing I could not confirm",
      "The firmware drives the RGB light on GPIO 48 (DevKitC-1 v1.0). Version 1.1 boards use GPIO 38, and some clones "
      "leave the light disconnected behind two small solder pads marked RGB. If the light stays dark, change "
@@ -371,6 +413,10 @@ DANGER = [
     ("USB and pack power together",
      "Espressif says to power the board from one source at a time. Genuine boards have a diode that makes USB plus the 5V terminal harmless, "
      "but I could not confirm the AITRIP clone has it. To be safe, lift wire S1 while the USB cable is in."),
+    ("Button lamps: check the voltage rating before wiring them to a pin",
+     "The firmware lights each lamp straight from a 3.3 V pin, which suits buttons rated 3 to 6 V or 3 to 9 V (resistor built in). "
+     "A 12 V or 24 V lamp will not hurt anything but will barely glow. A bare LED with no resistor needs about 150 ohm in series or it overloads the pin. "
+     "Never feed a lamp from 5 V or the battery with its other side on a pin."),
     ("Never connect the G2's 3V3 or VM pins to the DevKit",
      "They are outputs. The only wires between the two boards are S3 to S8."),
 ]
@@ -460,7 +506,7 @@ def page(svgs):
     o = ['<!DOCTYPE html>', '<html lang="en"><head><meta charset="utf-8">',
          '<meta name="viewport" content="width=device-width, initial-scale=1">',
          '<title>CowEye prototype wiring</title>',
-         '<meta name="claude:search" content="Wiring diagram for the CowEye mechanical cow flag prototype. Four drawings with pin labels and a table of every wire: battery, motor driver and 5 V supply, ESP32-S3 controller with driver and encoder, solar or adapter charging with BMS and balancer, and the handheld remote. Also called a hookup guide, schematic or connection list.">',
+         '<meta name="claude:search" content="Wiring diagram for the CowEye mechanical cow flag prototype. Five drawings with pin labels and a table of every wire: battery, motor driver and 5 V supply, ESP32-S3 controller with driver and encoder, solar or adapter charging with BMS and balancer, the handheld remote, and the lighted buttons on the head. Also called a hookup guide, schematic or connection list.">',
          '<link rel="preconnect" href="https://fonts.googleapis.com">',
          '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">',
          f'<style>{PAGE_CSS}</style></head><body><main>',

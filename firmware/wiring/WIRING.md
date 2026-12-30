@@ -1,6 +1,6 @@
 # CowEye prototype wiring
 
-Four drawings, one per part of the build. Every wire has a tag (P1, S3 ...) that matches a row in the table under it. Pin names are the labels printed on the boards. Parts are drawn by where the wires go, not by where the pins sit on the board, and a part that appears twice (same header colour, same name) is the same physical part. Wires that cross without a dot are not joined.
+Five drawings, one per part of the build. Every wire has a tag (P1, S3 ...) that matches a row in the table under it. Pin names are the labels printed on the boards. Parts are drawn by where the wires go, not by where the pins sit on the board, and a part that appears twice (same header colour, same name) is the same physical part. Wires that cross without a dot are not joined.
 
 Phone-friendly page with the same content: open `wiring.html`. Pin numbers come from `../coweye_head/config.h` and `../coweye_remote/config.h`.
 
@@ -15,6 +15,7 @@ Phone-friendly page with the same content: open `wiring.html`. Pin numbers come 
 - **Set the charger before it meets the pack.** Power the ZK-4KX from the panel or adapter with nothing on its output, set 20.2 V, set the current (0.7 A for the 30 W panel, about 1.5 A for the wall adapter), then connect. Its OUT- goes only to BMS P-, and IN- only to the M12.
 - **LiPo polarity on the XIAO.** Plug-in LiPo leads are not always red = plus, and a reversed cell can destroy the board. Check the lead with a meter. BAT- is the pad that has continuity to the GND pin. On the S3, Seeed says it is the pad nearer the USB socket.
 - **USB and pack power together.** Espressif says to power the board from one source at a time. Genuine boards have a diode that makes USB plus the 5V terminal harmless, but I could not confirm the AITRIP clone has it. To be safe, lift wire S1 while the USB cable is in.
+- **Button lamps: check the voltage rating before wiring them to a pin.** The firmware lights each lamp straight from a 3.3 V pin, which suits buttons rated 3 to 6 V or 3 to 9 V (resistor built in). A 12 V or 24 V lamp will not hurt anything but will barely glow. A bare LED with no resistor needs about 150 ohm in series or it overloads the pin. Never feed a lamp from 5 V or the battery with its other side on a pin.
 - **Never connect the G2's 3V3 or VM pins to the DevKit.** They are outputs. The only wires between the two boards are S3 to S8.
 
 ## 1. Head power: pack, driver, motor, 5 V
@@ -90,9 +91,25 @@ Phone-friendly page with the same content: open `wiring.html`. Pin numbers come 
 | R6 | XIAO BAT+ pad (underside) | LiPo red + | thin wire | Through the slide switch. Wrong way round can destroy the board. |
 | R7 | XIAO BAT- pad (underside) | LiPo black - | thin wire | BAT- is the pad that beeps to the GND pin on a continuity test. On the S3 that is the pad nearer the USB socket. |
 
+## 5. Head buttons: Left, Right, Power
+
+![5. Head buttons: Left, Right, Power](5_head_buttons.png)
+
+| Wire | From | To | Wire size | Notes |
+|---|---|---|---|---|
+| B1 | DevKit 10 | Left button, switch tag | 22 AWG | Other switch tag to G. No resistor needed. |
+| B2 | DevKit 11 | Right button, switch tag | 22 AWG | Other switch tag to G. |
+| B3 | DevKit 12 | Power button, switch tag | 22 AWG | Other switch tag to G. This pin also wakes the board from sleep. |
+| B4 | DevKit G | Second switch tag of all three buttons | 22 AWG black | Daisy-chain one black wire button to button. |
+| B5 | DevKit 13 | Left button, lamp + | 22 AWG | Lamp - to G. |
+| B6 | DevKit 14 | Right button, lamp + | 22 AWG | Lamp - to G. |
+| B7 | DevKit 21 | Power button, lamp + | 22 AWG | Lamp - to G. |
+| B8 | DevKit G | Lamp - of all three buttons | 22 AWG black | Can share the B4 wire. |
+
 ## Checked against the firmware
 
 - **Head pins all work on the N16R8 board.** The firmware uses GPIO 4, 5, 6, 7, 15, 8 and 9. None of them is taken by the N16R8 module's memory (that is GPIO 35, 36, 37), by the boot-mode pins (0, 3, 45, 46) or by USB (19, 20). No firmware change needed.
+- **Head button pins work too.** The lighted buttons use GPIO 10, 11, 12 (switches) and 13, 14, 21 (lamps). All six are free on the N16R8 board and have their own screw terminals.
 - **Status light pin is the one thing I could not confirm.** The firmware drives the RGB light on GPIO 48 (DevKitC-1 v1.0). Version 1.1 boards use GPIO 38, and some clones leave the light disconnected behind two small solder pads marked RGB. If the light stays dark, change PIN_RGB_LED to 38 in coweye_head/config.h, and if that does not help, bridge the RGB pads. The motor control does not depend on it.
 - **Remote wiring is the same on the XIAO ESP32-C3 and the XIAO ESP32-S3.** The firmware now names the pins D1, D2, D3 and D10 as printed on the board, and both boards have them, GND and the battery pads in the same places. Inside, D1, D2, D3, D10 are GPIO 3, 4, 5, 10 on the C3 and GPIO 2, 3, 4, 9 on the S3. In the Arduino IDE pick the board you actually have.
 - **Two real differences on the S3.** It charges the LiPo much more slowly: about 50 mA against about 380 mA on the C3, so a flat 1,000 mAh cell takes most of a day on USB instead of about three hours. And D2 (the Right button) is one of the S3's start-up option pins. With the chip's factory settings that option is ignored, so holding Right while switching on is harmless.
