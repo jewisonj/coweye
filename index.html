@@ -210,7 +210,7 @@ function decodeStatus(d) {
   const f = d.getUint8(1);
   const tv = d.byteLength >= 19 ? d.getUint8(14) : 0;
   return { encoder: !!(tv & 1), posTrusted: !!(tv & 2), limitA: !!(tv & 4), limitB: !!(tv & 8),
-           atFwd: !!(tv & 16), atRev: !!(tv & 32), limitsActive: !!(tv & 64),
+           atFwd: !!(tv & 16), atRev: !!(tv & 32), limitsActive: !!(tv & 64), headLocal: !!(tv & 128),
            travel: d.byteLength >= 19 && d.getInt16(15, true) !== -32768 ? d.getInt16(15, true) / 1000 : null,
            turns: d.byteLength >= 19 ? d.getInt16(17, true) / 10 : 0,
            headLinked: !!(f & 1), stopLatched: !!(f & 2), fast: !!(f & 4), btnL: !!(f & 8), btnR: !!(f & 16),
@@ -437,6 +437,7 @@ function render() {
   if (!s.headLinked) banner('The remote cannot hear the flag. Is the flag powered?', 'bad');
   else if (s.headState === 4) banner(s.headFaults & 2 ? 'Flag fault: motor current too high. Let go, then try again.' : 'Flag fault: motor driver. Let go, then try again.', 'bad');
   else if (s.stopLatched) banner('Stopped. Tap RESUME or press a finger button.', '');
+  else if (s.headLocal) banner('The buttons on the flag are in use. They come first.', '');
   else if (s.btnL || s.btnR) banner('Finger button in use' + (s.fast ? ' (fast)' : ' (slow)') + '. Phone slider is paused.', '');
   else if (s.phoneLocked && slider !== 0) banner('Let the slider return to centre first.', '');
   else if (s.limitA && s.limitB && !s.limitsActive) banner('Travel limits lost their position. Speed is capped. See Travel limits.', 'bad');
