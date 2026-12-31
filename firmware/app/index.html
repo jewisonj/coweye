@@ -123,13 +123,15 @@
   </div>
   <details>
     <summary>Finger buttons and options</summary>
-    <div class="row">
-      <label>Button slow speed <span id="vSlow"></span></label>
-      <input type="range" id="slow" min="5" max="100" step="1">
+    <div class="hint">The finger buttons' fast speed is Max Speed. From rest the first press is always slow; a quick double press goes straight to fast.</div>
+    <label class="check"><input type="checkbox" id="slowRatio"> Slow speed follows Max Speed</label>
+    <div class="row" id="rowRatio">
+      <label>Slow is this much of Max <span id="vRatio"></span></label>
+      <input type="range" id="ratio" min="10" max="100" step="5">
     </div>
-    <div class="row">
-      <label>Button fast speed <span id="vFast"></span></label>
-      <input type="range" id="fast" min="5" max="100" step="1">
+    <div class="row" id="rowSlow">
+      <label>Slow speed <span id="vSlow"></span></label>
+      <input type="range" id="slow" min="5" max="100" step="1">
     </div>
     <div class="row">
       <label>Double-press window <span id="vRepress"></span></label>
@@ -194,8 +196,8 @@ function encodeControl(slider, stop, resume) {
 function encodeSettings(s) {
   const d = new DataView(new ArrayBuffer(8));
   d.setUint8(0, s.maxSpeedPct); d.setUint16(1, s.rampMs, true);
-  d.setUint8(3, s.slowPct); d.setUint8(4, s.fastPct);
-  d.setUint8(5, (s.dirSlow ? 1 : 0) | (s.invert ? 2 : 0));
+  d.setUint8(3, s.slowPct); d.setUint8(4, s.slowRatioPct);
+  d.setUint8(5, (s.dirSlow ? 1 : 0) | (s.invert ? 2 : 0) | (s.slowRatio ? 4 : 0));
   d.setUint16(6, s.repressMs, true);
   return d;
 }
@@ -203,13 +205,18 @@ function decodeSettings(d) {
   if (d.byteLength < 8) return null;
   const f = d.getUint8(5);
   return { maxSpeedPct: d.getUint8(0), rampMs: d.getUint16(1, true), slowPct: d.getUint8(3),
-           fastPct: d.getUint8(4), dirSlow: !!(f & 1), invert: !!(f & 2), repressMs: d.getUint16(6, true) };
+           slowRatioPct: d.getUint8(4), dirSlow: !!(f & 1), invert: !!(f & 2), slowRatio: !!(f & 4), repressMs: d.getUint16(6, true) };
+}
+function slowSpeed(s) {                      // same rule as the remote firmware
+  let v = s.slowRatio ? Math.floor((s.maxSpeedPct * s.slowRatioPct + 50) / 100) : s.slowPct;
+  return Math.max(5, Math.min(s.maxSpeedPct, v));
 }
 function decodeStatus(d) {
   if (d.byteLength < 14) return null;
   const f = d.getUint8(1);
   const tv = d.byteLength >= 19 ? d.getUint8(14) : 0;
-  return { encoder: !!(tv & 1), posTrusted: !!(tv & 2), limitA: !!(tv & 4), limitB: !!(tv & 8),
+  return { maxSpeedPct: d.byteLength >= 20 ? d.getUint8(19) : null,
+           encoder: !!(tv & 1), posTrusted: !!(tv & 2), limitA: !!(tv & 4), limitB: !!(tv & 8),
            atFwd: !!(tv & 16), atRev: !!(tv & 32), limitsActive: !!(tv & 64), headLocal: !!(tv & 128),
            travel: d.byteLength >= 19 && d.getInt16(15, true) !== -32768 ? d.getInt16(15, true) / 1000 : null,
            turns: d.byteLength >= 19 ? d.getInt16(17, true) / 10 : 0,
@@ -227,27 +234,29 @@ let busy = false;           // one Bluetooth operation at a time
 let slider = 0;             // -1000..1000
 let stopReq = 0, resumeReq = 0;   // timestamps until which the flag is sent
 let lastStatus = null, lastStatusAt = 0;
-let settings = { maxSpeedPct: 50, rampMs: 600, slowPct: 25, fastPct: 50, dirSlow: false, invert: false, repressMs: 250 };
+let settings = { maxSpeedPct: 50, rampMs: 600, slowPct: 25, slowRatioPct: 75, slowRatio: true, dirSlow: false, invert: false, repressMs: 250 };
 let settingsTimer = null, settingsDirty = false;
 let wakeLock = null;
 
 // ---------- settings UI ----------
 function showSettings() {
   $('ramp').value = settings.rampMs; $('max').value = settings.maxSpeedPct;
-  $('slow').value = settings.slowPct; $('fast').value = settings.fastPct; $('repress').value = settings.repressMs;
-  $('dirSlow').checked = settings.dirSlow; $('invert').checked = settings.invert;
+  $('slow').value = settings.slowPct; $('ratio').value = settings.slowRatioPct; $('repress').value = settings.repressMs;
+  $('dirSlow').checked = settings.dirSlow; $('invert').checked = settings.invert; $('slowRatio').checked = settings.slowRatio;
   showSettingLabels();
 }
 function showSettingLabels() {
   $('vRamp').textContent = (settings.rampMs / 1000).toFixed(2) + ' s';
   $('vMax').textContent = settings.maxSpeedPct + '%';
-  $('vSlow').textContent = settings.slowPct + '%';
-  $('vFast').textContent = settings.fastPct + '%';
+  $('vSlow').textContent = slowSpeed(settings) + '%';
+  $('vRatio').textContent = settings.slowRatioPct + '% (slow = ' + slowSpeed(settings) + '%)';
+  $('rowRatio').style.display = settings.slowRatio ? '' : 'none';
+  $('rowSlow').style.display = settings.slowRatio ? 'none' : '';
   $('vRepress').textContent = settings.repressMs + ' ms';
 }
 function readSettingsUi() {
   settings = { rampMs: +$('ramp').value, maxSpeedPct: +$('max').value, slowPct: +$('slow').value,
-               fastPct: +$('fast').value, repressMs: +$('repress').value,
+               slowRatioPct: +$('ratio').value, repressMs: +$('repress').value, slowRatio: $('slowRatio').checked,
                dirSlow: $('dirSlow').checked, invert: $('invert').checked };
   showSettingLabels();
   try { localStorage.setItem('coweye-settings', JSON.stringify(settings)); } catch (e) {}
@@ -255,6 +264,9 @@ function readSettingsUi() {
   clearTimeout(settingsTimer);
   settingsTimer = setTimeout(pushSettings, 200);
 }
+let maxTouchedAt = 0;
+function busyMax() { return Date.now() - maxTouchedAt < 1500; }   // finger still on the Max Speed slider
+$('max').addEventListener('input', () => { maxTouchedAt = Date.now(); });
 async function pushSettings() {
   if (!link || !settingsDirty) return;
   if (busy) { settingsTimer = setTimeout(pushSettings, 60); return; }
@@ -263,7 +275,7 @@ async function pushSettings() {
   catch (e) { settingsDirty = true; console.warn('settings write failed', e); }
   busy = false;
 }
-for (const id of ['ramp', 'max', 'slow', 'fast', 'repress', 'dirSlow', 'invert']) $(id).addEventListener('input', readSettingsUi);
+for (const id of ['ramp', 'max', 'slow', 'ratio', 'slowRatio', 'repress', 'dirSlow', 'invert']) $(id).addEventListener('input', readSettingsUi);
 
 // ---------- drive slider (springs back to centre) ----------
 const track = $('track'), knob = $('knob'), fill = $('fill');
@@ -408,6 +420,12 @@ setInterval(async () => {
 function onStatus(s) {
   if (!s) return;
   lastStatus = s; lastStatusAt = Date.now();
+  // Max Speed can be changed by the Speed buttons on the wrist pack: follow it, unless a
+  // change made here is still on its way to the remote.
+  if (s.maxSpeedPct && s.maxSpeedPct !== settings.maxSpeedPct && !settingsDirty && !busyMax()) {
+    settings.maxSpeedPct = s.maxSpeedPct; showSettings();
+    try { localStorage.setItem('coweye-settings', JSON.stringify(settings)); } catch (e) {}
+  }
   if (s.stopLatched) stopReq = 0; else resumeReq = 0;
   render();
 }

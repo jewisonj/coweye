@@ -15,6 +15,8 @@
 #define PIN_BTN_RIGHT D2
 #define PIN_BTN_STOP D3   // optional Stop button. -1 if not fitted.
 #define PIN_LED D10       // optional LED to GND through 330 ohm. -1 if not fitted.
+#define PIN_BTN_SPEED_UP D4    // optional wrist-pack button: Max Speed up 10 %. -1 if not fitted.
+#define PIN_BTN_SPEED_DOWN D5  // optional wrist-pack button: Max Speed down 10 %. -1 if not fitted.
 #elif defined(ARDUINO_ESP32S3_DEV)
 // Bench testing on a spare ESP32-S3-DevKitC-1 ("ESP32S3 Dev Module"), no wiring needed.
 // The board's own BOOT button is the Left button, and its RGB light shows the head link.
@@ -24,6 +26,8 @@
 #define PIN_BTN_RIGHT 11
 #define PIN_BTN_STOP 12
 #define PIN_LED RGB_BUILTIN
+#define PIN_BTN_SPEED_UP 13
+#define PIN_BTN_SPEED_DOWN 14
 #elif defined(ARDUINO)
 // Another ESP32 board: put its GPIO numbers here and delete the #error line.
 #error "Select XIAO_ESP32C3, XIAO_ESP32S3 or ESP32S3 Dev Module under Tools > Board, or set the pins for your board in config.h"
@@ -31,6 +35,8 @@
 #define PIN_BTN_RIGHT 4
 #define PIN_BTN_STOP 5
 #define PIN_LED 10
+#define PIN_BTN_SPEED_UP 6
+#define PIN_BTN_SPEED_DOWN 7
 #endif
 
 // ---- Bluetooth --------------------------------------------------------------
@@ -44,9 +50,10 @@
 #define HEAD_LINK_TIMEOUT_MS 500 // no status from the head for this long = "no head" on the phone
 
 // ---- First-boot settings. After that the phone app owns them (saved in the remote).
-#define DEFAULT_MAX_SPEED_PCT 50  // phone slider at full travel
+#define DEFAULT_MAX_SPEED_PCT 50  // phone slider at full travel, and the finger buttons' fast speed
 #define DEFAULT_RAMP_MS 600       // Soft Stop: time from 0 to 100 % output
-#define DEFAULT_SLOW_PCT 25       // finger buttons, slow speed
-#define DEFAULT_FAST_PCT 50       // finger buttons, fast speed
+#define DEFAULT_SLOW_RATIO_PCT 75 // finger buttons: slow speed as a percentage of Max Speed
+#define DEFAULT_SLOW_PCT 25       // finger buttons: slow speed when it is set directly instead
 #define DEFAULT_REPRESS_MS 250    // release and re-press within this to switch slow/fast
-#define DEFAULT_FLAGS 0           // see CE_SET_* in control_logic.h
+#define DEFAULT_FLAGS 0x04        // see CE_SET_* in control_logic.h (0x04 = slow follows Max Speed)
+#define SPEED_STEP_PCT 10         // Speed up / down buttons: change per click

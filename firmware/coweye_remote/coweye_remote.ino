@@ -47,12 +47,12 @@ struct __attribute__((packed)) BleSettings {  // 8 bytes
   uint8_t maxSpeedPct;
   uint16_t rampMs;
   uint8_t slowPct;
-  uint8_t fastPct;
+  uint8_t slowRatioPct;
   uint8_t flags;
   uint16_t repressMs;
 };
-struct __attribute__((packed)) BleStatus {    // 19 bytes (must stay at or under 20)
-  uint8_t version;      // 2
+struct __attribute__((packed)) BleStatus {    // 20 bytes (the most one notification holds)
+  uint8_t version;      // 3
   uint8_t remoteFlags;  // bit0 head linked, bit1 Stop latched, bit2 fast, bit3 Left, bit4 Right, bit5 phone driving, bit6 phone must re-centre
   uint8_t headState;    // CE_STATE_*
   uint8_t headFaults;   // CE_FAULT_*
@@ -65,6 +65,7 @@ struct __attribute__((packed)) BleStatus {    // 19 bytes (must stay at or under
   uint8_t travel;       // CE_TRV_* from the head
   int16_t travelPermille;  // 0..1000 between the taught ends, CE_TRV_NO_POSITION if unknown
   int16_t posTurns10;   // pulley position, tenths of a turn
+  uint8_t maxSpeedPct;  // current Max Speed, so the app follows the Speed up / down buttons
 };
 
 static_assert(sizeof(BleStatus) <= 20, "status must fit one Bluetooth notification");
@@ -101,8 +102,15 @@ static void loadSettings() {
   settings.maxSpeedPct = prefs.getUChar("max", DEFAULT_MAX_SPEED_PCT);
   settings.rampMs = prefs.getUShort("ramp", DEFAULT_RAMP_MS);
   settings.slowPct = prefs.getUChar("slow", DEFAULT_SLOW_PCT);
-  settings.fastPct = prefs.getUChar("fast", DEFAULT_FAST_PCT);
+  settings.slowRatioPct = prefs.getUChar("ratio", DEFAULT_SLOW_RATIO_PCT);
   settings.flags = prefs.getUChar("flags", DEFAULT_FLAGS);
+  // Settings saved by firmware before 0.5.0 had separate slow and fast speeds. Move them
+  // to the new default once: slow follows Max Speed.
+  if (prefs.getUChar("ver", 1) < 2) {
+    settings.flags |= CE_SET_SLOW_RATIO;
+    prefs.putUChar("flags", settings.flags);
+    prefs.putUChar("ver", 2);
+  }
   settings.repressMs = prefs.getUShort("repress", DEFAULT_REPRESS_MS);
   settings.sanitize();
 }
@@ -111,14 +119,14 @@ static void saveSettings() {
   prefs.putUChar("max", settings.maxSpeedPct);
   prefs.putUShort("ramp", settings.rampMs);
   prefs.putUChar("slow", settings.slowPct);
-  prefs.putUChar("fast", settings.fastPct);
+  prefs.putUChar("ratio", settings.slowRatioPct);
   prefs.putUChar("flags", settings.flags);
   prefs.putUShort("repress", settings.repressMs);
 }
 
 static void publishSettings() {
   BleSettings b = {settings.maxSpeedPct, settings.rampMs, settings.slowPct,
-                   settings.fastPct, settings.flags, settings.repressMs};
+                   settings.slowRatioPct, settings.flags, settings.repressMs};
   chSettings->setValue((uint8_t *)&b, sizeof(b));
 }
 
@@ -209,7 +217,7 @@ struct Button {
     return state;
   }
 };
-static Button btnL, btnR, btnStop;
+static Button btnL, btnR, btnStop, btnUp, btnDown;
 
 static void setLed(bool headLinked, uint32_t now) {
   if (PIN_LED < 0) return;
@@ -227,6 +235,8 @@ void setup() {
   btnL.begin(PIN_BTN_LEFT);
   btnR.begin(PIN_BTN_RIGHT);
   btnStop.begin(PIN_BTN_STOP);
+  btnUp.begin(PIN_BTN_SPEED_UP);
+  btnDown.begin(PIN_BTN_SPEED_DOWN);
   if (PIN_LED >= 0) pinMode(PIN_LED, OUTPUT);
   Serial.begin(115200);
   delay(200);
@@ -298,7 +308,7 @@ void loop() {
     b = settingsIncoming;
     settingsPending = false;
     portEXIT_CRITICAL(&mux);
-    settings = {b.maxSpeedPct, b.rampMs, b.slowPct, b.fastPct, b.flags, b.repressMs};
+    settings = {b.maxSpeedPct, b.rampMs, b.slowPct, b.slowRatioPct, b.flags, b.repressMs};
     settings.sanitize();
     saveSettings();
     publishSettings();
@@ -306,6 +316,20 @@ void loop() {
   if (bleRestartAdv) {
     bleRestartAdv = false;
     BLEDevice::startAdvertising();
+  }
+
+  // Speed up / down buttons on the wrist pack: Max Speed changes 10 % per click. With only
+  // the Up button fitted it steps up and starts again at 10 % after 100 %.
+  static bool upWas = false, downWas = false;
+  bool up = btnUp.update(), down = btnDown.update();
+  bool changed = false;
+  if (up && !upWas) changed |= settings.bumpMaxSpeed(SPEED_STEP_PCT, PIN_BTN_SPEED_DOWN < 0);
+  if (down && !downWas) changed |= settings.bumpMaxSpeed(-SPEED_STEP_PCT, false);
+  upWas = up;
+  downWas = down;
+  if (changed) {
+    saveSettings();
+    publishSettings();
   }
 
   // Inputs.
@@ -360,7 +384,8 @@ void loop() {
   if (bleConnected && now - lastStatusMs >= 200) {
     lastStatusMs = now;
     BleStatus st = {};
-    st.version = 2;
+    st.version = 3;
+    st.maxSpeedPct = settings.maxSpeedPct;
     st.travelPermille = CE_TRV_NO_POSITION;
     st.remoteFlags = (headLinked ? 0x01 : 0) | (control.stopLatched ? 0x02 : 0) | (control.fast ? 0x04 : 0) |
                      (in.btnL ? 0x08 : 0) | (in.btnR ? 0x10 : 0) | (control.phoneActive ? 0x20 : 0) |
@@ -386,8 +411,9 @@ void loop() {
 
   if (now - lastPrintMs >= 500) {
     lastPrintMs = now;
-    Serial.printf("L%d R%d S%d  %s  target %5d  stop %d  phone %s  head %s out %d\n",
-                  in.btnL, in.btnR, in.btnStop, control.fast ? "FAST" : "slow", control.target,
+    Serial.printf("L%d R%d S%d  %s  max %3u%% slow %3u%%  target %5d  stop %d  phone %s  head %s out %d\n",
+                  in.btnL, in.btnR, in.btnStop, control.fast ? "FAST" : "slow", settings.fastSpeed(),
+                  settings.slowSpeed(), control.target,
                   control.stopLatched, bleConnected ? (control.phoneLock ? "locked" : "ok") : "-",
                   headLinked ? "ok" : "none", headLinked ? t.output : 0);
   }

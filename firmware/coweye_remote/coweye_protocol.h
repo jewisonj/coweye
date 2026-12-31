@@ -5,7 +5,7 @@
 
 // Firmware version of the head + remote set. Bump it with every change that gets flashed,
 // and add a line to firmware/CHANGELOG.md. Both boards print it on the serial monitor at start-up.
-#define CE_FW_VERSION "0.4.1"
+#define CE_FW_VERSION "0.5.0"
 
 #define CE_MAGIC 0xCE04u  // protocol id + version; packets with another value are ignored
 
