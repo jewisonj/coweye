@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "CowEye")(type "KiCad")(uri "${KIPRJMOD}/CowEye.kicad_sym")(options "")(descr "CowEye project symbols"))
+)

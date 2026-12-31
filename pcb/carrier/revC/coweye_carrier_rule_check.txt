@@ -1,0 +1,81 @@
+** Drc report for coweye_carrier.kicad_pcb **
+** Created on 2026-12-31T13:27:32+0000 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 18 DRC violations **
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(135.5000 mm, 77.3000 mm): Footprint A2
+    @(148.7500 mm, 69.0000 mm): Footprint C1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(174.5000 mm, 78.5700 mm): Footprint F1
+    @(155.7600 mm, 72.0000 mm): Footprint D1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(139.9200 mm, 111.5000 mm): Footprint J1
+    @(171.6700 mm, 107.0000 mm): Footprint A1
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(134.6000 mm, 95.7000 mm): Segment on Edge.Cuts
+    @(133.5000 mm, 93.5000 mm): Segment on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(136.1000 mm, 95.7000 mm): Arc on Edge.Cuts
+    @(135.5000 mm, 77.3000 mm): Rectangle of A2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(145.0000 mm, 105.0000 mm): Circle on Edge.Cuts
+    @(172.9000 mm, 79.9700 mm): Rectangle of F1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(145.0000 mm, 105.0000 mm): Circle on Edge.Cuts
+    @(109.3300 mm, 105.7000 mm): Segment of A1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(145.0000 mm, 105.0000 mm): Circle on Edge.Cuts
+    @(109.3300 mm, 133.7000 mm): Segment of A1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(145.0000 mm, 105.0000 mm): Circle on Edge.Cuts
+    @(173.2700 mm, 133.7000 mm): Segment of A1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(145.0000 mm, 105.0000 mm): Circle on Edge.Cuts
+    @(181.1700 mm, 105.7000 mm): Segment of A1 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(133.5000 mm, 116.5000 mm): Segment on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(156.5000 mm, 93.5000 mm): Segment on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(163.4000 mm, 72.0000 mm): PCB text 'D1 1N5822' on F.Silkscreen
+    @(160.1750 mm, 69.2800 mm): Segment of D1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(152.3000 mm, 65.6000 mm): PCB text '+' on F.Silkscreen
+    @(145.0000 mm, 69.0000 mm): Circle of C1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(154.0000 mm, 81.9000 mm): Footprint text of A2 (POLOLU G2)
+    @(160.2600 mm, 79.5900 mm): Circle of A2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(144.5600 mm, 95.2900 mm): Circle of A2 on F.Silkscreen
+    @(142.7000 mm, 93.0600 mm): Footprint text of A2 (GND)
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(125.1650 mm, 98.2800 mm): Segment of D2 on F.Silkscreen
+    @(128.5000 mm, 101.0000 mm): PCB text 'D2 1N5822' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(128.5000 mm, 101.0000 mm): PCB text 'D2 1N5822' on F.Silkscreen
+    @(125.2850 mm, 98.2800 mm): Segment of D2 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "CowEye")(type "KiCad")(uri "${KIPRJMOD}/CowEye.pretty")(options "")(descr "CowEye project footprints"))
+)
