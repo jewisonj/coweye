@@ -12,6 +12,7 @@ not yet on hardware, and no board has been ordered.
 | Part | Current | Where | Notes |
 |---|---|---|---|
 | Head control board | **Rev B** | `pcb/revB/` | Built-in charger, 6 layers. Rev A (no charger) is kept in `pcb/revA/`. |
+| Prototype carrier board | **Rev A** | `pcb/carrier/revA/` | 2-layer board the prototype modules solder onto. Drawn, not yet ordered. |
 | Head enclosure CAD | **v4** | `head-cad/v4/` | Drawn around the rev A board; not yet updated for rev B. |
 | Firmware (head + remote) | **0.4.0** | `firmware/` | Runs on the prototype hardware (DevKitC + Pololu G2). Not yet ported to the rev B board. History in `firmware/CHANGELOG.md`. |
 | Phone app | cache `coweye-v3` | `firmware/app/` | Published automatically, see below. |

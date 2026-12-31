@@ -1,0 +1,83 @@
+(footprint "WirePads_1x2_P5.08"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Two 1.5 mm holes on 5.08 mm for 18 AWG wire")
+	(property "Reference" "REF**"
+		(at -3.5 0 0)
+		(layer "F.SilkS")
+		(uuid "c5073232-9abf-4ff2-a9ec-0abe4dd4ba51")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "WirePads_1x2_P5.08"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "2b0531ed-6afa-47e7-943e-dad00966d10f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a05a7bd1-1e55-4a0a-b628-b2d020ef3fb2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a528a1b6-aeeb-4393-a68e-dab1b551f206")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -1.6 -1.6)
+		(end 6.68 1.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "02f5bac4-9a5f-4b65-9a8d-388d27ecd314")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2.6 2.6)
+		(drill 1.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "3651949d-4a94-4b4c-a23e-ad9c3d1ff1e3")
+	)
+	(pad "2" thru_hole circle
+		(at 5.08 0)
+		(size 2.6 2.6)
+		(drill 1.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "761e14bc-5002-423c-8d90-3f03c1d02f60")
+	)
+	(embedded_fonts no)
+)
