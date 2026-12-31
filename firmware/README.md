@@ -171,6 +171,23 @@ arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 --upload -p COM6 .\coweye_re
 
 (`arduino-cli board list` shows which COM port is which.)
 
+## Bench test with a spare DevKitC as the remote
+
+With no XIAO or buttons to hand, a second ESP32-S3-DevKitC-1 can stand in for the remote, with nothing wired
+to it:
+
+1. Open `coweye_remote\coweye_remote.ino`, choose Tools > Board > esp32 > **ESP32S3 Dev Module**, and upload
+   through the board's **UART** USB port, the same as for the head.
+2. Power it from USB. It shows up to the phone app as "CowEye Remote" like the real one.
+3. The board's **BOOT** button acts as the Left finger button (hold = run, quick double press = fast). The
+   board's RGB light is on when it hears the head and gives a short flash every second when it does not.
+4. Flash the head sketch onto the first DevKitC. With both powered, the head's light goes from blinking blue
+   to green, and moving the phone slider turns it cyan. The head's serial monitor shows the numbers.
+
+With only the stand-in remote powered, the app will connect and say "The remote cannot hear the flag", which
+is the right answer. Nothing needs a motor, driver or encoder for this test. When the real XIAO arrives,
+pick its board in the IDE and upload the same sketch.
+
 ## Phone app
 
 Web Bluetooth only runs on a page served over **https** (or from `localhost`). It works in Chrome on Android
@@ -243,7 +260,16 @@ not, so after anyone has moved the flag by hand with the power off, check the en
 - The remote never sleeps. Use the slide switch.
 - Speed is open loop (a percentage of battery voltage), the same as the old prototype.
 
+## Versions
+
+The head and remote share one version number, `CE_FW_VERSION` in `coweye_protocol.h`. Both boards print it
+on the serial monitor at start-up, and the head also prints which hardware it was built for. The history,
+and which hardware each version runs on, is in [CHANGELOG.md](CHANGELOG.md). There is one copy of the
+source here, always the latest; older versions are in the git history, not in separate folders.
+
 ## Files
+
+- `CHANGELOG.md`: version history and the hardware each version runs on.
 
 - `coweye_head/config.h`, `coweye_remote/config.h`: pins, radio group, limits, default settings.
 - `coweye_protocol.h`: the radio packets. There is a copy in each sketch folder; keep them identical.

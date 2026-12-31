@@ -426,7 +426,7 @@ void setup() {
   Serial.begin(115200);
   confirmPowerOn();  // returns only if the board should really be on
   delay(200);
-  Serial.println("\nCowEye head starting");
+  Serial.println("\nCowEye head firmware " CE_FW_VERSION " (hardware: " CE_HARDWARE ") starting");
 
 #if ENCODER_TYPE != 0
   Wire.begin(PIN_ENC_SDA, PIN_ENC_SCL, ENC_I2C_HZ);

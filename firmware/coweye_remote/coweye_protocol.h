@@ -3,6 +3,10 @@
 #pragma once
 #include <stdint.h>
 
+// Firmware version of the head + remote set. Bump it with every change that gets flashed,
+// and add a line to firmware/CHANGELOG.md. Both boards print it on the serial monitor at start-up.
+#define CE_FW_VERSION "0.4.1"
+
 #define CE_MAGIC 0xCE04u  // protocol id + version; packets with another value are ignored
 
 enum : uint8_t { CE_PKT_CMD = 1, CE_PKT_TLM = 2 };

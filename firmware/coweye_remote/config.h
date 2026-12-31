@@ -15,9 +15,18 @@
 #define PIN_BTN_RIGHT D2
 #define PIN_BTN_STOP D3   // optional Stop button. -1 if not fitted.
 #define PIN_LED D10       // optional LED to GND through 330 ohm. -1 if not fitted.
+#elif defined(ARDUINO_ESP32S3_DEV)
+// Bench testing on a spare ESP32-S3-DevKitC-1 ("ESP32S3 Dev Module"), no wiring needed.
+// The board's own BOOT button is the Left button, and its RGB light shows the head link.
+// Right and Stop are on GPIO 11 and 12 if you want to wire buttons to GND.
+#define CE_BENCH_BOARD 1
+#define PIN_BTN_LEFT 0    // BOOT button
+#define PIN_BTN_RIGHT 11
+#define PIN_BTN_STOP 12
+#define PIN_LED RGB_BUILTIN
 #elif defined(ARDUINO)
 // Another ESP32 board: put its GPIO numbers here and delete the #error line.
-#error "Select XIAO_ESP32C3 or XIAO_ESP32S3 under Tools > Board, or set the pins for your board in config.h"
+#error "Select XIAO_ESP32C3, XIAO_ESP32S3 or ESP32S3 Dev Module under Tools > Board, or set the pins for your board in config.h"
 #define PIN_BTN_LEFT 3
 #define PIN_BTN_RIGHT 4
 #define PIN_BTN_STOP 5

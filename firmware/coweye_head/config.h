@@ -1,6 +1,12 @@
 // CowEye head: everything you are likely to change is in this file.
 #pragma once
 
+// ---- Which hardware this build is for -----------------------------------------
+// "prototype" = ESP32-S3-DevKitC-1 + Pololu G2, wired as in firmware/wiring/.
+// The rev B head board (pcb/revB/) has a different motor driver and pin map and is
+// not supported yet. See firmware/CHANGELOG.md for which version runs on what.
+#define CE_HARDWARE "prototype"
+
 // ---- Radio (must match the remote's config.h) -------------------------------
 #define CE_GROUP_ID 0xC0E7E001u  // head and remote only listen to the same group
 #define CE_WIFI_CHANNEL 1        // 1..11
