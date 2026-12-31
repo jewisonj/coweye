@@ -124,7 +124,9 @@ the module so the chip sits over the magnet centre with a 1 to 2 mm gap. Keep th
 leave it as is or set `ENCODER_TYPE 0`.
 
 Battery goes to G2 VIN/GND, motor to OUTA/OUTB, with the bulk capacitor across VIN/GND as on the old prototype.
-Optional battery voltage readout: set `PIN_VBAT` in `coweye_head/config.h` and add a 100k/10k divider.
+Pack voltage: the head reads it on GPIO 2 through a 100k/10k divider (R3, R4 and C2 on the carrier board).
+It shows in the phone app and in the data log. If the divider is not fitted, set `PIN_VBAT -1` in
+`coweye_head/config.h`, otherwise the reading is meaningless.
 If your DevKitC is a v1.1 board, the RGB LED is on GPIO 38: change `PIN_RGB_LED`.
 
 ### Remote: Seeed XIAO ESP32-C3 or XIAO ESP32-S3
@@ -260,6 +262,38 @@ line is pulled more than half a turn while the power is off, or the battery is p
 the count can be wrong. The second case is detected and the limits go to "lost" (speed capped). The first is
 not, so after anyone has moved the flag by hand with the power off, check the ends at low speed.
 
+## Logging data during tests
+
+The head can send a line of data 100 times a second over USB, and a small PowerShell script saves it to a
+CSV file and prints a summary. It is meant for questions like "how far does the pack voltage rise when the
+flag stops hard?".
+
+1. Plug the PC into the head board's **UART** USB socket and close the Arduino Serial Monitor.
+2. In PowerShell, from the `tools` folder:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\coweye_log.ps1
+   ```
+
+   With more than one COM port it asks which one, or add `-Port COM5`. Add `-Seconds 60` to stop by itself.
+3. Run the flag: hard stops, reversals, different Soft Stop settings. The window shows the pack voltage now,
+   the peak so far and the motor amps.
+4. Press **Q** to stop. It prints the resting voltage, the highest voltage and how far above rest that was,
+   and the name of the CSV file. The file opens in Excel.
+
+Each line has: time in ms, target and output (percent x 10, negative is left), state, the highest and lowest
+pack voltage in that 10 ms, motor amps (estimate), position in turns, speed in turns per second, faults and
+the ramp time. The voltage is sampled every millisecond, so short spikes are caught.
+
+Things to know about the numbers:
+
+- The voltage is measured after the diode that feeds the board, next to its big capacitor. Rises show up at
+  full height, which is what matters here. Dips are smoothed, so do not use it to judge sag.
+- It reads up to about 34 V. A peak shown at 33 V or more may really have been higher.
+- When the firmware ramps the output down, the driver brakes the motor and the energy goes back into the
+  battery. That is what raises the pack voltage. A quicker Soft Stop gives a higher, shorter rise.
+- The same log works in the Arduino Serial Monitor: type `L` and Send to start, `l` to stop.
+
 ## Known limits of this prototype
 
 - **Pairing is basic.** See "Pairing a remote". A head that has never been paired obeys any CowEye remote on
@@ -286,4 +320,5 @@ source here, always the latest; older versions are in the git history, not in se
 - `coweye_head/config.h`, `coweye_remote/config.h`: pins, radio group, limits, default settings.
 - `coweye_protocol.h`: the radio packets. There is a copy in each sketch folder; keep them identical.
 - `coweye_head/motion.h`, `coweye_head/travel.h`, `coweye_head/head_buttons.h`, `coweye_remote/control_logic.h`: the behaviour rules, with no hardware code in them.
+- `tools/coweye_log.ps1`: the data logger for Windows.
 - `tests/`: PC tests for those two files and a browser test for the app.

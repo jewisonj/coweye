@@ -56,6 +56,12 @@ static uint32_t faultSinceMs = 0;
 static float csFiltMv = 0;
 static float currentA = 0;
 static float vbatFiltMv = 0;
+// Data log: the pack voltage is sampled every millisecond and each log line carries the
+// highest and lowest reading since the line before, so short spikes are not missed.
+static bool logOn = LOG_AT_BOOT;
+static float vbatNowMv = 0, logVmaxMv = 0, logVminMv = 1e9f;
+static float sessVmaxMv = 0, sessIdleMv = 0;
+static uint32_t logLines = 0;
 static uint16_t tlmSeq = 0;
 static HeadButtons headButtons;
 static bool localStop = false;      // Stop tapped on the head
@@ -505,7 +511,12 @@ void loop() {
   }
 #endif
 #if PIN_VBAT >= 0
-  vbatFiltMv += ((float)analogReadMilliVolts(PIN_VBAT) * VBAT_DIVIDER_RATIO - vbatFiltMv) * 0.01f;
+  vbatNowMv = (float)analogReadMilliVolts(PIN_VBAT) * VBAT_DIVIDER_RATIO + VBAT_OFFSET_MV;
+  vbatFiltMv += (vbatNowMv - vbatFiltMv) * 0.01f;
+  if (vbatNowMv > logVmaxMv) logVmaxMv = vbatNowMv;
+  if (vbatNowMv < logVminMv) logVminMv = vbatNowMv;
+  if (vbatNowMv > sessVmaxMv) sessVmaxMv = vbatNowMv;
+  if (motion.out == 0 && fabsf(travel.vel) < 0.2f * TRV_COUNTS_PER_TURN) sessIdleMv = vbatFiltMv;  // resting voltage
 #endif
 
   bool linked = in.havePacket && in.sincePktMs <= LINK_TIMEOUT_MS;
@@ -585,7 +596,36 @@ void loop() {
     lastTlmMs = now;
     sendTelemetry(rssi);
   }
-  if (now - lastPrintMs >= 500) {
+  // Data log control from the PC: 'L' starts, 'l' stops, '?' prints one summary line.
+  while (Serial.available()) {
+    int ch = Serial.read();
+    if (ch == 'L' && !logOn) {
+      logOn = true;
+      logLines = 0;
+      sessVmaxMv = vbatNowMv;
+      Serial.printf("\nH,fw=" CE_FW_VERSION ",driver=G2 %d,hz=%d\n", DRIVER_MODEL, LOG_HZ);
+      Serial.println("H,ms,target,out,state,vbat_max,vbat_min,amps,pos_turns,turns_per_s,faults,ramp_ms");
+    } else if (ch == 'l' && logOn) {
+      logOn = false;
+      Serial.printf("E,lines=%lu,vbat_rest=%.2f,vbat_peak=%.2f\n", (unsigned long)logLines, sessIdleMv / 1000.0f, sessVmaxMv / 1000.0f);
+    } else if (ch == '?') {
+      Serial.printf("I,fw=" CE_FW_VERSION ",vbat=%.2f,vbat_rest=%.2f,vbat_peak=%.2f,logging=%d\n", vbatFiltMv / 1000.0f,
+                    sessIdleMv / 1000.0f, sessVmaxMv / 1000.0f, logOn);
+    }
+  }
+  static uint32_t lastLogMs = 0;
+  if (logOn && now - lastLogMs >= 1000 / LOG_HZ) {
+    lastLogMs = now;
+    if (logVminMv > 1e8f) logVminMv = logVmaxMv;
+    Serial.printf("D,%lu,%d,%d,%u,%.2f,%.2f,%.1f,%.2f,%.1f,%u,%u\n", (unsigned long)now, in.target, (int)lroundf(motion.out),
+                  motion.state, logVmaxMv / 1000.0f, logVminMv / 1000.0f, currentA, travel.pos / (float)TRV_COUNTS_PER_TURN,
+                  travel.vel / TRV_COUNTS_PER_TURN, faults, in.rampMs);
+    logVmaxMv = 0;
+    logVminMv = 1e9f;
+    logLines++;
+  }
+
+  if (!logOn && now - lastPrintMs >= 500) {
     lastPrintMs = now;
     static const char *names[] = {"NO_LINK", "IDLE", "RUN", "STOPPED", "FAULT", "WAIT_NEUTRAL"};
     Serial.printf("%-12s target %5d out %5d ramp %4u ms  %.1f A  %.1f V  rssi %d  faults %02X  pkts %lu  |  enc %s pos %.2f turns  limits %s%s\n",
