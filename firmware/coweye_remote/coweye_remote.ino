@@ -1,6 +1,7 @@
 // CowEye remote firmware (prototype)
 // Board: Seeed XIAO ESP32-C3 or XIAO ESP32-S3 ("XIAO_ESP32C3" or "XIAO_ESP32S3" in the
 // Arduino IDE). The same sketch and the same wiring work on both.
+// For bench testing it also runs on a spare ESP32-S3-DevKitC-1 ("ESP32S3 Dev Module").
 //
 // What it does:
 //   - Reads the Left and Right finger buttons (and an optional Stop button).
@@ -216,6 +217,9 @@ static void setLed(bool headLinked, uint32_t now) {
   if (control.stopLatched) on = (now / 100) & 1;        // fast blink: Stop latched
   else if (!headLinked) on = (now % 1000) < 100;        // short flash: no head
   else on = true;                                       // solid: head linked
+  static int8_t shown = -1;
+  if (shown == (int8_t)on) return;  // only touch the light when it changes
+  shown = on;
   digitalWrite(PIN_LED, on ? HIGH : LOW);
 }
 
@@ -271,6 +275,9 @@ void setup() {
   BLEDevice::startAdvertising();
 
   Serial.println("Board: " ARDUINO_BOARD);
+#ifdef CE_BENCH_BOARD
+  Serial.println("Bench board: BOOT button = Left, RGB light on = head heard.");
+#endif
   Serial.print("Remote MAC ");
   Serial.println(WiFi.macAddress());
   Serial.printf("Group %08lX, channel %d, Bluetooth name \"%s\"\n",

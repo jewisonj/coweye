@@ -171,6 +171,23 @@ arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3 --upload -p COM6 .\coweye_re
 
 (`arduino-cli board list` shows which COM port is which.)
 
+## Bench test with a spare DevKitC as the remote
+
+With no XIAO or buttons to hand, a second ESP32-S3-DevKitC-1 can stand in for the remote, with nothing wired
+to it:
+
+1. Open `coweye_remote\coweye_remote.ino`, choose Tools > Board > esp32 > **ESP32S3 Dev Module**, and upload
+   through the board's **UART** USB port, the same as for the head.
+2. Power it from USB. It shows up to the phone app as "CowEye Remote" like the real one.
+3. The board's **BOOT** button acts as the Left finger button (hold = run, quick double press = fast). The
+   board's RGB light is on when it hears the head and gives a short flash every second when it does not.
+4. Flash the head sketch onto the first DevKitC. With both powered, the head's light goes from blinking blue
+   to green, and moving the phone slider turns it cyan. The head's serial monitor shows the numbers.
+
+With only the stand-in remote powered, the app will connect and say "The remote cannot hear the flag", which
+is the right answer. Nothing needs a motor, driver or encoder for this test. When the real XIAO arrives,
+pick its board in the IDE and upload the same sketch.
+
 ## Phone app
 
 Web Bluetooth only runs on a page served over **https** (or from `localhost`). It works in Chrome on Android
