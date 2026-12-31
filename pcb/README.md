@@ -31,9 +31,10 @@ two preview pictures.
 `carrier/` holds a separate, much simpler board: a 2-layer carrier that the prototype modules (ESP32-S3
 DevKitC, Pololu G2, 5 V buck) solder onto, as a middle step before a custom head board.
 
-- `carrier/revB/` is current: round, 90 mm, bolts to three studs on the motor end cap inside the head, with
-  the MT6701 encoder breakout under it on the shaft centre. Drawn and rule-check clean, not yet ordered.
-  Start with `carrier/revB/README.md`.
+- `carrier/revC/` is current: round, 90 mm, bolts to three studs on the motor end cap inside the head, with
+  the MT6701 encoder breakout under it on the shaft centre and a slot under the G2's power holes so they can
+  be reached from both sides. Drawn and rule-check clean, not yet ordered. Start with `carrier/revC/README.md`.
+- `carrier/revB/` is superseded: same board without the slot, encoder header on the other side of centre.
 - `carrier/revA/` is superseded: rectangular 90 x 86 mm, encoder on a wire.
 
-![Carrier rev B top](carrier/revB/images/carrier_top.png)
+![Carrier rev C top](carrier/revC/images/carrier_top.png)

@@ -1,0 +1,366 @@
+(footprint "Pololu_G2_24v13_logic_pins"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Pololu G2 high-power motor driver 24v13 / 24v21 (1.3 x 0.8 in), logic pins only, two M2 mounting holes. Battery and motor wires solder to the G2 itself")
+	(property "Reference" "REF**"
+		(at 18.5 8.5 0)
+		(layer "F.SilkS")
+		(uuid "a7f531a5-7ec5-453b-acaf-98eb1cf17fa3")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Pololu_G2_24v13_logic_pins"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "d0e64d4d-7b50-450a-a849-76b837ca9ec7")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d540a09c-5d42-404c-8dd9-60eb10d95161")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c67d241d-6c66-47a2-ab29-2b0e5a15639d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start 0 0)
+		(end 33.02 20.32)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "6ab5cc6f-1232-4f2f-94d9-86258dd2e2a9")
+	)
+	(fp_circle
+		(center 9.06 17.99)
+		(end 11.06 17.99)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "be30e424-5a91-455a-9d0a-ccb9bb56dafa")
+	)
+	(fp_circle
+		(center 24.76 2.289999)
+		(end 26.76 2.289999)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "94c23f0d-e856-4dd7-907f-d7a4cd495a61")
+	)
+	(fp_rect
+		(start -0.3 -0.3)
+		(end 33.32 20.62)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "9072a84e-f649-4e65-b540-6473173f72db")
+	)
+	(fp_rect
+		(start 0 0)
+		(end 33.02 20.32)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "43d6babc-114a-49a1-8aeb-3ccf46a71e7c")
+	)
+	(fp_text user "VIN"
+		(at 7.2 2.66 0)
+		(layer "F.SilkS")
+		(uuid "218529c1-0811-4c24-955b-8864f8c25668")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.105)
+			)
+			(justify left)
+		)
+	)
+	(fp_text user "OUTB"
+		(at 7.2 12.66 0)
+		(layer "F.SilkS")
+		(uuid "2fcbd447-8f2a-4194-8ce7-ce35a2146bd6")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.105)
+			)
+			(justify left)
+		)
+	)
+	(fp_text user "CS"
+		(at 30.25 6.35 0)
+		(layer "F.SilkS")
+		(uuid "3324c6ad-9ff3-4a47-9cf2-c8e784d18eb4")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.112499)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "PWM"
+		(at 30.25 13.97 0)
+		(layer "F.SilkS")
+		(uuid "38ffb69f-7f75-46f3-8d78-a3b4a637dc38")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.112499)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "3V3"
+		(at 30.25 3.809999 0)
+		(layer "F.SilkS")
+		(uuid "3d2a0dbf-2a81-4401-9107-42f1a4f9394f")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.112499)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "SLP"
+		(at 30.25 11.43 0)
+		(layer "F.SilkS")
+		(uuid "4b728419-092e-44d8-a334-5361bc61c472")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.112499)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "POLOLU G2"
+		(at 18.5 4.6 0)
+		(layer "F.SilkS")
+		(uuid "4d9a77cf-9a2b-4ca7-ad51-52ae4164d02f")
+		(effects
+			(font
+				(size 1.3 1.3)
+				(thickness 0.234)
+			)
+		)
+	)
+	(fp_text user "DIR"
+		(at 30.25 16.51 0)
+		(layer "F.SilkS")
+		(uuid "4fe285e3-638e-4b9d-875d-d9914e5b3c61")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.112499)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "GND"
+		(at 30.25 19.05 0)
+		(layer "F.SilkS")
+		(uuid "6c01ea8e-be9c-4d2b-af58-584c7f43430e")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.112499)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "GND"
+		(at 7.2 15.76 0)
+		(layer "F.SilkS")
+		(uuid "80802309-fbea-4db2-9bae-005c22a588a7")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.105)
+			)
+			(justify left)
+		)
+	)
+	(fp_text user "OUTA"
+		(at 7.2 7.66 0)
+		(layer "F.SilkS")
+		(uuid "b1be42f3-8ab5-4f6f-976e-828fe8039e17")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.105)
+			)
+			(justify left)
+		)
+	)
+	(fp_text user "battery + motor wires"
+		(at 16.8 15 0)
+		(layer "F.SilkS")
+		(uuid "ead69ba4-739f-48f3-9f2c-0164adf82ee7")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.105)
+			)
+		)
+	)
+	(fp_text user "solder to the G2"
+		(at 16.8 16.2 0)
+		(layer "F.SilkS")
+		(uuid "ed49dfde-4e66-49fb-9236-f3121dda4dbb")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.105)
+			)
+		)
+	)
+	(fp_text user "FLT"
+		(at 30.25 8.89 0)
+		(layer "F.SilkS")
+		(uuid "f9882574-1798-40b9-aecf-5a9a72d90eb1")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.112499)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "VM"
+		(at 30.25 1.269999 0)
+		(layer "F.SilkS")
+		(uuid "fa2570c3-4b99-480e-b8c2-e325e887f8d0")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.112499)
+			)
+			(justify right)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at 9.06 17.99)
+		(size 2.3 2.3)
+		(drill 2.3)
+		(layers "*.Cu" "*.Mask")
+		(uuid "697e75e8-5099-4cda-8482-ae41440496af")
+	)
+	(pad "" np_thru_hole circle
+		(at 24.76 2.289999)
+		(size 2.3 2.3)
+		(drill 2.3)
+		(layers "*.Cu" "*.Mask")
+		(uuid "7b4d6def-8819-4906-9ffd-7982fad367cf")
+	)
+	(pad "1" thru_hole rect
+		(at 31.75 19.05)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "82c2dd88-fdce-41d8-a7ef-c417c41ca975")
+	)
+	(pad "2" thru_hole circle
+		(at 31.75 16.51)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ae7e527b-c28b-49a6-a81e-21f03ce181a2")
+	)
+	(pad "3" thru_hole circle
+		(at 31.75 13.97)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "4ccf6ee0-acf9-478c-95dd-a33bdcf4c009")
+	)
+	(pad "4" thru_hole circle
+		(at 31.75 11.43)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "193ce97b-8983-49d8-941e-e5d3fc53fad8")
+	)
+	(pad "5" thru_hole circle
+		(at 31.75 8.89)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c0ee71cb-ed07-46b0-aa57-0038327eae6a")
+	)
+	(pad "6" thru_hole circle
+		(at 31.75 6.35)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "7405318b-fc67-4507-9e1b-ea805308255d")
+	)
+	(pad "7" thru_hole circle
+		(at 31.75 3.809999)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ca059afc-99e6-4f89-a41f-9b65b679ea90")
+	)
+	(pad "8" thru_hole circle
+		(at 31.75 1.269999)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "bf18ccb7-5268-4511-ae7d-463892228608")
+	)
+	(embedded_fonts no)
+)

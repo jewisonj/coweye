@@ -1,5 +1,7 @@
 # Prototype carrier board, rev B (round, mounts on the motor)
 
+**Superseded by `../revC/` (adds the slot under the G2 power holes). Do not order this one.**
+
 A plain 2-layer round board, **90 mm across**, that the prototype modules solder onto. It bolts to three
 M4 studs on the motor's upper end cap, inside the head (95 mm bore), and carries the MT6701 encoder
 breakout on its underside with the chip on the shaft centre. Same pins as `firmware/wiring/`, so the
