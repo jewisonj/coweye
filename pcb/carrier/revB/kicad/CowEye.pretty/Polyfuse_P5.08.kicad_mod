@@ -1,0 +1,93 @@
+(footprint "Polyfuse_P5.08"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Radial resettable fuse, 5.08 mm lead spacing (RXEF050 class), or a wire link")
+	(property "Reference" "REF**"
+		(at 2.54 -2.5 0)
+		(layer "F.SilkS")
+		(uuid "e71e90c5-e113-43fb-b325-284cb009c705")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Polyfuse_P5.08"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "e3731a7a-c6d8-4bb5-aab4-20b2e3278a1d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bb56ab56-4116-4c9d-94b4-c7e3fc418390")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1aa062fb-2f6a-4e4a-9a06-5e0170d5fe6f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -1.4 -1.6)
+		(end 6.48 1.6)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "6c1a2f91-7ca4-443e-a647-5a95f9a72b74")
+	)
+	(fp_rect
+		(start -1.6 -1.8)
+		(end 6.68 1.8)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "03b95797-1cd3-4cce-8f81-28e15d0f87b2")
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 2.2 2.2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "93f7b16c-5fc7-4a99-acdb-71b5fa8a3bc8")
+	)
+	(pad "2" thru_hole circle
+		(at 5.08 0)
+		(size 2.2 2.2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "cd55cac7-d238-45ed-8ef5-09c0c6c3ab76")
+	)
+	(embedded_fonts no)
+)

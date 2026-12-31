@@ -28,8 +28,12 @@ two preview pictures.
 
 ## Prototype carrier board
 
-`carrier/revA/` is a separate, much simpler board: a 2-layer carrier that the prototype modules (ESP32-S3
-DevKitC, Pololu G2, 5 V buck) solder onto, as a middle step before a custom head board. Drawn and
-rule-check clean, not yet ordered. Start with `carrier/revA/README.md`.
+`carrier/` holds a separate, much simpler board: a 2-layer carrier that the prototype modules (ESP32-S3
+DevKitC, Pololu G2, 5 V buck) solder onto, as a middle step before a custom head board.
 
-![Carrier rev A top](carrier/revA/images/carrier_top.png)
+- `carrier/revB/` is current: round, 90 mm, bolts to three studs on the motor end cap inside the head, with
+  the MT6701 encoder breakout under it on the shaft centre. Drawn and rule-check clean, not yet ordered.
+  Start with `carrier/revB/README.md`.
+- `carrier/revA/` is superseded: rectangular 90 x 86 mm, encoder on a wire.
+
+![Carrier rev B top](carrier/revB/images/carrier_top.png)

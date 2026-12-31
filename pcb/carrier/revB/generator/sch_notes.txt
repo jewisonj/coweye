@@ -1,0 +1,12 @@
+Notes
+1. Battery and motor wires solder straight to the Pololu G2
+   (VIN, GND, OUTA, OUTB). No motor current crosses this board.
+2. The G2 3V3 pin is left unconnected on purpose (it is an output).
+3. Charging (charger module, BMS, balancer) is not on this board.
+   It wires to the pack contacts.
+4. F1 can be a wire link.
+5. Pack voltage: IO2 reads VLOGIC / 11 (set PIN_VBAT 2 in config.h).
+6. D2 lets USB and the pack be connected at the same time.
+7. J1 is the MT6701 breakout's own 5-pin header. The breakout hangs
+   under the board with its chip on the shaft axis. Its 4.7 k
+   pull-ups are on the breakout.

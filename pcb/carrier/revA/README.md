@@ -1,5 +1,7 @@
 # Prototype carrier board, rev A
 
+**Superseded by `../revB/` (round board that mounts on the motor). Do not order this one.**
+
 A plain 2-layer board, 90 x 86 mm, that the prototype modules solder onto. It replaces the loose
 wires between the ESP32 board, the Pololu driver, the 5 V converter, the encoder and the three
 head buttons. It uses the same pins as `firmware/wiring/`, so the firmware runs on it unchanged.
