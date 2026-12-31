@@ -1,6 +1,6 @@
 # Control head enclosure CAD
 
-The current design is **v4**, in `v4/`. It matches the rev A board in `pcb/`.
+The current design is **v4**, in `v4/`. It matches the rev A board in `pcb/revA/`. It has not been updated for the rev B board yet.
 
 ![Head v4](head_preview.png)
 

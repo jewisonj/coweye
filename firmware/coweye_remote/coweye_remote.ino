@@ -226,7 +226,7 @@ void setup() {
   if (PIN_LED >= 0) pinMode(PIN_LED, OUTPUT);
   Serial.begin(115200);
   delay(200);
-  Serial.println("\nCowEye remote starting");
+  Serial.println("\nCowEye remote firmware " CE_FW_VERSION " starting");
   loadSettings();
 
   // ESP-NOW link to the head. Wi-Fi power save stays on, the chip needs it to share

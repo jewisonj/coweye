@@ -1,6 +1,6 @@
 # CowEye head board, rev A: PCBWay quote bundle
 
-Made 2026-12-30 from `pcb/kicad/coweye_head.kicad_pcb` (rev A, dated 2026-12-12) with KiCad 9.0.9.
+Made 2026-12-30 from `pcb/revA/kicad/coweye_head.kicad_pcb` (rev A, dated 2026-12-12) with KiCad 9.0.9.
 
 **This bundle is for getting a price. Do not place a real order from it.** Rev A is still a draft: see "Before a real order" at the bottom. It also does not include the built-in battery charger, which will add roughly 40 to 60 parts in rev B.
 

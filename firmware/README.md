@@ -243,7 +243,16 @@ not, so after anyone has moved the flag by hand with the power off, check the en
 - The remote never sleeps. Use the slide switch.
 - Speed is open loop (a percentage of battery voltage), the same as the old prototype.
 
+## Versions
+
+The head and remote share one version number, `CE_FW_VERSION` in `coweye_protocol.h`. Both boards print it
+on the serial monitor at start-up, and the head also prints which hardware it was built for. The history,
+and which hardware each version runs on, is in [CHANGELOG.md](CHANGELOG.md). There is one copy of the
+source here, always the latest; older versions are in the git history, not in separate folders.
+
 ## Files
+
+- `CHANGELOG.md`: version history and the hardware each version runs on.
 
 - `coweye_head/config.h`, `coweye_remote/config.h`: pins, radio group, limits, default settings.
 - `coweye_protocol.h`: the radio packets. There is a copy in each sketch folder; keep them identical.
