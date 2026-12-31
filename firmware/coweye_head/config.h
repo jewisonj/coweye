@@ -22,7 +22,7 @@
 #define PIN_SLP 7   // G2 SLP (high = awake)
 #define PIN_FLT 15  // G2 FLT (low = fault). Set to -1 if not wired.
 #define PIN_CS 4    // G2 CS current sense (analog). Set to -1 if not wired.
-#define PIN_VBAT -1 // battery voltage through a divider (analog). -1 = not wired.
+#define PIN_VBAT 2  // pack voltage through the 100k/10k divider on the carrier board. -1 = not wired.
 
 // Status light. The DevKitC-1 has an RGB LED on GPIO 48 (v1.0) or GPIO 38 (v1.1).
 // Set to -1 to turn the light off.
@@ -91,5 +91,11 @@
 #define LIMIT_LOST_MAX_PERMILLE 300 // speed cap when limits are taught but the position is lost
 
 // ---- Battery voltage divider (only used if PIN_VBAT is set) -----------------
-// Example: 100k from battery + to the pin, 10k from the pin to GND = ratio 11.
+// 100k from battery + to the pin, 10k from the pin to GND = ratio 11. Reads up to about 34 V.
+// On the carrier board the divider sits after the diode, so add the diode's drop back on.
 #define VBAT_DIVIDER_RATIO 11.0f
+#define VBAT_OFFSET_MV 300.0f
+
+// ---- Data log over USB serial (see tools/coweye_log.ps1) -----------------------
+#define LOG_HZ 100               // log lines per second while logging
+#define LOG_AT_BOOT 0            // 1 = start logging at power-up without being asked
