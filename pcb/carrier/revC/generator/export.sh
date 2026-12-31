@@ -2,7 +2,7 @@
 # fab files, 1:1 print, previews and parts list -> /home/user/carrier/out
 set -e
 cd /home/user/carrier; rm -rf out gerb; mkdir -p out/fab out/images gerb
-docker exec -w /work/coweye_carrier kc bash -c "kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts --no-protel-ext -o /work/gerb/ coweye_carrier.kicad_pcb >/dev/null && kicad-cli pcb export drill --format excellon --excellon-separate-th --generate-map --map-format pdf -o /work/gerb/ coweye_carrier.kicad_pcb >/dev/null && kicad-cli pcb export pdf -l F.Cu,F.SilkS,Edge.Cuts --black-and-white --mode-single -o /work/out/coweye_carrier_top_1to1.pdf coweye_carrier.kicad_pcb >/dev/null 2>&1 && kicad-cli pcb export pos --units mm -o /work/gerb/unused.pos coweye_carrier.kicad_pcb >/dev/null 2>&1; rm -f /work/gerb/unused.pos"
+docker exec -w /work/coweye_carrier kc bash -c "kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts --no-protel-ext -o /work/gerb/ coweye_carrier.kicad_pcb >/dev/null && kicad-cli pcb export drill --format excellon --excellon-separate-th --generate-map --map-format pdf -o /work/gerb/ coweye_carrier.kicad_pcb >/dev/null && kicad-cli pcb export pdf -l F.Silkscreen,F.Mask,Edge.Cuts --black-and-white --mode-single --drill-shape-opt 2 -o /work/out/coweye_carrier_top_1to1.pdf coweye_carrier.kicad_pcb >/dev/null 2>&1 && kicad-cli pcb export pos --units mm -o /work/gerb/unused.pos coweye_carrier.kicad_pcb >/dev/null 2>&1; rm -f /work/gerb/unused.pos"
 ls gerb
 (cd gerb && zip -q ../out/fab/coweye_carrier_revC_gerbers.zip *.gbr *.drl *.gbrjob 2>/dev/null; cp *.pdf ../out/fab/ 2>/dev/null || true)
 gen/render.sh coweye_carrier/coweye_carrier.kicad_pcb final 1800
