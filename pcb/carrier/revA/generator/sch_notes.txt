@@ -1,0 +1,10 @@
+Notes
+1. Battery and motor wires solder straight to the Pololu G2
+   (VIN, GND, OUTA, OUTB). No motor current crosses this board.
+2. The G2 3V3 pin is left unconnected on purpose (it is an output).
+3. Charging (charger module, BMS, balancer) is not on this board.
+   It wires to the pack contacts.
+4. R1, R2, R5 are normally left empty. F1 can be a wire link if a
+   3 A fuse is in the pack lead to J6.
+5. Pack voltage: IO1 reads VM / 11 (set PIN_VBAT 1 in config.h).
+6. D2 lets USB and the pack be connected at the same time.

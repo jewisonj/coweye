@@ -1,0 +1,27 @@
+** Drc report for coweye_carrier.kicad_pcb **
+** Created on 2026-12-31T04:13:24+0000 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 4 DRC violations **
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(143.7300 mm, 91.4400 mm): Footprint R1
+    @(146.2700 mm, 91.4400 mm): Footprint R2
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(147.6400 mm, 93.2500 mm): Rectangle of R2 on F.Silkscreen
+    @(145.1000 mm, 93.2500 mm): Rectangle of R1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(184.5000 mm, 89.9000 mm): PCB text 'D1 1N5822' on F.Silkscreen
+    @(187.2200 mm, 86.6750 mm): Segment of D1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(184.5000 mm, 89.9000 mm): PCB text 'D1 1N5822' on F.Silkscreen
+    @(187.2200 mm, 86.5550 mm): Segment of D1 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

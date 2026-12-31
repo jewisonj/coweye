@@ -1,0 +1,181 @@
+(footprint "Buck_Module_WirePads"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Area for a mini buck module (stuck down with foam tape) and four 1.3 mm wire pads: IN+, IN-, OUT+, OUT-")
+	(property "Reference" "REF**"
+		(at 13 11.5 0)
+		(layer "F.SilkS")
+		(uuid "c4008139-50e6-4137-9723-24c83c33b7e0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Buck_Module_WirePads"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "13a9c24b-fd58-4d15-af44-55431e72c23c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b4ad9e7c-521a-4a29-a762-96e3880c189a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d7cd6b01-f77c-434a-8272-30388f5f7c0c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start 0 0)
+		(end 26 15)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "8d6e06bb-3fa6-468c-a9b6-65b0a1f1caec")
+	)
+	(fp_rect
+		(start -0.3 -0.3)
+		(end 26.3 15.3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "f1e0efa9-3e3e-4b93-877c-b1dae38baa62")
+	)
+	(fp_text user "GND"
+		(at 4.7 3 0)
+		(layer "F.SilkS")
+		(uuid "1d408ffa-9b31-4e99-960e-8212e3ca0379")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+			(justify left)
+		)
+	)
+	(fp_text user "5 V BUCK"
+		(at 13 6.2 0)
+		(layer "F.SilkS")
+		(uuid "1f9a2b60-0e8a-4d5f-89c0-3bae4715e0de")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.216)
+			)
+		)
+	)
+	(fp_text user "5V"
+		(at 4.7 12 0)
+		(layer "F.SilkS")
+		(uuid "7dde47d1-a7be-4fe6-ac80-06afa9a52b99")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+			(justify left)
+		)
+	)
+	(fp_text user "IN+"
+		(at 21.3 3 0)
+		(layer "F.SilkS")
+		(uuid "b77d0483-65aa-4637-9087-b1cf24680d40")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "IN-"
+		(at 21.3 12 0)
+		(layer "F.SilkS")
+		(uuid "c2031904-2fef-4cbc-adc0-6573ff8854fe")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.135)
+			)
+			(justify right)
+		)
+	)
+	(fp_text user "check 5.0 V first"
+		(at 13 8.8 0)
+		(layer "F.SilkS")
+		(uuid "e954d838-9ef6-424b-8725-6828928f377a")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 23.5 3)
+		(size 2.6 2.6)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "44ac7934-3bf6-413d-96f0-fd2e3ab48736")
+	)
+	(pad "2" thru_hole circle
+		(at 23.5 12)
+		(size 2.6 2.6)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8ea13ad6-352a-4b84-9553-499dfc62dcae")
+	)
+	(pad "3" thru_hole rect
+		(at 2.5 12)
+		(size 2.6 2.6)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "30abc74c-6939-4628-9cde-3ed8d1d97107")
+	)
+	(pad "4" thru_hole circle
+		(at 2.5 3)
+		(size 2.6 2.6)
+		(drill 1.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "31264186-ba3d-4df8-a6da-ce1d0aee6496")
+	)
+	(embedded_fonts no)
+)

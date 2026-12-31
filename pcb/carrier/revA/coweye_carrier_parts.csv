@@ -1,0 +1,19 @@
+Ref,Value,What it is,Part,Fit?,Already bought?
+A1,ESP32-S3-DevKitC-1 N16R8,"ESP32-S3-DevKitC-1 or copy, 2 x 22 pins, rows 22.86 or 25.40 mm apart",ESP32-S3-DevKitC-1-N16R8,yes,yes
+A2,Pololu G2 24v13,Pololu G2 High-Power Motor Driver 24v13 (#2992) or 24v21 (#2995): logic header only,2992,yes,yes
+R5,see note,Optional: lowers the G2 current limit (see Pololu's VREF chart). Leave empty for the default 30 A,,"optional, normally left empty","no, to buy"
+F1,0.5 A 60 V,"Resettable fuse, 0.5 A hold, 60 V or more, radial 5.1 mm",RXEF050,yes,"no, to buy"
+J6,VIN AUX,"Optional pack feed for the logic supply if the G2 VM pin is not used (wire from the pack, through a 3 A fuse)",,optional,solder holes only
+D1,1N5822,3 A 40 V Schottky: keeps the hold-up cap from draining back into the motor supply,1N5822,yes,yes
+C1,2200u 50V,"Hold-up capacitor, 16 mm can, 7.5 mm leads",2200uF 50V,yes,yes
+A3,5 V buck module,"Mini 5 V buck converter module, 5.5-30 V in. Stuck down, wired to four pads",mini 5 V buck,yes,yes
+D2,1N5822,"Stops the USB cable back-feeding the buck, so USB and the pack can be connected together",1N5822,yes,yes
+R3,100k,"Pack voltage divider, top (1 %)",100k 1% 1/4W,yes,"no, to buy"
+R4,10k,"Pack voltage divider, bottom (1 %)",10k 1% 1/4W,yes,"no, to buy"
+C2,100n,Filter for the pack voltage reading,100nF 50V ceramic,yes,"no, to buy"
+J1,ENCODER,"MT6701 breakout: VDD, SDA, SCL, GND",,yes,solder holes only
+R1,4.7k,I2C pull-up. Fit only if the app says no encoder (some breakouts have none),4.7k 1/4W,"optional, normally left empty","no, to buy"
+R2,4.7k,I2C pull-up. Fit only if the app says no encoder (some breakouts have none),4.7k 1/4W,"optional, normally left empty","no, to buy"
+J2,LEFT BUTTON,"Lighted 12 mm button: lamp +, lamp - (GND), switch, switch (GND)",,yes,solder holes only
+J3,RIGHT BUTTON,"Lighted 12 mm button: lamp +, lamp - (GND), switch, switch (GND)",,yes,solder holes only
+J4,POWER BUTTON,"Lighted 12 mm button: lamp +, lamp - (GND), switch, switch (GND)",,yes,solder holes only
