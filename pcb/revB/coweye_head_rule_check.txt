@@ -1,0 +1,1407 @@
+** Drc report for coweye_head.kicad_pcb **
+** Created on 2026-12-30T18:49:59+0000 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 431 DRC violations **
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(74.8000 mm, 84.0500 mm): Track [BTN_L] on F.Cu, length 0.1500 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(85.5067 mm, 85.1462 mm): Track [BUCK_EN] on F.Cu, length 0.1381 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(85.4000 mm, 84.3500 mm): Track [GND] on F.Cu, length 0.0500 mm
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Circle on Edge.Cuts
+    @(90.8000 mm, 53.8500 mm): Segment of U5 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Circle on Edge.Cuts
+    @(109.2000 mm, 53.8500 mm): Segment of U5 on F.Silkscreen
+[lib_footprint_mismatch]: Footprint 'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal' does not match copy in library 'Connector_USB'.
+    Local override; warning
+    @(126.9971 mm, 67.8261 mm): Footprint J9
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(95.3300 mm, 128.5000 mm): Reference field of R2
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(82.5000 mm, 129.9300 mm): Reference field of R1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(85.1525 mm, 85.7960 mm): Reference field of C31
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(101.9127 mm, 81.1671 mm): Reference field of R13
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(86.7136 mm, 98.1488 mm): Reference field of R19
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(96.2500 mm, 130.0700 mm): Reference field of R17
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(104.1565 mm, 131.9366 mm): Reference field of C24
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(107.3261 mm, 82.0904 mm): Reference field of R11
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(73.2418 mm, 72.2434 mm): Reference field of C40
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(102.0000 mm, 96.3000 mm): Reference field of C3
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(83.8425 mm, 83.8650 mm): Reference field of R29
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(82.0000 mm, 125.0000 mm): Reference field of Q4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(89.2300 mm, 127.9000 mm): Reference field of R5
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(92.2000 mm, 118.0000 mm): Reference field of Q2
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(123.5339 mm, 76.6074 mm): Reference field of D15
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(115.2000 mm, 118.9000 mm): Reference field of D6
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(80.9300 mm, 130.9500 mm): Reference field of R6
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(88.8234 mm, 87.2161 mm): Reference field of R21
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(88.7000 mm, 113.0000 mm): Reference field of Q1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(61.0874 mm, 111.5652 mm): Reference field of C1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(73.9835 mm, 69.9608 mm): Reference field of C39
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(85.2924 mm, 97.3465 mm): Reference field of R20
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(60.5399 mm, 99.8532 mm): Reference field of R100
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(83.8392 mm, 137.5341 mm): Reference field of C21
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(89.9710 mm, 87.6826 mm): Reference field of R22
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(89.6591 mm, 83.8275 mm): Reference field of R73
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(115.0937 mm, 89.6839 mm): Reference field of R63
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(88.7509 mm, 98.2062 mm): Reference field of C18
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(59.5210 mm, 90.4473 mm): Reference field of C71
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(102.0000 mm, 85.3000 mm): Reference field of C4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(73.1875 mm, 79.9405 mm): Reference field of R80
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(108.4026 mm, 115.7085 mm): Reference field of R7
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(123.2611 mm, 85.3634 mm): Reference field of D19
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(99.2711 mm, 123.5181 mm): Reference field of C8
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(99.3134 mm, 82.7090 mm): Reference field of D11
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(114.9328 mm, 91.1957 mm): Reference field of Q12
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(91.7236 mm, 87.5441 mm): Reference field of C27
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(132.7964 mm, 118.9350 mm): Reference field of R3
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(116.6095 mm, 88.9083 mm): Reference field of D18
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(96.2500 mm, 124.1700 mm): Reference field of R16
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(60.4571 mm, 94.1171 mm): Reference field of C68
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(113.8493 mm, 115.4079 mm): Reference field of D3
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(56.8659 mm, 93.5933 mm): Reference field of C73
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(85.3000 mm, 104.4000 mm): Reference field of C13
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(105.8579 mm, 81.1657 mm): Reference field of R54
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(120.5746 mm, 92.1535 mm): Reference field of R77
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(58.6052 mm, 99.0895 mm): Reference field of R107
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(125.6115 mm, 80.4298 mm): Reference field of R62
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(93.9770 mm, 81.6102 mm): Reference field of C37
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(61.1310 mm, 115.8971 mm): Reference field of C23
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(81.7000 mm, 104.4000 mm): Reference field of C12
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(125.4779 mm, 77.0945 mm): Reference field of D16
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(58.7651 mm, 93.6380 mm): Reference field of C70
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(104.3179 mm, 82.6895 mm): Reference field of D13
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(71.8707 mm, 77.6322 mm): Reference field of D7
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(90.6104 mm, 98.1175 mm): Reference field of R9
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(110.6325 mm, 94.0087 mm): Reference field of C25
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(74.9644 mm, 83.5196 mm): Reference field of R72
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(88.9000 mm, 104.4000 mm): Reference field of C14
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(89.0000 mm, 97.1000 mm): Reference field of D2
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(78.1394 mm, 83.5196 mm): Reference field of R71
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(57.7522 mm, 90.1262 mm): Reference field of C72
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(82.4125 mm, 87.7200 mm): Reference field of R28
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(105.5000 mm, 125.7000 mm): Reference field of Q6
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(114.8995 mm, 85.5259 mm): Reference field of R12
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(116.0000 mm, 96.3000 mm): Reference field of C5
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(73.5883 mm, 66.8578 mm): Reference field of R51
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(118.9990 mm, 90.6499 mm): Reference field of Q13
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(73.2878 mm, 81.7099 mm): Reference field of C48
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(65.0000 mm, 112.0000 mm): Reference field of Q5
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(116.4396 mm, 93.6404 mm): Reference field of R75
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(92.4700 mm, 98.2062 mm): Reference field of R8
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(108.6325 mm, 94.8337 mm): Reference field of R18
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(56.6937 mm, 96.9598 mm): Reference field of R109
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(61.0192 mm, 119.2201 mm): Reference field of C22
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(78.5000 mm, 113.0000 mm): Reference field of Q3
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(82.0000 mm, 72.3000 mm): Reference field of C36
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(108.2791 mm, 88.9917 mm): Reference field of D12
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(102.0000 mm, 107.3000 mm): Reference field of C2
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(113.5868 mm, 87.2391 mm): Reference field of Q11
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(61.1228 mm, 95.1751 mm): Reference field of C69
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(105.3963 mm, 67.6419 mm): Reference field of R90
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(102.4043 mm, 88.2612 mm): Reference field of D22
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(112.1680 mm, 95.9921 mm): Reference field of R48
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(106.9000 mm, 81.4300 mm): Reference field of R86
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(96.6691 mm, 91.2987 mm): Reference field of R66
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(130.6975 mm, 110.4740 mm): Reference field of R45
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(98.4164 mm, 85.0978 mm): Reference field of C58
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(73.9000 mm, 81.6500 mm): Reference field of D202
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(70.4050 mm, 116.3300 mm): Reference field of R4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(81.1606 mm, 97.0820 mm): Reference field of C30
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(111.6082 mm, 89.3581 mm): Reference field of D23
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(110.3000 mm, 80.0300 mm): Reference field of R89
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(83.8000 mm, 88.1500 mm): Reference field of Q22
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(84.2388 mm, 91.3392 mm): Reference field of R99
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(96.6957 mm, 84.0968 mm): Reference field of R53
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(115.3925 mm, 77.0718 mm): Reference field of TP10
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(104.9000 mm, 71.4300 mm): Reference field of R91
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(102.0236 mm, 67.7496 mm): Reference field of C61
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(102.1472 mm, 65.7692 mm): Reference field of C60
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(83.8000 mm, 71.0500 mm): Reference field of Q20
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(83.7264 mm, 64.3326 mm): Reference field of R49
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(81.8000 mm, 68.1000 mm): Reference field of D201
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(89.8000 mm, 71.0500 mm): Reference field of Q21
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(85.8413 mm, 110.4510 mm): Reference field of C16
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(87.2776 mm, 126.9008 mm): Reference field of C6
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(65.4783 mm, 108.4456 mm): Reference field of Q24
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(129.2085 mm, 109.8618 mm): Reference field of R42
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(116.4745 mm, 112.6126 mm): Reference field of Q7
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(79.8300 mm, 74.2500 mm): Reference field of R201
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(115.7951 mm, 68.3065 mm): Reference field of TP12
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(114.2717 mm, 72.2413 mm): Reference field of C44
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(124.9292 mm, 124.6277 mm): Reference field of TP8
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(67.3550 mm, 103.5680 mm): Reference field of C76
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(113.3044 mm, 112.2779 mm): Reference field of R32
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(125.2237 mm, 115.9287 mm): Reference field of C35
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(109.3513 mm, 116.0183 mm): Reference field of TP6
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(112.9880 mm, 128.7235 mm): Reference field of TP4
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(69.2975 mm, 94.7517 mm): Reference field of R102
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(110.4236 mm, 78.0496 mm): Reference field of R87
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(96.7000 mm, 68.5000 mm): Reference field of C55
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(67.1606 mm, 99.3408 mm): Reference field of C75
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(65.6413 mm, 121.1790 mm): Reference field of R26
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(112.5119 mm, 116.3078 mm): Reference field of R30
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(89.7000 mm, 90.3000 mm): Reference field of C54
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(95.6028 mm, 63.4292 mm): Reference field of C29
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(123.4031 mm, 77.5146 mm): Reference field of R61
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(85.1000 mm, 68.4000 mm): Reference field of C50
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(83.9817 mm, 109.7147 mm): Reference field of C17
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(103.4000 mm, 81.4300 mm): Reference field of C62
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(100.4747 mm, 113.4986 mm): Reference field of R65
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(107.3281 mm, 63.7462 mm): Reference field of R97
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(115.0300 mm, 65.2000 mm): Reference field of D14
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(119.2758 mm, 73.3840 mm): Reference field of R59
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(91.4277 mm, 62.9285 mm): Reference field of C57
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(82.2964 mm, 63.3376 mm): Reference field of R50
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(76.4483 mm, 67.6828 mm): Reference field of C41
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(87.0882 mm, 92.8179 mm): Reference field of D24
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(121.5379 mm, 77.0945 mm): Reference field of R60
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(68.1586 mm, 101.8481 mm): Reference field of R104
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(106.5574 mm, 85.2191 mm): Reference field of R55
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(92.9700 mm, 77.4000 mm): Reference field of C66
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(100.5013 mm, 111.6889 mm): Reference field of R64
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(68.1873 mm, 100.0485 mm): Reference field of R103
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(115.8759 mm, 116.6553 mm): Reference field of C32
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(120.3848 mm, 113.1685 mm): Reference field of R40
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(106.6737 mm, 92.8333 mm): Reference field of R67
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(79.7154 mm, 95.4083 mm): Reference field of TP7
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(95.8300 mm, 73.1000 mm): Reference field of C65
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(118.4881 mm, 114.8572 mm): Reference field of R39
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(100.1257 mm, 91.3312 mm): Reference field of C46
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(123.8792 mm, 122.0422 mm): Reference field of Q10
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(84.9000 mm, 110.2000 mm): Reference field of C15
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(99.7470 mm, 84.4437 mm): Reference field of TP11
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(114.5300 mm, 75.4000 mm): Reference field of R94
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(94.4052 mm, 81.6252 mm): Reference field of D21
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(80.3838 mm, 92.7692 mm): Reference field of R98
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(113.6000 mm, 73.9300 mm): Reference field of R56
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(105.9994 mm, 129.3531 mm): Reference field of C9
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(77.2536 mm, 74.7696 mm): Reference field of R81
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(106.1764 mm, 83.2651 mm): Reference field of R85
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(110.3000 mm, 73.0300 mm): Reference field of R95
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(110.3000 mm, 75.2300 mm): Reference field of R93
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(99.6330 mm, 120.5451 mm): Reference field of C20
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(107.0588 mm, 118.1963 mm): Reference field of R35
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(85.0509 mm, 66.4931 mm): Reference field of C38
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(88.3492 mm, 125.2122 mm): Reference field of C7
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(102.7528 mm, 83.5002 mm): Reference field of C63
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(95.9103 mm, 82.2893 mm): Reference field of D8
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(96.7141 mm, 86.0825 mm): Reference field of C49
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(121.7925 mm, 118.3250 mm): Reference field of R36
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(103.7000 mm, 69.7300 mm): Reference field of C56
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(86.4405 mm, 64.6856 mm): Reference field of D9
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(79.1606 mm, 97.9070 mm): Reference field of R27
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(119.5939 mm, 76.6074 mm): Reference field of R58
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(126.7094 mm, 107.2279 mm): Reference field of R44
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(91.5012 mm, 66.5479 mm): Reference field of RT1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(100.0000 mm, 98.1300 mm): Reference field of C45
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(111.1750 mm, 66.6150 mm): Reference field of C28
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(112.6050 mm, 62.7600 mm): Reference field of R24
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(107.2728 mm, 87.6805 mm): Reference field of D17
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(68.8625 mm, 114.5632 mm): Reference field of D1
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(103.2087 mm, 118.6777 mm): Reference field of TP5
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(110.9500 mm, 94.6328 mm): Reference field of R68
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(66.2910 mm, 98.1373 mm): Reference field of R106
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(111.0789 mm, 68.3267 mm): Reference field of R79
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(99.9700 mm, 69.6000 mm): Reference field of C59
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(117.9572 mm, 125.5303 mm): Reference field of C34
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(123.2237 mm, 115.1037 mm): Reference field of R38
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(89.7000 mm, 86.9500 mm): Reference field of C53
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(118.6299 mm, 69.6650 mm): Reference field of C47
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(94.5725 mm, 90.8280 mm): Reference field of R76
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(117.6346 mm, 121.5368 mm): Reference field of R33
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(108.7500 mm, 64.1900 mm): Reference field of R23
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(126.1937 mm, 118.3517 mm): Reference field of TP9
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(100.8284 mm, 64.9403 mm): Reference field of C42
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(113.8925 mm, 124.0500 mm): Reference field of C10
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(119.3872 mm, 121.6753 mm): Reference field of R34
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)
+    Rule: board setup constraints silk text height; warning
+    @(91.7478 mm, 64.8592 mm): Reference field of R25
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(85.1525 mm, 85.7960 mm): Reference field of C31
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(85.0853 mm, 133.5045 mm): Reference field of J4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(86.7136 mm, 98.1488 mm): Reference field of R19
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(107.3261 mm, 82.0904 mm): Reference field of R11
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(73.2418 mm, 72.2434 mm): Reference field of C40
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(61.4783 mm, 101.1256 mm): Reference field of J12
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(60.5399 mm, 99.8532 mm): Reference field of R100
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(89.9710 mm, 87.6826 mm): Reference field of R22
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(115.0937 mm, 89.6839 mm): Reference field of R63
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(73.6172 mm, 125.4744 mm): Reference field of J5
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(88.7509 mm, 98.2062 mm): Reference field of C18
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(59.5210 mm, 90.4473 mm): Reference field of C71
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(102.0000 mm, 85.3000 mm): Reference field of C4
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(61.4947 mm, 89.3303 mm): Reference field of J7
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(109.1700 mm, 82.9000 mm): Reference field of J6
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(91.7236 mm, 87.5441 mm): Reference field of C27
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(116.6095 mm, 88.9083 mm): Reference field of D18
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(60.4571 mm, 94.1171 mm): Reference field of C68
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(113.8493 mm, 115.4079 mm): Reference field of D3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(62.3056 mm, 96.4783 mm): Reference field of U9
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(120.5746 mm, 92.1535 mm): Reference field of R77
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(58.6052 mm, 99.0895 mm): Reference field of R107
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(68.5000 mm, 71.7000 mm): Reference field of J11
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.7000 mm, 104.4000 mm): Reference field of C12
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(125.4779 mm, 77.0945 mm): Reference field of D16
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(58.7651 mm, 93.6380 mm): Reference field of C70
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(72.0000 mm, 68.5000 mm): Reference field of J10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(104.3179 mm, 82.6895 mm): Reference field of D13
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(90.6104 mm, 98.1175 mm): Reference field of R9
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(110.6325 mm, 94.0087 mm): Reference field of C25
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(74.9644 mm, 83.5196 mm): Reference field of R72
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(89.0000 mm, 97.1000 mm): Reference field of D2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(118.9990 mm, 90.6499 mm): Reference field of Q13
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(73.2878 mm, 81.7099 mm): Reference field of C48
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(75.0000 mm, 90.0000 mm): Reference field of J1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(116.4396 mm, 93.6404 mm): Reference field of R75
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(92.4700 mm, 98.2062 mm): Reference field of R8
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(113.5868 mm, 87.2391 mm): Reference field of Q11
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(75.0000 mm, 110.0000 mm): Reference field of J2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(61.1228 mm, 95.1751 mm): Reference field of C69
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(105.3963 mm, 67.6419 mm): Reference field of R90
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(106.9000 mm, 81.4300 mm): Reference field of R86
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(83.8000 mm, 88.1500 mm): Reference field of Q22
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(84.2388 mm, 91.3392 mm): Reference field of R99
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(96.6957 mm, 84.0968 mm): Reference field of R53
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(104.9000 mm, 71.4300 mm): Reference field of R91
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(102.0236 mm, 67.7496 mm): Reference field of C61
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(102.1472 mm, 65.7692 mm): Reference field of C60
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(83.7264 mm, 64.3326 mm): Reference field of R49
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.8000 mm, 68.1000 mm): Reference field of D201
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(85.8413 mm, 110.4510 mm): Reference field of C16
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(129.2085 mm, 109.8618 mm): Reference field of R42
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(115.7951 mm, 68.3065 mm): Reference field of TP12
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(114.2717 mm, 72.2413 mm): Reference field of C44
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(113.3044 mm, 112.2779 mm): Reference field of R32
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(125.2237 mm, 115.9287 mm): Reference field of C35
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(69.2975 mm, 94.7517 mm): Reference field of R102
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(110.4236 mm, 78.0496 mm): Reference field of R87
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(67.1606 mm, 99.3408 mm): Reference field of C75
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(83.9817 mm, 109.7147 mm): Reference field of C17
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(103.4000 mm, 81.4300 mm): Reference field of C62
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(107.3281 mm, 63.7462 mm): Reference field of R97
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(115.0300 mm, 65.2000 mm): Reference field of D14
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(91.4277 mm, 62.9285 mm): Reference field of C57
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(82.2964 mm, 63.3376 mm): Reference field of R50
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(121.5379 mm, 77.0945 mm): Reference field of R60
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(68.1586 mm, 101.8481 mm): Reference field of R104
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(100.5013 mm, 111.6889 mm): Reference field of R64
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(68.1873 mm, 100.0485 mm): Reference field of R103
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(120.3848 mm, 113.1685 mm): Reference field of R40
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(118.4881 mm, 114.8572 mm): Reference field of R39
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(84.9000 mm, 110.2000 mm): Reference field of C15
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(114.5300 mm, 75.4000 mm): Reference field of R94
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(94.4052 mm, 81.6252 mm): Reference field of D21
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(80.3838 mm, 92.7692 mm): Reference field of R98
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(113.6000 mm, 73.9300 mm): Reference field of R56
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(77.2536 mm, 74.7696 mm): Reference field of R81
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(106.1764 mm, 83.2651 mm): Reference field of R85
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(110.3000 mm, 73.0300 mm): Reference field of R95
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(99.6330 mm, 120.5451 mm): Reference field of C20
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(85.0509 mm, 66.4931 mm): Reference field of C38
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(88.3492 mm, 125.2122 mm): Reference field of C7
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(102.7528 mm, 83.5002 mm): Reference field of C63
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(95.9103 mm, 82.2893 mm): Reference field of D8
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(115.5000 mm, 120.4500 mm): Reference field of U3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(96.7141 mm, 86.0825 mm): Reference field of C49
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(103.7000 mm, 69.7300 mm): Reference field of C56
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(86.4405 mm, 64.6856 mm): Reference field of D9
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(79.1606 mm, 97.9070 mm): Reference field of R27
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(119.5939 mm, 76.6074 mm): Reference field of R58
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(91.5012 mm, 66.5479 mm): Reference field of RT1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(100.0000 mm, 98.1300 mm): Reference field of C45
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(111.1750 mm, 66.6150 mm): Reference field of C28
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(68.8625 mm, 114.5632 mm): Reference field of D1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(110.9500 mm, 94.6328 mm): Reference field of R68
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(66.2910 mm, 98.1373 mm): Reference field of R106
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(117.9572 mm, 125.5303 mm): Reference field of C34
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(123.2237 mm, 115.1037 mm): Reference field of R38
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(89.7000 mm, 86.9500 mm): Reference field of C53
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(118.6299 mm, 69.6650 mm): Reference field of C47
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(117.6346 mm, 121.5368 mm): Reference field of R33
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(100.8284 mm, 64.9403 mm): Reference field of C42
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(91.7478 mm, 64.8592 mm): Reference field of R25
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(88.9500 mm, 93.6200 mm): Reference field of R202
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(88.8000 mm, 97.6700 mm): Reference field of R83
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(110.4236 mm, 71.0496 mm): Reference field of R96
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(94.7141 mm, 85.2575 mm): Reference field of R74
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(83.9878 mm, 90.0232 mm): Reference field of R108
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(113.4454 mm, 122.9931 mm): Reference field of R10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(98.5942 mm, 64.6897 mm): Reference field of C43
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(113.9328 mm, 70.4747 mm): Reference field of R57
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(116.4987 mm, 65.7105 mm): Reference field of Q14
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(127.2285 mm, 108.9243 mm): Reference field of Q9
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(119.3687 mm, 116.5337 mm): Reference field of R37
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(65.1943 mm, 95.4677 mm): Reference field of C74
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(114.4085 mm, 114.6192 mm): Reference field of R31
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(68.2749 mm, 94.2377 mm): Reference field of R105
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(88.8000 mm, 99.0300 mm): Reference field of R84
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(103.1528 mm, 85.3908 mm): Reference field of C64
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(119.9319 mm, 126.6188 mm): Reference field of R46
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(120.8285 mm, 111.3243 mm): Reference field of Q8
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(89.8000 mm, 88.1500 mm): Reference field of Q23
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(111.8744 mm, 111.2829 mm): Reference field of C33
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(97.9346 mm, 89.2723 mm): Reference field of R78
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(114.5906 mm, 80.4694 mm): Reference field of D10
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(109.1700 mm, 82.9000 mm): Reference field of J6
+    @(109.2786 mm, 82.3277 mm): Segment of R11 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(118.9990 mm, 90.6499 mm): Reference field of Q13
+    @(117.6095 mm, 90.5183 mm): Segment of D18 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(118.9990 mm, 90.6499 mm): Reference field of Q13
+    @(119.3095 mm, 90.5183 mm): Segment of D18 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(125.6115 mm, 80.4298 mm): Reference field of R62
+    @(110.1700 mm, 80.2500 mm): Segment of J6 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(114.8995 mm, 85.5259 mm): Reference field of R12
+    @(112.8200 mm, 85.5500 mm): Segment of J6 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(123.2611 mm, 85.3634 mm): Reference field of D19
+    @(112.8200 mm, 85.5500 mm): Segment of J6 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(90.6909 mm, 98.3468 mm): Segment of C18 on F.Silkscreen
+    @(90.6104 mm, 98.1175 mm): Reference field of R9
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(114.9328 mm, 91.1957 mm): Reference field of Q12
+    @(114.3468 mm, 91.1991 mm): Segment of Q11 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(114.3468 mm, 90.1991 mm): Segment of Q11 on F.Silkscreen
+    @(114.9328 mm, 91.1957 mm): Reference field of Q12
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(121.0190 mm, 91.9499 mm): Polygon of Q13 on F.Silkscreen
+    @(120.5746 mm, 92.1535 mm): Reference field of R77
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(91.7236 mm, 87.5441 mm): Reference field of C27
+    @(91.9235 mm, 87.9199 mm): Segment of R22 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(110.6325 mm, 94.0087 mm): Reference field of C25
+    @(110.5850 mm, 95.0710 mm): Segment of R18 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(125.4779 mm, 77.0945 mm): Reference field of D16
+    @(125.6989 mm, 78.0924 mm): Segment of D15 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(125.6300 mm, 85.5500 mm): Segment of J6 on F.Silkscreen
+    @(125.6115 mm, 80.4298 mm): Reference field of R62
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.5600 mm, 131.8850 mm): Segment of Q6 on F.Silkscreen
+    @(104.1565 mm, 131.9366 mm): Reference field of C24
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(105.2500 mm, 125.4400 mm): Polygon of U1 on F.Silkscreen
+    @(105.5000 mm, 125.7000 mm): Reference field of Q6
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(88.9000 mm, 104.4000 mm): Reference field of C14
+    @(88.9600 mm, 105.1113 mm): Segment of C13 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(85.3600 mm, 105.1113 mm): Segment of C12 on F.Silkscreen
+    @(85.3000 mm, 104.4000 mm): Reference field of C13
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(113.8493 mm, 115.4079 mm): Reference field of D3
+    @(114.3500 mm, 115.3900 mm): Segment of D6 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(73.7222 mm, 72.3758 mm): Segment of C39 on F.Silkscreen
+    @(73.2418 mm, 72.2434 mm): Reference field of C40
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(72.7757 mm, 79.7152 mm): Segment of D7 on F.Silkscreen
+    @(73.1875 mm, 79.9405 mm): Reference field of R80
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(72.7757 mm, 79.7152 mm): Segment of D7 on F.Silkscreen
+    @(73.1875 mm, 79.9405 mm): Reference field of R80
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(76.7400 mm, 82.6956 mm): Segment of C36 on F.Silkscreen
+    @(78.1394 mm, 83.5196 mm): Reference field of R71
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(78.1394 mm, 83.5196 mm): Reference field of R71
+    @(77.8044 mm, 83.7600 mm): Segment of C36 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(72.9502 mm, 81.8930 mm): Segment of R80 on F.Silkscreen
+    @(73.2878 mm, 81.7099 mm): Reference field of C48
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.8425 mm, 83.8650 mm): Reference field of R29
+    @(77.8044 mm, 83.7600 mm): Segment of C36 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(88.7509 mm, 98.2062 mm): Reference field of C18
+    @(88.6661 mm, 98.3861 mm): Segment of R19 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(89.0000 mm, 97.1000 mm): Reference field of D2
+    @(88.7509 mm, 98.2062 mm): Reference field of C18
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(92.5629 mm, 98.3548 mm): Segment of R9 on F.Silkscreen
+    @(92.4700 mm, 98.2062 mm): Reference field of R8
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(101.9579 mm, 83.6895 mm): Segment of D13 on F.Silkscreen
+    @(102.0000 mm, 85.3000 mm): Reference field of C4
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.3500 mm, 66.8900 mm): Polygon of U4 on F.Silkscreen
+    @(83.3850 mm, 66.5100 mm): Segment of L1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.3500 mm, 66.8900 mm): Polygon of U4 on F.Silkscreen
+    @(83.3850 mm, 66.5100 mm): Segment of L1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(73.5883 mm, 66.8578 mm): Reference field of R51
+    @(72.0000 mm, 68.5000 mm): Circle of J10 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(61.4783 mm, 101.1256 mm): Reference field of J12
+    @(60.5399 mm, 99.8532 mm): Reference field of R100
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(60.5577 mm, 99.3268 mm): Segment of R107 on F.Silkscreen
+    @(60.5399 mm, 99.8532 mm): Reference field of R100
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(60.4571 mm, 94.1171 mm): Reference field of C68
+    @(61.1228 mm, 95.1751 mm): Reference field of C69
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(60.4571 mm, 94.1171 mm): Reference field of C68
+    @(60.7051 mm, 93.7786 mm): Segment of C70 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(59.6922 mm, 90.2668 mm): Segment of C72 on F.Silkscreen
+    @(59.5210 mm, 90.4473 mm): Reference field of C71
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(58.7651 mm, 93.6380 mm): Reference field of C70
+    @(58.8059 mm, 93.7339 mm): Segment of C73 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(121.5379 mm, 77.0945 mm): Reference field of R60
+    @(121.4506 mm, 77.7519 mm): Segment of R61 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(110.4236 mm, 78.0496 mm): Reference field of R87
+    @(110.0627 mm, 78.0775 mm): Segment of R89 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(110.0627 mm, 73.2775 mm): Segment of R93 on B.Silkscreen
+    @(110.3000 mm, 73.0300 mm): Reference field of R95
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.3925 mm, 75.4238 mm): Circle of TP10 on B.Silkscreen
+    @(114.5300 mm, 75.4000 mm): Reference field of R94
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(119.5939 mm, 76.6074 mm): Reference field of R58
+    @(119.5854 mm, 77.3318 mm): Segment of R60 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(69.2975 mm, 94.7517 mm): Reference field of R102
+    @(68.2749 mm, 94.2377 mm): Reference field of R105
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(67.2144 mm, 101.6280 mm): Segment of C76 on B.Silkscreen
+    @(68.1586 mm, 101.8481 mm): Reference field of R104
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(67.1606 mm, 99.3408 mm): Reference field of C75
+    @(68.1873 mm, 100.0485 mm): Reference field of R103
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(67.9213 mm, 99.8956 mm): Segment of R104 on B.Silkscreen
+    @(68.1873 mm, 100.0485 mm): Reference field of R103
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(109.3513 mm, 116.0183 mm): Reference field of TP6
+    @(110.0694 mm, 117.1045 mm): Circle of TP3 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(100.2374 mm, 111.5461 mm): Segment of R65 on B.Silkscreen
+    @(100.5013 mm, 111.6889 mm): Reference field of R64
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(120.1475 mm, 111.2160 mm): Segment of R40 on B.Silkscreen
+    @(120.8285 mm, 111.3243 mm): Reference field of Q8
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(116.0000 mm, 102.5000 mm): Circle of TP1 on B.Silkscreen
+    @(116.3759 mm, 101.3733 mm): Reference field of TP2
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(112.5119 mm, 116.3078 mm): Reference field of R30
+    @(113.1900 mm, 116.3900 mm): Segment of U3 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(117.8100 mm, 116.3900 mm): Segment of U3 on B.Silkscreen
+    @(112.5119 mm, 116.3078 mm): Reference field of R30
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(117.8100 mm, 116.3900 mm): Segment of U3 on B.Silkscreen
+    @(115.8759 mm, 116.6553 mm): Reference field of C32
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(119.1314 mm, 114.5812 mm): Segment of R37 on B.Silkscreen
+    @(118.4881 mm, 114.8572 mm): Reference field of R39
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(123.2837 mm, 116.0693 mm): Segment of C35 on B.Silkscreen
+    @(123.2237 mm, 115.1037 mm): Reference field of R38
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(126.1937 mm, 116.7037 mm): Circle of TP9 on B.Silkscreen
+    @(125.2237 mm, 115.9287 mm): Reference field of C35
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.7505 mm, 88.0707 mm): Segment of R108 on B.Silkscreen
+    @(83.8000 mm, 88.1500 mm): Reference field of Q22
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(77.0046 mm, 70.9066 mm): Reference field of R82
+    @(80.9500 mm, 71.7600 mm): Segment of D201 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(77.2536 mm, 74.7696 mm): Reference field of R81
+    @(77.0900 mm, 74.9771 mm): Segment of R201 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(93.8273 mm, 81.3843 mm): Segment of D8 on B.Silkscreen
+    @(94.4052 mm, 81.6252 mm): Reference field of D21
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(90.4113 mm, 87.8900 mm): Segment of C53 on B.Silkscreen
+    @(89.8000 mm, 88.1500 mm): Reference field of Q23
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(81.8000 mm, 68.1000 mm): Reference field of D201
+    @(81.4400 mm, 69.1113 mm): Segment of C50 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(85.4400 mm, 69.1113 mm): Segment of C51 on B.Silkscreen
+    @(85.1000 mm, 68.4000 mm): Reference field of C50
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(91.5105 mm, 62.9067 mm): Segment of R25 on B.Silkscreen
+    @(91.4277 mm, 62.9285 mm): Reference field of C57
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(91.7478 mm, 64.8592 mm): Reference field of R25
+    @(91.2639 mm, 64.5954 mm): Segment of RT1 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(89.1000 mm, 68.4000 mm): Reference field of C51
+    @(89.4400 mm, 69.1113 mm): Segment of C52 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(93.0400 mm, 69.2113 mm): Segment of C55 on B.Silkscreen
+    @(93.1000 mm, 68.4000 mm): Reference field of C52
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(96.4584 mm, 82.1443 mm): Segment of R53 on B.Silkscreen
+    @(95.9103 mm, 82.2893 mm): Reference field of D8
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(94.7741 mm, 86.2231 mm): Segment of C49 on B.Silkscreen
+    @(94.7141 mm, 85.2575 mm): Reference field of R74
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(76.6500 mm, 71.7600 mm): Segment of D201 on B.Silkscreen
+    @(76.4483 mm, 67.6828 mm): Reference field of C41
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(77.0046 mm, 70.9066 mm): Reference field of R82
+    @(76.6500 mm, 71.7600 mm): Segment of D201 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(103.1528 mm, 85.3908 mm): Reference field of C64
+    @(100.0443 mm, 85.2612 mm): Segment of D22 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(102.7528 mm, 83.5002 mm): Reference field of C63
+    @(103.0122 mm, 83.4508 mm): Segment of C64 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(105.6628 mm, 84.9805 mm): Segment of D17 on B.Silkscreen
+    @(106.5574 mm, 85.2191 mm): Reference field of R55
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(106.3201 mm, 83.2666 mm): Segment of R55 on B.Silkscreen
+    @(106.1764 mm, 83.2651 mm): Reference field of R85
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(105.9391 mm, 81.3126 mm): Segment of R85 on B.Silkscreen
+    @(106.9000 mm, 81.4300 mm): Reference field of R86
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(102.6122 mm, 81.5602 mm): Segment of C63 on B.Silkscreen
+    @(103.4000 mm, 81.4300 mm): Reference field of C62
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(123.8792 mm, 122.0422 mm): Reference field of Q10
+    @(124.9292 mm, 122.9797 mm): Circle of TP8 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(117.4347 mm, 121.9126 mm): Segment of R34 on B.Silkscreen
+    @(117.6346 mm, 121.5368 mm): Reference field of R33
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(119.9844 mm, 126.6426 mm): Segment of D5 on B.Silkscreen
+    @(119.9319 mm, 126.6188 mm): Reference field of R46
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(119.9844 mm, 126.6426 mm): Segment of D5 on B.Silkscreen
+    @(119.9319 mm, 126.6188 mm): Reference field of R46
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(113.4454 mm, 122.9931 mm): Reference field of R10
+    @(113.8925 mm, 124.0500 mm): Reference field of C10
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(102.1472 mm, 65.7692 mm): Reference field of C60
+    @(101.8830 mm, 65.8096 mm): Segment of C61 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(111.1750 mm, 66.6150 mm): Reference field of C28
+    @(110.8416 mm, 66.3742 mm): Segment of R79 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(113.9328 mm, 70.4747 mm): Reference field of R57
+    @(114.1311 mm, 70.3013 mm): Segment of C44 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.7951 mm, 66.6585 mm): Circle of TP12 on B.Silkscreen
+    @(115.0300 mm, 65.2000 mm): Reference field of D14
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(118.6299 mm, 69.6650 mm): Reference field of C47
+    @(118.3757 mm, 69.5064 mm): Segment of R70 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(115.7951 mm, 66.6585 mm): Circle of TP12 on B.Silkscreen
+    @(116.4987 mm, 65.7105 mm): Reference field of Q14
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(98.4134 mm, 65.2016 mm): Segment of C42 on B.Silkscreen
+    @(98.5942 mm, 64.6897 mm): Reference field of C43
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(114.2717 mm, 72.2413 mm): Reference field of C44
+    @(113.3627 mm, 71.9775 mm): Segment of R56 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(110.4236 mm, 71.0496 mm): Reference field of R96
+    @(110.0627 mm, 71.0775 mm): Segment of R95 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(90.4113 mm, 90.6100 mm): Segment of C53 on B.Silkscreen
+    @(89.7000 mm, 90.3000 mm): Reference field of C54
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(90.4113 mm, 93.9600 mm): Segment of C54 on B.Silkscreen
+    @(88.9500 mm, 93.6200 mm): Reference field of R202
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(84.0882 mm, 95.1779 mm): Segment of D24 on B.Silkscreen
+    @(84.2388 mm, 91.3392 mm): Reference field of R99
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(79.7154 mm, 93.7603 mm): Circle of TP7 on B.Silkscreen
+    @(80.3838 mm, 92.7692 mm): Reference field of R98
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(85.8400 mm, 109.4887 mm): Segment of C15 on B.Silkscreen
+    @(85.8413 mm, 110.4510 mm): Reference field of C16
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(79.2206 mm, 97.2226 mm): Segment of C30 on B.Silkscreen
+    @(79.1606 mm, 97.9070 mm): Reference field of R27
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.9817 mm, 109.7147 mm): Reference field of C17
+    @(83.9013 mm, 110.5916 mm): Segment of C16 on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(84.9000 mm, 110.2000 mm): Reference field of C15
+    @(84.9213 mm, 110.5916 mm): Segment of C16 on B.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

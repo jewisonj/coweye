@@ -1,0 +1,106 @@
+References,Qty,Value,Description,Manufacturer,MPN,Footprint,Fit,"Unit USD (est., ~100 qty)",Ext USD
+J1,1,BAT+,"solder pad, 12 AWG lead from dock + contact",,,WirePad_12AWG,,0.00,0.00
+J2,1,BAT-,"solder pad, 12 AWG lead from dock - contact",,,WirePad_12AWG,,0.00,0.00
+J3,1,PACK TH/ID/C1-C4,"pads for the pack signal leads from the dock: thermistor, ID, cell taps C1-C4 (wire, no header fitted)",,,PinHeader_2x04_P2.54mm_Vertical,,0.00,0.00
+F1,1,40A,SMD fuse 40 A NANO2 456 series,Littelfuse,0456040.DR,Fuse_Littelfuse_456,,1.80,1.80
+"Q5, Q1, Q2, Q3, Q4, Q6",6,CSD18540Q5B,N-FET 60 V 1.8 mOhm SON 5x6,Texas Instruments,CSD18540Q5B,TDSON-8-1,,1.70,10.20
+"R4, R23, R28, R30, R39, R90, R109",7,1M,resistor 1%,Yageo,RC0603FR-071ML,R_0603_1608Metric,,0.01,0.07
+"D1, D4",2,12V,zener 12V,Diodes Inc,BZT52C12-7-F,D_SOD-123,,0.03,0.06
+"C1, C25, C26, C27, C28",5,10n,10 nF 50 V X7R,Samsung,CL10B103KB8NNNC,C_0603_1608Metric,,0.01,0.05
+D2,1,SMCJ26A,"TVS 26 V standoff 1500 W (unidirectional, cathode to VBUS)",Littelfuse,SMCJ26A,D_SMC,,0.40,0.40
+"C2, C3, C4, C5, C36",5,270u 50V,"hybrid polymer 270 uF 50 V, 10 x 16.5 (confirm stock, land pattern)",Panasonic,EEH-ZS1H271P,CP_Elec_10x12.6,,1.90,9.50
+U1,1,DRV8701P,"H-bridge gate driver, 45 V, IN1/IN2 inputs",Texas Instruments,DRV8701PRGER,Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm_ThermalVias,,2.40,2.40
+"R1, R2",2,1m,shunt 1 mOhm 1 % 2512 (confirm MPN/power rating),Bourns,CSS2H-2512R-L100F,R_2512_6332Metric,,0.60,1.20
+"R5, R6, R16, R17",4,0,Kelvin tap at shunt pad,Yageo,RC0603FR-070RL,R_0603_1608Metric,,0.01,0.04
+"C6, C33",2,1n,1 nF 50 V X7R,Samsung,CL10B102KB8NNNC,C_0603_1608Metric,,0.01,0.02
+"C7, C9, C16, C17, C21, C22, C23, C56, C57, C58",10,100n/100V,100 nF 100 V X7R,Murata,GRM188R72A104KA35D,C_0603_1608Metric,,0.04,0.40
+"C8, C10, C11, C18, C44, C46, C47, C68, C69, C70, C71, C72, C73, C76",14,1u,1 uF 25 V X7R,Samsung,CL10B105KA8NNNC,C_0603_1608Metric,,0.02,0.28
+R7,1,200k,gate drive 25 mA source / 50 mA sink,Yageo,RC0603FR-07200KL,R_0603_1608Metric,,0.01,0.01
+"C12, C13, C14, C15, C37, C50, C51, C52, C53, C54, C55, C74",12,4.7u/100V,4.7 uF 100 V X7S,Murata,GRM32DC72A475KE01L,C_1210_3225Metric,,0.45,5.40
+R8,1,33k,VREF = 0.77 V at 100 % duty = 36 A chop,Yageo,RC0603FR-0733KL,R_0603_1608Metric,,0.01,0.01
+"R9, R10, R13, R25, R26, R35, R36, R43, R50, R56, R64, R68, R72, R74, R107",15,10k,resistor 1%,Yageo,RC0603FR-0710KL,R_0603_1608Metric,,0.01,0.15
+"R11, R18, R27, R57, R71, R73, R106",7,1k,enable goes out through the stop-switch loop,Yageo,RC0603FR-071KL,R_0603_1608Metric,,0.01,0.07
+"R12, R19, R21, R33, R34, R46, R47, R48, R51, R52, R54, R63, R75, R77, R79, R99, R108",17,100k,resistor 1%,Yageo,RC0603FR-07100KL,R_0603_1608Metric,,0.01,0.17
+"R14, R15",2,2.2,"snubber, fit if ringing",Yageo,RC0805FR-072R2L,R_0805_2012Metric,DNP,0.01,0.00
+"C19, C20",2,2.2n/100V,2.2 nF 100 V X7R,Murata,GRM188R72A222KA01D,C_0603_1608Metric,DNP,0.03,0.00
+J4,1,MOTOR A,"solder pad, 12 AWG motor lead",,,WirePad_12AWG,,0.00,0.00
+J5,1,MOTOR B,"solder pad, 12 AWG motor lead",,,WirePad_12AWG,,0.00,0.00
+U2,1,INA240A1,"bidirectional current amp, gain 20, 1.65 V = 0 A, 20 mV/A",Texas Instruments,INA240A1PWR,TSSOP-8_4.4x3mm_P0.65mm,,1.50,1.50
+"C24, C29, C30, C31, C32, C34, C38, C43, C45, C48, C49, C60, C61, C63, C64, C65, C66",17,100n,100 nF 50 V X7R,Samsung,CL10B104KB8NNNC,C_0603_1608Metric,,0.01,0.17
+"R20, R22",2,8.2k,resistor 1%,Yageo,RC0603FR-078K2L,R_0603_1608Metric,,0.01,0.02
+R24,1,91k,resistor 1%,Yageo,RC0603FR-0791KL,R_0603_1608Metric,,0.01,0.01
+RT1,1,10k NTC,"board temperature, beside FETs and brake resistor",Murata,NCP18XH103F03RB,R_0603_1608Metric,,0.08,0.08
+J8,1,MOTOR NTC,pads for the 10k NTC lead pair from the motor end cap,,,PinHeader_1x02_P2.54mm_Vertical,,0.00,0.00
+R29,1,2M,resistor 1%,Yageo,RC0603FR-072ML,R_0603_1608Metric,,0.01,0.01
+U3,1,TLV7022,"dual nanopower comparator, open drain",Texas Instruments,TLV7022PWR,TSSOP-8_4.4x3mm_P0.65mm,,0.55,0.55
+R31,1,73.2k,resistor 1%,Yageo,RC0603FR-0773K2L,R_0603_1608Metric,,0.01,0.01
+R32,1,3.3M,1 V hysteresis,Yageo,RC0603FR-073M3L,R_0603_1608Metric,,0.01,0.01
+"D3, D5, D11, D12, D13, D23, D24",7,1N4148W,"switching diode, low leakage",Diodes Inc,1N4148W-7-F,D_SOD-123,,0.02,0.14
+R37,1,226k,about 0.5 s of on-time to lockout,Yageo,RC0603FR-07226KL,R_0603_1608Metric,,0.01,0.01
+R38,1,4.7M,about 12 s lockout,Yageo,RC0603FR-074M7L,R_0603_1608Metric,,0.01,0.01
+C35,1,2.2u,2.2 uF 16 V X7R,Samsung,CL10B225KO8NNNC,C_0603_1608Metric,,0.04,0.04
+R40,1,301k,resistor 1%,Yageo,RC0603FR-07301KL,R_0603_1608Metric,,0.01,0.01
+R41,1,432k,resistor 1%,Yageo,RC0603FR-07432KL,R_0603_1608Metric,,0.01,0.01
+"Q7, Q8, Q11, Q12, Q13, Q14",6,2N7002,N-FET 60 V small signal,Nexperia,"2N7002,215",SOT-23,,0.03,0.18
+Q9,1,MMBT5401,PNP 150 V level shifter,Diodes Inc,MMBT5401-7-F,SOT-23,,0.04,0.04
+R42,1,22k,resistor 1%,Yageo,RC0603FR-0722KL,R_0603_1608Metric,,0.01,0.01
+R44,1,470,resistor 1%,Yageo,RC1206FR-07470RL,R_1206_3216Metric,,0.01,0.01
+"R45, R66, R67, R95, R96",5,4.7k,resistor 1%,Yageo,RC0603FR-074K7L,R_0603_1608Metric,,0.01,0.05
+Q10,1,MMBT3906,PNP gate turn-off,Diodes Inc,MMBT3906-7-F,SOT-23,,0.03,0.03
+R3,1,2R2 10W,"brake resistor 2.2 ohm 10 W cement wirewound, 10 x 9 x 48",Yageo,SQP10AJB-2R2,R_Axial_Power_L48.0mm_W12.5mm_P55.88mm,,0.60,0.60
+F2,1,TCO 10A 128C,"axial thermal cut-off 128 C 10 A, strapped to the brake resistor body, leads to these pads (hand fitted)",Cantherm,SDF DF128S,TCO_Pads_P5.08,,0.61,0.61
+D6,1,B160,Schottky 60 V 1 A SMA,Diodes Inc,B160-13-F,D_SMA,,0.12,0.12
+"D7, D8, D9",3,PMEG6010,Schottky 60 V 1 A SOD-123F,Nexperia,"PMEG6010CEH,115",D_SOD-123F,,0.10,0.30
+U4,1,LMR16006X,"60 V 0.6 A buck, 700 kHz",Texas Instruments,LMR16006XDDCR,TSOT-23-6,,1.30,1.30
+L1,1,22u,"22 uH shielded, about 1 A",Bourns,SRN4018-220M,L_Bourns-SRN4018,,0.35,0.35
+R49,1,33.2k,resistor 1%,Yageo,RC0603FR-0733K2L,R_0603_1608Metric,,0.01,0.01
+"C39, C40, C42",3,22u,22 uF 10 V X5R,Samsung,CL21A226MPQNNNE,C_0805_2012Metric,,0.08,0.24
+"C41, C75",2,4.7u,4.7 uF 10 V X5R,Samsung,CL10A475KP8NNNC,C_0603_1608Metric,,0.03,0.06
+"D10, D22",2,5V6,zener 5V6,Diodes Inc,BZT52C5V6-7-F,D_SOD-123,,0.03,0.06
+R53,1,47k,resistor 1%,Yageo,RC0603FR-0747KL,R_0603_1608Metric,,0.01,0.01
+R55,1,150k,resistor 1%,Yageo,RC0603FR-07150KL,R_0603_1608Metric,,0.01,0.01
+SW1,1,POWER,on-board power button (bench); product button wires to J6,Omron,B3U-1000P,SW_SPST_B3U-1000P,,0.45,0.45
+U5,1,ESP32-S3-WROOM-1-N8,"Wi-Fi/BLE module, PCB antenna, 8 MB flash (WROOM-1U fits the same pads)",Espressif,ESP32-S3-WROOM-1-N8,ESP32-S3-WROOM-1,,3.30,3.30
+SW2,1,RESET,reset (service),Omron,B3U-1000P,SW_SPST_B3U-1000P,,0.45,0.45
+SW3,1,BOOT/PAIR,"boot at power-up, pair button in use; product button wires to J6",Omron,B3U-1000P,SW_SPST_B3U-1000P,,0.45,0.45
+D14,1,red,status LED 0603 (needs a light pipe or the external LED on J6),Wurth,150060RS75000,LED_0603_1608Metric,,0.12,0.12
+"R58, R60, R62",3,330,to external LED on J6,Yageo,RC0603FR-07330RL,R_0603_1608Metric,,0.01,0.03
+D15,1,green,status LED 0603 (needs a light pipe or the external LED on J6),Wurth,150060GS75000,LED_0603_1608Metric,,0.12,0.12
+"R59, R61",2,470,resistor 1%,Yageo,RC0603FR-07470RL,R_0603_1608Metric,,0.01,0.02
+D16,1,blue,status LED 0603 (needs a light pipe or the external LED on J6),Wurth,150060BS75000,LED_0603_1608Metric,,0.12,0.12
+U6,1,MT6701QT,"14-bit magnetic angle sensor, QFN 3x3x0.75, bottom side on the shaft axis",MagnTek,MT6701QT-STD,QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm,,0.90,0.90
+R65,1,10k,fit instead for ABZ on pins 6-8,Yageo,RC0603FR-0710KL,R_0603_1608Metric,DNP,0.01,0.00
+J9,1,USB-C,"USB-C 2.0 receptacle, service port",GCT,USB4105-GF-A,USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,,0.75,0.75
+"R69, R70",2,5.1k,resistor 1%,Yageo,RC0603FR-075K1L,R_0603_1608Metric,,0.01,0.02
+U7,1,USBLC6-2SC6,USB ESD protection,STMicroelectronics,USBLC6-2SC6,SOT-23-6,,0.25,0.25
+J6,1,USER I/O,"wire pads to lid: power button 3-4, stop switch (normally closed) 5-6, RGB LED 7-9 to 3V3, buzzer 10, pair button 11-12",,,PinHeader_2x06_P2.54mm_Vertical,,0.00,0.00
+"D17, D18, D19, D20, D21",5,PESD5V0S1BL,ESD diode 5 V bidirectional,Nexperia,"PESD5V0S1BL,115",D_SOD-323,,0.04,0.20
+J7,1,BUTTONS/LAMPS,"wire pads to lid: Left button 1-2, Right button 1-3 (switch to 3V3); lamp returns 4 Left, 5 Right, 6 Power (open drain, lamp + to 3V3 or an external supply up to 30 V)",,,PinHeader_2x03_P2.54mm_Vertical,,0.00,0.00
+"R76, R78, R80, R98, R100, R101, R102, R103, R104, R105",10,100,lamp current limit / protection,Yageo,RC0603FR-07100RL,R_0603_1608Metric,,0.01,0.10
+J10,1,CHG+,"solder pad, 18 AWG lead from the M12 charge socket, 10-32 V DC",,,WirePad_18AWG,,0.00,0.00
+J11,1,CHG-,"solder pad, 18 AWG lead from the M12 charge socket, return",,,WirePad_18AWG,,0.00,0.00
+F3,1,5A,"SMD fuse 5 A 125 V fast, NANO2 453 series, on the charge input",Littelfuse,0453005.MR,Fuse_Littelfuse-NANO2-451_453,,1.31,1.31
+D201,1,SMBJ33A,"TVS 33 V standoff 600 W on the charger input bus, after the series diode",Littelfuse,SMBJ33A,D_SMB,,0.20,0.20
+D202,1,SK56,series Schottky 5 A 60 V SMC: reverse-polarity protection and stops back-feed into the panel,SMC Diode Solutions,SK56,D_SMC,,0.28,0.28
+U8,1,BQ25756,"buck-boost charge controller, 4.2-70 V, MPPT, VQFN-36 (RRV)",Texas Instruments,BQ25756RRVR,QFN-36-1EP_5x6mm_P0.5mm_EP3.6x4.6mm,,5.39,5.39
+"Q20, Q21, Q22, Q23",4,BUK9M11-40H,"N-FET 40 V 11 mOhm logic level, LFPAK33",Nexperia,BUK9M11-40HX,LFPAK33,,0.40,1.60
+L2,1,4.7u,"4.7 uH shielded, Isat 6 A, 53 mOhm, 2.8 mm tall (underside)",Bourns,SRP5030T-4R7M,L_Bourns_SRP5030T,,0.68,0.68
+"R201, R202",2,5m,input current sense 5 mOhm 1 % 1 W 1206 (any equivalent metal current-sense resistor),Stackpole,CSRF1206FT5L00,R_1206_3216Metric,,0.26,0.52
+"R81, R82, R83, R84",4,10,resistor 1%,Yageo,RC0603FR-0710RL,R_0603_1608Metric,,0.01,0.04
+"C59, C62",2,470n,470 nF 16 V X7R,Samsung,CL10B474KO8NNNC,C_0603_1608Metric,,0.02,0.04
+C67,1,10u,10 uF 10 V X5R,Samsung,CL10A106KP8NNNC,C_0603_1608Metric,,0.04,0.04
+R85,1,249k,charge voltage 20.2 V = 1.536 V x (1 + 249k/20.5k),Yageo,RC0603FR-07249KL,R_0603_1608Metric,,0.01,0.01
+R86,1,20.5k,"returns to the FBG pin, which opens when there is no charge input, so the divider does not drain the pack",Yageo,RC0603FR-0720K5L,R_0603_1608Metric,,0.01,0.01
+R87,1,24.9k,charge current limit 2 A (50 A.kOhm / R),Yageo,RC0603FR-0724K9L,R_0603_1608Metric,,0.01,0.01
+R88,1,49.9k,500 kHz,Yageo,RC0603FR-0749K9L,R_0603_1608Metric,,0.01,0.01
+R89,1,4.99k,input current limit 4 A (20 A.kOhm / R with the 5 mOhm input sense resistor),Yageo,RC0603FR-074K99L,R_0603_1608Metric,,0.01,0.01
+R91,1,82.5k,resistor 1%,Yageo,RC0603FR-0782K5L,R_0603_1608Metric,,0.01,0.01
+R92,1,40.2k,resistor 1%,Yageo,RC0603FR-0740K2L,R_0603_1608Metric,,0.01,0.01
+R93,1,5.23k,TS bias for a 10k (103AT-type) pack thermistor: no charge below 0 C,Yageo,RC0603FR-075K23L,R_0603_1608Metric,,0.01,0.01
+R94,1,30.1k,resistor 1%,Yageo,RC0603FR-0730K1L,R_0603_1608Metric,,0.01,0.01
+R97,1,220k,resistor 1%,Yageo,RC0603FR-07220KL,R_0603_1608Metric,,0.01,0.01
+J12,1,HEATER,"pads for the optional dock heater film (5-10 W), switched low side",,,PinHeader_1x02_P2.54mm_Vertical,,0.00,0.00
+Q24,1,IRLML0060,"N-FET 60 V 2.7 A SOT-23, logic level, heater switch",Infineon,IRLML0060TRPBF,SOT-23,,0.20,0.20
+U9,1,BQ7692006,"3-5 cell monitor with internal balancing, I2C address 0x18, 3.3 V regulator, no CRC",Texas Instruments,BQ7692006PWR,TSSOP-20_4.4x6.5mm_P0.65mm,,2.98,2.98
+
+,257,,"fitted parts total (estimate, not quotes)",,,,,,59.46
