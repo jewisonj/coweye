@@ -7,12 +7,13 @@
 // Settings flags
 #define CE_SET_DIRCHANGE_SLOW 0x01  // pressing the other direction drops back to slow
 #define CE_SET_INVERT 0x02          // swap Left and Right
+#define CE_SET_SLOW_RATIO 0x04      // slow speed is a percentage of Max Speed (else a fixed speed)
 
 struct CeSettings {
   uint8_t maxSpeedPct;  // 5..100, phone slider at full travel
   uint16_t rampMs;      // 100..5000, Soft Stop
-  uint8_t slowPct;      // 5..100
-  uint8_t fastPct;      // 5..100
+  uint8_t slowPct;      // 5..100, slow speed when CE_SET_SLOW_RATIO is off
+  uint8_t slowRatioPct; // 10..100, slow speed as a share of Max Speed when CE_SET_SLOW_RATIO is on
   uint8_t flags;        // CE_SET_*
   uint16_t repressMs;   // 100..600
 
@@ -21,9 +22,28 @@ struct CeSettings {
     maxSpeedPct = cl(maxSpeedPct, 5, 100);
     rampMs = cl(rampMs, 100, 5000);
     slowPct = cl(slowPct, 5, 100);
-    fastPct = cl(fastPct, 5, 100);
+    slowRatioPct = cl(slowRatioPct, 10, 100);
     repressMs = cl(repressMs, 100, 600);
-    flags &= (CE_SET_DIRCHANGE_SLOW | CE_SET_INVERT);
+    flags &= (CE_SET_DIRCHANGE_SLOW | CE_SET_INVERT | CE_SET_SLOW_RATIO);
+  }
+
+  // Finger-button speeds. Fast is Max Speed, the same ceiling the phone slider uses.
+  uint8_t fastSpeed() const { return maxSpeedPct; }
+  uint8_t slowSpeed() const {
+    int v = (flags & CE_SET_SLOW_RATIO) ? (maxSpeedPct * slowRatioPct + 50) / 100 : slowPct;
+    if (v > maxSpeedPct) v = maxSpeedPct;  // slow is never faster than fast
+    if (v < 5) v = 5;
+    return (uint8_t)v;
+  }
+
+  // Speed up / down buttons on the wrist pack. Returns true if Max Speed changed.
+  bool bumpMaxSpeed(int stepPct, bool wrap) {
+    int v = maxSpeedPct + stepPct;
+    if (v > 100) v = (wrap && maxSpeedPct >= 100) ? 10 : 100;  // one-button mode: after 100 % start again at 10 %
+    if (v < 10) v = 10;
+    if (v == maxSpeedPct) return false;
+    maxSpeedPct = (uint8_t)v;
+    return true;
   }
 };
 
@@ -63,10 +83,16 @@ struct Control {
     int8_t nowHeld = bothLock ? 0 : (in.btnL ? -1 : (in.btnR ? 1 : 0));
 
     if (nowHeld && nowHeld != held) {  // a fresh press of one button
-      if (nowHeld == lastBtn && (now - lastReleaseMs) <= s.repressMs) {
-        fast = !fast;  // quick release and re-press: switch slow <-> fast
-      } else if (lastBtn && nowHeld != lastBtn && (s.flags & CE_SET_DIRCHANGE_SLOW)) {
+      // The flag has been sitting for longer than the double-click time: always start slow.
+      // A quick release and re-press of the same button switches slow <-> fast, so a
+      // double click from rest goes straight to fast.
+      bool quick = lastBtn != 0 && (now - lastReleaseMs) <= s.repressMs;
+      if (!quick) {
         fast = false;
+      } else if (nowHeld == lastBtn) {
+        fast = !fast;
+      } else if (s.flags & CE_SET_DIRCHANGE_SLOW) {
+        fast = false;  // quick change of direction, option set: drop to slow
       }
       lastBtn = nowHeld;
       if (!in.btnStop && !in.phoneStop) stopLatched = false;  // a fresh press clears Stop
@@ -89,7 +115,7 @@ struct Control {
     if (stopLatched) {
       t = 0;
     } else if (held) {
-      t = (int32_t)held * (fast ? s.fastPct : s.slowPct) * 10;
+      t = (int32_t)held * (fast ? s.fastSpeed() : s.slowSpeed()) * 10;
     } else if (phoneFresh && !phoneLock) {
       int32_t sl = in.phoneSlider;
       if (sl > 1000) sl = 1000;

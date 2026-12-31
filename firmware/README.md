@@ -14,9 +14,17 @@ off the pulley (see "First power-up").
 
 ## How it behaves
 
-- **Finger buttons:** the flag runs only while Left or Right is held. Release and re-press the same button within
-  250 ms to switch between slow and fast. The speed choice sticks until you switch it again, including through a
-  change of direction (there is an option to drop back to slow on a direction change instead).
+- **Finger buttons:** the flag runs only while Left or Right is held. From rest the first press is always
+  **slow**. Release and re-press the same button within 250 ms to switch between slow and fast, so a quick
+  double press from rest goes straight to fast. Once the flag has sat still for longer than that 250 ms, the
+  next press in either direction starts slow again. A quick change of direction (inside the 250 ms) keeps the
+  current speed, with an option to drop to slow instead.
+- **Fast and slow speeds:** fast is Max Speed, the same number the phone slider tops out at. Slow is either a
+  percentage of Max Speed (75 % to start with, so it moves with Max Speed) or a speed you set directly. Choose
+  which in the app under "Finger buttons and options".
+- **Speed up / Speed down buttons (optional, on the wrist pack):** each click changes Max Speed by 10 %,
+  between 10 % and 100 %. It is saved, and the phone app follows it. With only the Up button fitted it steps
+  up and starts again at 10 % after 100 %.
 - **Both buttons at once:** output goes to zero until both are released.
 - **Phone slider:** left/right of centre sets direction and speed, scaled by Max Speed. Let go and it springs to
   zero. The centre 8 % is a dead zone.
@@ -52,7 +60,7 @@ off the pulley (see "First power-up").
   away from the end is always allowed. The limits and the position are kept through a power cycle.
 - **No encoder, or it comes unplugged:** the flag works as before with no limits. If limits were already taught
   and the head loses track of the position, speed is capped at 30 % until you teach the ends again or clear them.
-- **Settings** (Max Speed, Soft Stop, button slow/fast speeds, options) are saved in the remote, so the buttons
+- **Settings** (Max Speed, Soft Stop, slow speed, options) are saved in the remote, so the buttons
   use them without the phone.
 
 Head status light (the RGB LED on the DevKitC): blinking blue = no remote, green = ready, cyan = running,
@@ -130,6 +138,8 @@ printed on the XIAO. Pick the matching board in the Arduino IDE and it sorts out
 | D2 | Right button, other leg to GND | GPIO 4 | GPIO 3 |
 | D3 | Optional Stop button to GND | GPIO 5 | GPIO 4 |
 | D10 | Optional LED through 330 ohm to GND | GPIO 10 | GPIO 9 |
+| D4 | Optional Speed up button to GND | GPIO 6 | GPIO 5 |
+| D5 | Optional Speed down button to GND | GPIO 7 | GPIO 6 |
 | BAT+ / BAT- pads | 3.7 V LiPo, through a small slide switch on BAT+ | | |
 
 Differences between the two boards that matter here: none in behaviour. The S3 has more memory and a
@@ -181,6 +191,8 @@ to it:
 2. Power it from USB. It shows up to the phone app as "CowEye Remote" like the real one.
 3. The board's **BOOT** button acts as the Left finger button (hold = run, quick double press = fast). The
    board's RGB light is on when it hears the head and gives a short flash every second when it does not.
+   To try real buttons, wire each from its pin to GND: Left GPIO 0, Right GPIO 11, Stop GPIO 12,
+   Speed up GPIO 13, Speed down GPIO 14.
 4. Flash the head sketch onto the first DevKitC. With both powered, the head's light goes from blinking blue
    to green, and moving the phone slider turns it cyan. The head's serial monitor shows the numbers.
 

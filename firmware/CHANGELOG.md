@@ -12,6 +12,7 @@ How the numbers work, while everything is still 0.x:
 
 | Version | Date | Runs on | Radio packets | What changed |
 |---|---|---|---|---|
+| 0.5.0 | 2026-12-30 | Same | 0xCE04 | Finger buttons: the first press from rest is always slow, double press for fast. Fast is now Max Speed. Slow is a percentage of Max Speed or a set speed, chosen in the app. Optional Speed up and Speed down buttons on the remote (10 % a click). Phone app updated to match; an older app still drives but shows the wrong slow-speed settings. |
 | 0.4.1 | 2026-12-30 | Same, plus a spare ESP32-S3-DevKitC-1 as a stand-in remote for bench tests | 0xCE04 | The remote sketch also builds for "ESP32S3 Dev Module": BOOT button is Left, the RGB light shows the head link. No change for the XIAO remotes or the head. |
 | 0.4.0 | 2026-12-30 | Prototype: ESP32-S3-DevKitC-1 + Pololu G2 24v13 or 24v21; remote XIAO ESP32-C3 or S3 | 0xCE04 | Left, Right and Power buttons on the head with lights, power hold on/off, pairing a remote to a head. Version number added. |
 | 0.3.0 | 2026-12-30 | Same | 0xCE03 | Remote builds for the XIAO ESP32-S3 as well as the C3. |

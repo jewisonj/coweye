@@ -7,7 +7,7 @@ const page = await ctx.newPage();
 const errors = []; page.on('pageerror', e => errors.push(String(e))); page.on('console', m => { if (m.type()==='error') errors.push(m.text()); });
 // Fake remote: records writes, serves settings, pushes status notifications.
 await page.addInitScript(() => {
-  const sim = window.sim = { control: [], settings: [], action: [], travel: 1, travelPermille: -32768, stopLatched: false, settingsBytes: [70, 0x84, 0x03, 30, 80, 1, 0xFA, 0x00] };
+  const sim = window.sim = { control: [], settings: [], action: [], travel: 1, travelPermille: -32768, maxSpeed: 0, stopLatched: false, settingsBytes: [70, 0x84, 0x03, 30, 80, 1, 0xFA, 0x00] };
   const mkChar = (name) => {
     const t = new EventTarget();
     t.readValue = async () => new DataView(new Uint8Array(sim.settingsBytes).buffer);
@@ -18,7 +18,7 @@ await page.addInitScript(() => {
     };
     t.startNotifications = async () => {
       setInterval(() => {
-        const d = new DataView(new ArrayBuffer(19)); d.setUint8(0,2); d.setUint8(14, sim.travel); d.setInt16(15, sim.travelPermille, true); d.setInt16(17, 123, true);
+        const d = new DataView(new ArrayBuffer(sim.maxSpeed ? 20 : 19)); d.setUint8(0,3); if (sim.maxSpeed) d.setUint8(19, sim.maxSpeed); d.setUint8(14, sim.travel); d.setInt16(15, sim.travelPermille, true); d.setInt16(17, 123, true);
         d.setUint8(1, 1 | (sim.stopLatched ? 2 : 0)); d.setUint8(2, sim.stopLatched ? 3 : 1);
         d.setInt16(4, 0, true); d.setInt16(6, 42, true); d.setUint16(8, 20500, true); d.setInt8(10, -55); d.setInt8(11, -58);
         t.value = d; t.dispatchEvent(new Event('characteristicvaluechanged'));
@@ -68,6 +68,23 @@ check(!(await page.evaluate(() => sim.stopLatched)), 'RESUME clears it');
 await page.locator('#max').fill('40'); await page.waitForTimeout(500);
 const sw = await page.evaluate(() => sim.settings.at(-1));
 check(sw && sw[0] === 40 && sw[1] === 0x84 && sw[2] === 0x03 && sw[3] === 30 && sw[4] === 80 && sw[5] === 1 && sw[6] === 250, 'settings write bytes: ' + sw);
+// slow speed options
+await page.click('details:not(#limits) summary'); await page.waitForTimeout(200);
+check(!(await page.isChecked('#slowRatio')) && await page.isVisible('#slow') && !(await page.isVisible('#ratio')), 'fixed slow speed shown when the remote says so');
+check((await page.textContent('#vSlow')) === '30%', 'slow speed label 30%');
+await page.check('#slowRatio'); await page.waitForTimeout(500);
+let sw2 = await page.evaluate(() => sim.settings.at(-1));
+check(sw2[5] === 5 && sw2[4] === 80, 'ticking "follows Max Speed" writes the flag: ' + sw2);
+check((await page.textContent('#vRatio')) === '80% (slow = 32%)', 'ratio label shows the resulting slow speed: ' + await page.textContent('#vRatio'));
+// Speed buttons on the wrist pack change Max Speed: the app follows
+await page.waitForTimeout(1500);
+await page.evaluate(() => { sim.maxSpeed = 60; }); await page.waitForTimeout(500);
+check((await page.textContent('#vMax')) === '60%' && (await page.inputValue('#max')) === '60', 'app follows Max Speed changed on the remote');
+check((await page.textContent('#vRatio')) === '80% (slow = 48%)', 'slow follows');
+await page.locator('#max').fill('30'); await page.waitForTimeout(600);
+check((await page.evaluate(() => sim.settings.at(-1)))[0] === 30 && (await page.textContent('#vMax')) === '30%', 'changing it on the phone still wins while the remote catches up');
+await page.evaluate(() => { sim.maxSpeed = 30; });
+await page.click('details:not(#limits) summary');
 // travel limits
 await page.click('#limits summary'); await page.waitForTimeout(300);
 check((await page.textContent('#limText')).startsWith('Encoder OK (12.3 turns)'), 'limits panel shows encoder and position');
