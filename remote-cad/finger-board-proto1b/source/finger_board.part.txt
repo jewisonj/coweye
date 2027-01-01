@@ -1,0 +1,122 @@
+partdown 3
+part "Finger board proto 1B" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#d9772b"
+  made by print(process: "SLA")
+  or made by print(walls: 3, infill: 30), material "PETG"
+  or made by injection_mold, material "ABS"
+
+  // why: Jack asked for a plain 25 mm cylinder so one holder suits either stretch of the finger and any rider
+  param channel_d = 25 mm in 18..32 mm "Finger channel diameter"
+  param button = 18 mm in 16..20 mm "Button body size"
+  param pocket_depth = 2 mm in 1..4 mm "Pocket depth"
+  param floor = 1 mm in 0.6..3 mm "Floor under the buttons at the crest"
+  param shell = 2.5 mm in 1.5..4 mm "Shell thickness"
+  param slot_gap = 0.8 mm in 0.6..5 mm "Strap slots: gap between the slot and the holder above it"
+  param bar_h = 4 mm in 3..8 mm "Strap wing: depth of the bar below the slot"
+  param strap_w = 16 mm in 10..20 mm "Strap width"
+  param wing_t = 2.2 mm in 1.8..6 mm "Strap wing thickness at the bottom"
+  param wing_grow = 3 mm in 0..4 mm "Strap wing: how much it thickens toward the body"
+  param cable_w = 4 mm in 2..6 mm "Cord exit width"
+  param wall = 1.3 mm in 1..2.5 mm "Pocket rim thickness"
+
+  let fit = 0.3 mm
+  let r = channel_d / 2
+  let rr = r + shell
+  let pocket = button + fit
+  let pad = pocket + 2 * wall
+  let len = 2 * pocket + 3 * wall
+  let bx = (pocket + wall) / 2
+  let sink = 3 mm
+  let seat_z = r + floor
+  let top_z = seat_z + pocket_depth
+  let base_z = seat_z - sink
+  let slot_l = strap_w + 1 mm
+  let tab_half = slot_l / 2 + 3 mm
+  // why: Jack asked for the slots right up under the holder and the wings cut shorter
+  let slot_zc = base_z - slot_gap - 1.3 mm
+  let z_tab = slot_zc - 1.3 mm - bar_h
+  let ro = r + wing_t
+  // why: the saddle is only as wide as the buttons, so it covers them and no more
+  let z_lo = sqrt(rr * rr - pad * pad / 4) - 0.5 mm
+
+  // Straight shell, as long as the two buttons side by side
+  body = tube(along: [[-len / 2, 0 mm, 0 mm], [len / 2, 0 mm, 0 mm]], d: 2 * rr)
+  frame lo_place = place(origin: [0 mm, 0 mm, z_lo], z: [0, 0, 1], x: [1, 0, 0])
+  sketch lo_plan on lo_place { cutter = rect(300 mm, 300 mm) - rect(2 * tab_half, 100 mm, corner: 4 mm) }
+  saddle_trim = cut(lo_plan, depth: 60 mm)
+  frame tab_place = place(origin: [0 mm, 0 mm, z_tab], z: [0, 0, 1], x: [1, 0, 0])
+  sketch tab_plan on tab_place { cutter = rect(300 mm, 300 mm) }
+  tab_trim = cut(tab_plan, depth: 60 mm)
+  // why: the crest is shaved level so the holder for the buttons sits as low as it can
+  frame crest_place = place(origin: [0 mm, 0 mm, seat_z + 20 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch crest_plan on crest_place { cutter = rect(300 mm, 300 mm) }
+  crest_trim = cut(crest_plan, depth: 20 mm)
+
+  // why: Jack asked for the strap wings 50% thicker at the bottom, growing thicker still up to the body
+  sketch wing_plan on yz(-tab_half) {
+    wings = (move(circle(r: ro + wing_grow * 0.1), by: [0 mm, wing_grow]) - circle(r: r - 1 mm)) & rect(8 * r, base_z + 2.9 mm - z_tab, center: [0 mm, (base_z + 2.9 mm + z_tab) / 2])
+  }
+  wing = extrude(wing_plan, 2 * tab_half)
+  // why: rounded before the holder is added, so nothing sharp rubs the strap, the rein or the hand
+  tab_soft = fillet(edges(wing), 1 mm)
+
+  // One holder for both buttons, flat to flat in a line along the finger
+  frame pad_base = place(origin: [0 mm, 0 mm, base_z], z: [0, 0, 1], x: [1, 0, 0])
+  sketch pad_plan on pad_base { outline = rect(len, pad, corner: 3 mm) }
+  holder = extrude(pad_plan, sink + pocket_depth)
+
+  // why: Jack asked for the slivers of shell that showed past the holder's rounded corners to be cleaned off
+  frame tidy_place = place(origin: [0 mm, 0 mm, seat_z + 20 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch tidy_plan on tidy_place { cutter = rect(300 mm, 300 mm) - rect(len, pad, corner: 3 mm) - rect(2 * tab_half, 100 mm, corner: 4 mm) }
+  tidy_trim = cut(tidy_plan, depth: 60 mm)
+
+  // Channel for the finger
+  frame bore_at = place(origin: [len / 2 + 5 mm, 0 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch bore_plan on bore_at { hole = circle(r: r) }
+  channel = cut(bore_plan, depth: len + 10 mm)
+
+  // Pockets the buttons are glued into
+  frame pocket_top = place(origin: [0 mm, 0 mm, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  sketch pocket_plan on pocket_top {
+    hand_hole = rect(pocket, pocket, corner: 2.6 mm, center: [-bx, 0 mm])
+    tip_hole = rect(pocket, pocket, corner: 2.6 mm, center: [bx, 0 mm])
+  }
+  pockets = cut(pocket_plan, depth: pocket_depth)
+
+  // why: Jack asked for round cord exits; each button has one to the back, one to the front and one out its end
+  let nz = seat_z + cable_w / 2 + 0.2 mm
+  frame hand_side_at = place(origin: [-bx, pad / 2 + 2 mm, nz], z: [0, 1, 0], x: [1, 0, 0])
+  sketch hand_side_plan on hand_side_at { hole = circle(d: cable_w) }
+  hand_side_exits = cut(hand_side_plan, depth: pad + 4 mm)
+  frame tip_side_at = place(origin: [bx, pad / 2 + 2 mm, nz], z: [0, 1, 0], x: [1, 0, 0])
+  sketch tip_side_plan on tip_side_at { hole = circle(d: cable_w) }
+  tip_side_exits = cut(tip_side_plan, depth: pad + 4 mm)
+  frame hand_end_at = place(origin: [-len / 2 + wall + 1 mm, 0 mm, nz], z: [1, 0, 0], x: [0, 1, 0])
+  sketch hand_end_plan on hand_end_at { hole = circle(d: cable_w) }
+  hand_end_exit = cut(hand_end_plan, depth: wall + 3 mm)
+  frame tip_end_at = place(origin: [len / 2 + 2 mm, 0 mm, nz], z: [1, 0, 0], x: [0, 1, 0])
+  sketch tip_end_plan on tip_end_at { hole = circle(d: cable_w) }
+  tip_end_exit = cut(tip_end_plan, depth: wall + 3 mm)
+
+  // One strap, centred, through a slot in the tab down each side
+  let slot_in = sqrt(r * r - slot_zc * slot_zc)
+  let slot_depth = ro + 6 mm - slot_in + 1.5 mm
+  frame front_slot_at = place(origin: [0 mm, -(ro + 6 mm), slot_zc], z: [0, -1, 0], x: [1, 0, 0])
+  sketch front_slot_plan on front_slot_at { hole = rect(slot_l, 2.6 mm, corner: 1 mm) }
+  front_slot = cut(front_slot_plan, depth: slot_depth)
+  frame back_slot_at = place(origin: [0 mm, ro + 6 mm, slot_zc], z: [0, 1, 0], x: [1, 0, 0])
+  sketch back_slot_plan on back_slot_at { hole = rect(slot_l, 2.6 mm, corner: 1 mm) }
+  back_slot = cut(back_slot_plan, depth: slot_depth)
+
+  // why: Jack wants edges rounded so nothing sharp rubs the strap, the rein or the hand
+  slot_soft = fillet(edges(front_slot) + edges(back_slot), 0.5 mm)
+  rim_soft = fillet(edges(holder.end), 0.4 mm)
+
+  frame hand_seat = place(origin: [-bx, 0 mm, seat_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip_seat = place(origin: [bx, 0 mm, seat_z], z: [0, 0, 1], x: [1, 0, 0])
+  fillet_1 = fillet(edges(channel.walls, wing.end), 0.5 mm)
+  fillet_2 = fillet(edges(channel.walls), 0.5 mm)
+  fillet_3 = fillet(edges(holder.front, wing.end), 0.5 mm)
+  fillet_4 = fillet(edges(holder.back, wing.end), 0.5 mm)
+}
