@@ -1,0 +1,166 @@
+partdown 3
+part "One-piece remote body" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#d9772b"
+  made by print(process: "SLA")
+  or made by print(walls: 3, infill: 30), material "PETG"
+  or made by injection_mold, material "ABS"
+
+  // why: Jack asked for a plain 25 mm cylinder so one holder suits either stretch of the finger and any rider
+  param channel_d = 25 mm in 18..32 mm "Finger channel diameter"
+  param sw = 12 mm in 10..13 mm "Switch body size"
+  param sw_h = 4.5 mm in 3.5..9 mm "Switch height, seat to the top of its plunger"
+  param pitch = 16 mm in 14.5..24 mm "Distance between the two button centres"
+  param skirt_d = 13.6 mm in 10..18 mm "Cap skirt diameter"
+  param floor = 1 mm in 0.6..3 mm "Floor under the switches at the crest"
+  param shell = 2.5 mm in 1.5..4 mm "Shell thickness"
+  param slot_gap = 0.8 mm in 0.6..5 mm "Strap slots: gap between the slot and the holder above it"
+  param bar_h = 4 mm in 3..8 mm "Strap wing: depth of the bar below the slot"
+  param strap_w = 16 mm in 10..20 mm "Strap width"
+  param wing_t = 2.2 mm in 1.8..6 mm "Strap wing thickness at the bottom"
+  param wing_grow = 3 mm in 0..4 mm "Strap wing: how much it thickens toward the body"
+  param cell_l = 35 mm in 25..45 mm "Battery length"
+  param cell_w = 25 mm in 15..30 mm "Battery width"
+  param cell_t = 5 mm in 3..8 mm "Battery thickness"
+  param board_bay = 5 mm in 4..8 mm "Depth left for the radio board over the battery"
+  param wall = 1.3 mm in 1..2.5 mm "Outer wall thickness"
+  param cover_t = 1.2 mm in 0.8..2 mm "Cover thickness"
+
+  let fit = 0.3 mm
+  let r = channel_d / 2
+  let rr = r + shell
+  let pocket = sw + 2 * fit
+  let skirt_hole = skirt_d + 0.6 mm
+  let ledge = 0.9 mm
+  let trough_w = 2 mm
+  let bx = pitch / 2
+  // why: the cover drops inside the outer wall, onto a ledge, so it locates itself and finishes flush
+  let cover_l = pitch + skirt_hole + 2 * ledge
+  let cover_w = pocket + 2 * trough_w + 2 * ledge
+  // why: the body is as long as the battery, which is a little longer than the two buttons
+  let len = cell_l + 1 mm + 2 * wall
+  let pod_w = cell_w + 0.6 mm + 2 * wall
+  let pod_y0 = r + 1 mm
+  let pod_y1 = pod_y0 + cell_t + 0.4 mm + board_bay
+  let pad = cover_w + 2 * wall + 0.2 mm
+  let sink = 3 mm
+  let seat_z = r + floor
+  // the caps rest on the plungers: 0.8 mm skirt, then 0.3 mm of play so the cover can never hold a switch pressed
+  let cover_z = seat_z + sw_h + 1.1 mm
+  let top_z = cover_z + cover_t
+  let base_z = seat_z - sink
+  let slot_l = strap_w + 1 mm
+  let tab_half = slot_l / 2 + 3 mm
+  // why: Jack asked for the slots right up under the holder and the wings cut shorter
+  let slot_zc = base_z - slot_gap - 1.3 mm
+  let z_tab = slot_zc - 1.3 mm - bar_h
+  let ro = r + wing_t
+  // why: the saddle is only as wide as the buttons, so it covers them and no more
+  let z_lo = sqrt(rr * rr - pad * pad / 4) - 0.5 mm
+
+  // Straight shell, as long as the two buttons side by side
+  body = tube(along: [[-len / 2, 0 mm, 0 mm], [len / 2, 0 mm, 0 mm]], d: 2 * rr)
+  frame lo_place = place(origin: [0 mm, 0 mm, z_lo], z: [0, 0, 1], x: [1, 0, 0])
+  sketch lo_plan on lo_place { cutter = rect(300 mm, 300 mm) - rect(2 * tab_half, 100 mm, corner: 4 mm) }
+  saddle_trim = cut(lo_plan, depth: 60 mm)
+  frame tab_place = place(origin: [0 mm, 0 mm, z_tab], z: [0, 0, 1], x: [1, 0, 0])
+  sketch tab_plan on tab_place { cutter = rect(300 mm, 300 mm) }
+  tab_trim = cut(tab_plan, depth: 60 mm)
+  // why: the crest is shaved level so the holder for the buttons sits as low as it can
+  frame crest_place = place(origin: [0 mm, 0 mm, seat_z + 20 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch crest_plan on crest_place { cutter = rect(300 mm, 300 mm) }
+  crest_trim = cut(crest_plan, depth: 20 mm)
+
+  // why: Jack asked for the strap wings 50% thicker at the bottom, growing thicker still up to the body
+  sketch wing_plan on yz(-tab_half) {
+    wings = (move(circle(r: ro + wing_grow * 0.1), by: [0 mm, wing_grow]) - circle(r: r - 1 mm)) & rect(8 * r, base_z + 2.9 mm - z_tab, center: [0 mm, (base_z + 2.9 mm + z_tab) / 2])
+  }
+  wing = extrude(wing_plan, 2 * tab_half)
+  // why: rounded before the holder is added, so nothing sharp rubs the strap, the rein or the hand
+  tab_soft = fillet(edges(wing), 1 mm)
+
+  // One holder for both buttons, flat to flat in a line along the finger
+  frame pad_base = place(origin: [0 mm, 0 mm, base_z], z: [0, 0, 1], x: [1, 0, 0])
+  sketch pad_plan on pad_base { outline = rect(len, pad, corner: 3 mm) }
+  holder = extrude(pad_plan, top_z - base_z)
+
+  // why: Jack asked for the slivers of shell that showed past the holder's rounded corners to be cleaned off
+  frame tidy_place = place(origin: [0 mm, 0 mm, seat_z + 20 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch tidy_plan on tidy_place { cutter = rect(300 mm, 300 mm) - rect(len, pad, corner: 3 mm) - rect(2 * tab_half, 100 mm, corner: 4 mm) }
+  tidy_trim = cut(tidy_plan, depth: 60 mm)
+
+  // why: Jack asked for the battery and radio board on the outside of the finger; this box on the back of the finger holds both, stacked
+  frame pod_at = place(origin: [0 mm, 8 mm, 0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch pod_plan on pod_at { outline = rect(len, pod_w, corner: 3 mm) }
+  pod = extrude(pod_plan, pod_y1 - 8 mm)
+  // why: the strap needs an anchor on this side now that the box has taken the place of the wing
+  frame lug_at = place(origin: [0 mm, pod_y0 - 2.5 mm, -pod_w / 2 - 3 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch lug_plan on lug_at { outline = rect(2 * tab_half, 8.4 mm, corner: 1.5 mm) }
+  lug = extrude(lug_plan, 3.5 mm)
+
+  // Channel for the finger
+  frame bore_at = place(origin: [len / 2 + 5 mm, 0 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch bore_plan on bore_at { hole = circle(r: r) }
+  channel = cut(bore_plan, depth: len + 10 mm)
+
+  // Recess the cover is glued into
+  frame cover_at = place(origin: [0 mm, 0 mm, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  sketch recess_plan on cover_at { hole = rect(cover_l + 0.2 mm, cover_w + 0.2 mm, corner: 1.8 mm) }
+  cover_recess = cut(recess_plan, depth: cover_t)
+  // Round wells that leave room for the cap skirts
+  frame well_at = place(origin: [0 mm, 0 mm, cover_z], z: [0, 0, 1], x: [1, 0, 0])
+  sketch well_plan on well_at {
+    hand_well = circle(d: skirt_hole, center: [-bx, 0 mm])
+    tip_well = circle(d: skirt_hole, center: [bx, 0 mm])
+  }
+  wells = cut(well_plan, depth: 2.3 mm)
+  // Square pockets that hold the switches
+  sketch pocket_plan on well_at {
+    hand_hole = rect(pocket, pocket, corner: 0.5 mm, center: [-bx, 0 mm])
+    tip_hole = rect(pocket, pocket, corner: 0.5 mm, center: [bx, 0 mm])
+  }
+  pockets = cut(pocket_plan, depth: cover_z - seat_z)
+  // why: the legs leave the switch on two sides; the back trough also carries the wires to the cord hole
+  let ty = pocket / 2 + trough_w / 2 - 0.1 mm
+  sketch trough_plan on well_at {
+    back_run = rect(pitch + pocket, trough_w + 0.2 mm, corner: 0.6 mm, center: [0 mm, ty])
+    front_hand = rect(8 mm, trough_w + 0.2 mm, corner: 0.6 mm, center: [-bx, -ty])
+    front_tip = rect(8 mm, trough_w + 0.2 mm, corner: 0.6 mm, center: [bx, -ty])
+  }
+  troughs = cut(trough_plan, depth: cover_z - seat_z + 1.5 mm)
+  // Open bay for the battery with the radio board over it; the lid closes it
+  frame bay_at = place(origin: [0 mm, pod_y1, 0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch bay_plan on bay_at { hole = rect(len - 2 * wall, pod_w - 2 * wall, corner: 1 mm) }
+  bay = cut(bay_plan, depth: pod_y1 - pod_y0)
+  // why: the button wires pass from the back trough straight into the bay, so there is no outside cord at all
+  frame wire_at = place(origin: [0 mm, pod_y0 + 1 mm, seat_z - 1.4 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch wire_plan on wire_at { hole = circle(d: 2 mm) }
+  wire_hole = cut(wire_plan, depth: pod_y0 + 1 mm - ty)
+  // why: the board's own USB-C socket faces the fingertip end, clear of the hand, for charging
+  frame usb_at = place(origin: [len / 2 + 1 mm, pod_y1 - 1.8 mm, 0 mm], z: [1, 0, 0], x: [0, 0, 1])
+  sketch usb_plan on usb_at { hole = rect(10 mm, 3.6 mm, corner: 0.4 mm) }
+  usb_hole = cut(usb_plan, depth: wall + 1.5 mm)
+
+  // One strap, centred, through a slot in the tab down each side
+  let slot_in = sqrt(r * r - slot_zc * slot_zc)
+  let slot_depth = ro + 6 mm - slot_in + 1.5 mm
+  frame front_slot_at = place(origin: [0 mm, -(ro + 6 mm), slot_zc], z: [0, -1, 0], x: [1, 0, 0])
+  sketch front_slot_plan on front_slot_at { hole = rect(slot_l, 2.6 mm, corner: 1 mm) }
+  front_slot = cut(front_slot_plan, depth: slot_depth)
+  frame back_slot_at = place(origin: [0 mm, pod_y0 + 2 mm, -pod_w / 2 - 3.6 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch back_slot_plan on back_slot_at { hole = rect(slot_l, 2.6 mm, corner: 1 mm) }
+  back_slot = cut(back_slot_plan, depth: 5 mm)
+
+  // why: Jack wants edges rounded so nothing sharp rubs the strap, the rein or the hand
+  slot_soft = fillet(edges(front_slot) + edges(back_slot), 0.5 mm)
+  rim_soft = fillet(edges(holder.end), 0.4 mm)
+
+  frame hand_switch_seat = place(origin: [-bx, 0 mm, seat_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip_switch_seat = place(origin: [bx, 0 mm, seat_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame hand_cap_seat = place(origin: [-bx, 0 mm, seat_z + sw_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip_cap_seat = place(origin: [bx, 0 mm, seat_z + sw_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame cover_seat = place(origin: [0 mm, 0 mm, cover_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame cell_seat = place(origin: [0 mm, pod_y0 + 0.2 mm, 0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame board_seat = place(origin: [len / 2 - wall - 10.7 mm, pod_y0 + cell_t + 0.8 mm, 0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame lid_seat = place(origin: [0 mm, pod_y1, 0 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

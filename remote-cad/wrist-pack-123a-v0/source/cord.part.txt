@@ -1,0 +1,14 @@
+partdown 3
+part "Finger cord" {
+  material "PVC" (density: 1400 kg/m3)
+  color "#2b2d31"
+  bought
+  mass 8 g
+  designation "Magnetic 4-contact charger cable, moulded bar head, cord leaving the end of the bar"
+  use tray = part("tray.part")
+  // rough: head drawn 7 mm deep; origin is the middle of its contact face, cord toward +X
+  sketch plan on xz { head = rect(tray.head_l, tray.head_h, corner: 1 mm) }
+  head = extrude(plan, 7 mm)
+  cord = tube(along: [[tray.head_l / 2 - 1 mm, -3 mm, 0], [tray.head_l / 2 + 30 mm, -3 mm, 0]], d: tray.cord_d)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

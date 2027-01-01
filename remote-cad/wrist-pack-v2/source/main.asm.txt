@@ -1,0 +1,26 @@
+partdown 3
+assembly "CowEye wrist remote pack" {
+  use tray = part("tray.part")
+  use lid = part("lid.part")
+  use battery = part("battery.part")
+  use board = part("board.part")
+  use antenna = part("antenna.part")
+  use plug = part("plug.part")
+  use tail = part("tail.part")
+  use cord = part("cord.part")
+  use speed_down = part("button.part")
+  use stop = part("button.part")
+  use speed_up = part("button.part")
+  joint lid_on = fixed(tray.rim, lid.base, same_way: true)
+  joint battery_in = fixed(tray.battery_seat, battery.base, same_way: true)
+  joint board_in = fixed(tray.board_seat, board.base, same_way: true)
+  joint antenna_in = fixed(lid.ant_seat, antenna.base, same_way: true)
+  joint plug_in = fixed(tray.plug_seat, plug.base, same_way: true)
+  joint cord_on = fixed(tray.plug_seat, cord.base, same_way: true)
+  joint tail_on = fixed(tray.base, tail.base, same_way: true)
+  joint down_in = fixed(lid.seat_down, speed_down.base, same_way: true)
+  joint stop_in = fixed(lid.seat_stop, stop.base, same_way: true)
+  joint up_in = fixed(lid.seat_up, speed_up.base, same_way: true)
+  check no_collisions(sweep: [])
+  check size.z < 40 mm
+}

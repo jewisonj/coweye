@@ -1,0 +1,11 @@
+partdown 3
+part "Vibration motor" {
+  material "304 stainless"
+  color "#c9ccd1"
+  bought
+  mass 1 g
+  designation "Coin vibration motor, 10 x 2.7 mm, 3 V"
+  sketch plan on xy { disc = circle(d: 10 mm) }
+  coin = extrude(plan, 2.7 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

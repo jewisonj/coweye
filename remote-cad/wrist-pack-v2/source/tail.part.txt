@@ -1,0 +1,18 @@
+partdown 3
+part "Charging tail" {
+  material "PVC" (density: 1400 kg/m3)
+  color "#2b2d31"
+  bought
+  mass 6 g
+  designation "Adafruit 5978 USB-C plug breakout (5.1k built in) on about 100 mm of 2-core lead"
+  use tray = part("tray.part")
+  let hx = tray.length / 2
+  // rough: drawn in its parked loop; the real lead is soft
+  lead = tube(along: [[-hx + 6 mm, tray.tail_y, tray.rim_z - 1.7 mm], [-hx - 34 mm, tray.tail_y, tray.rim_z - 1.7 mm], [-hx - 34 mm, tray.park_y, 4.6 mm], [-hx - 10 mm, tray.park_y, 4.6 mm]], d: 3 mm, bend: 9 mm)
+  // plug body, with its metal shell inside the pocket
+  sketch grip_plan on yz(-hx - 19.2 mm) { grip = rect(11 mm, 6 mm, center: [tray.park_y, 4.6 mm], corner: 2 mm) }
+  grip = extrude(grip_plan, 19 mm)
+  sketch shell_plan on yz(-hx - 0.3 mm) { shell = rect(8.3 mm, 2.6 mm, center: [tray.park_y, 4.6 mm], corner: 1.2 mm) }
+  shell = extrude(shell_plan, 6.7 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

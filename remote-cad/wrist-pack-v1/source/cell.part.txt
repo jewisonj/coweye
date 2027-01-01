@@ -1,0 +1,11 @@
+partdown 3
+part "123A cell" {
+  material "Lithium cell" (density: 2300 kg/m3)
+  color "#3b6fb5"
+  bought
+  mass 17 g
+  designation "CR123A 3 V lithium, or protected 16340 rechargeable, 17 x 34.5 mm"
+  sketch plan on xz { round = circle(d: 16.8 mm) }
+  can = extrude(plan, 34.5 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

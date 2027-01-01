@@ -1,0 +1,12 @@
+partdown 3
+part "Antenna film" {
+  material "Polyimide film" (density: 1400 kg/m3)
+  color "#c8a13a"
+  bought
+  mass 1 g
+  designation "Seeed FPC Antenna A-01 for XIAO ESP32-C3, 40 x 20 x 0.2 mm, 80 mm lead (size from Seeed's sheet; check the one in the bag)"
+  // origin is the middle of its underside; the long way runs across the pack
+  sketch plan on xy { film = rect(20 mm, 40 mm, corner: 2 mm) }
+  film = extrude(plan, 0.2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

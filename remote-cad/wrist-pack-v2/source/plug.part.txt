@@ -1,0 +1,15 @@
+partdown 3
+part "Magnetic socket" {
+  material "ABS"
+  color "#26282b"
+  bought
+  mass 1 g
+  designation "4-contact magnetic pogo connector, 2.54 mm pitch, pack half, matched to the cord bought"
+  // rough: 23.3 x 4 x 4 mm body from one seller's drawing; origin is the middle of its face
+  sketch plan on xz { face = rect(23.3 mm, 4 mm, corner: 2 mm) }
+  body = extrude(plan, 4 mm, down: true)
+  // rough: solder tails
+  sketch tail_plan on xz(-4 mm) { tails = rect(9 mm, 1 mm) }
+  tails = extrude(tail_plan, 3 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

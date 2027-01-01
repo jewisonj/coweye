@@ -1,0 +1,21 @@
+partdown 3
+assembly "One-piece finger remote concept" {
+  use body = part("body.part")
+  use hand_switch = part("switch.part")
+  use tip_switch = part("switch.part")
+  use hand_cap = part("cap.part")
+  use tip_cap = part("cap.part")
+  use cover = part("cover.part")
+  use cell = part("cell.part")
+  use xiao = part("xiao.part")
+  use lid = part("lid.part")
+  joint hand_switch_fix = fixed(body.hand_switch_seat, hand_switch.base)
+  joint tip_switch_fix = fixed(body.tip_switch_seat, tip_switch.base)
+  joint hand_cap_fix = fixed(body.hand_cap_seat, hand_cap.base)
+  joint tip_cap_fix = fixed(body.tip_cap_seat, tip_cap.base)
+  joint cover_fix = fixed(body.cover_seat, cover.base)
+  joint cell_fix = fixed(body.cell_seat, cell.base)
+  joint xiao_fix = fixed(body.board_seat, xiao.base)
+  joint lid_fix = fixed(body.lid_seat, lid.base)
+  check no_collisions(sweep: [])
+}

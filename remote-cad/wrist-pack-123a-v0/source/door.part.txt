@@ -1,0 +1,48 @@
+partdown 3
+part "Battery door" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#c9662a"
+  made by print(process: "SLA")
+  or made by print(walls: 3, infill: 30), material "PETG"
+  or made by injection_mold, material "ABS"
+
+  use tray = part("tray.part")
+  param roof = 1.6 mm in 1.2..3 mm "Roof over the battery"
+  // rough: 123A cells run 16.5 to 17 mm across
+  param cell_d = 17 mm in 16.5..18.5 mm "Battery diameter"
+
+  let hx = tray.length / 2
+  let x1 = -hx + 6 mm + 18 mm + 2 mm
+  let cx = -hx + 6 mm + 9 mm
+  let cz = tray.floor + 8.5 mm - tray.rim_z
+  let top = cz + cell_d / 2 + 0.7 mm + roof
+
+  // Side view: screw flange at the elbow end, hump over the cell, tongue that tucks under the lid
+  sketch side on xz {
+    hump = rect(x1 - (-hx + 5.5 mm), top, center: [(x1 - hx + 5.5 mm) / 2, top / 2], corner: [0, 0, 5 mm, 5 mm])
+    flange = rect(7 mm, 3 mm, center: [-hx + 3.5 mm, 1.5 mm], corner: [0, 0, 0, 1.5 mm])
+    tongue = rect(2.5 mm, 1.5 mm, center: [x1 + 0.4 mm, 0.75 mm])
+  }
+  cover = extrude(side, tray.width, both: true)
+  // Tongue is narrower than the body, to match the pocket under the lid
+  sketch trim_plan on xy(3 mm) {
+    side_a = rect(3 mm, 5 mm, center: [x1 + 1 mm, tray.width / 2 - 1.5 mm])
+    sides = side_a + mirror(side_a, across: x)
+  }
+  tongue_trim = cut(trim_plan, depth: 3 mm)
+
+  // Match the tray's rounded corners
+  sketch outline_plan on xy { keep = rect(tray.length, tray.width, corner: 6 mm) }
+  corner_trim = cut(outline_plan, outside: true)
+
+  // Room for the cell and its contacts
+  sketch bore_plan on xz { bore = circle(d: cell_d + 1.4 mm, center: [cx, cz]) + rect(cell_d + 1.4 mm, 12 mm, center: [cx, cz - 6 mm]) }
+  cell_room = cut(bore_plan, depth: tray.width - 2 * tray.wall, both: true)
+
+  // One M3 screw with a coin-slot head
+  sketch screw_plan on xy(3 mm) { screw = circle(d: 3.4 mm, center: [-hx + 3 mm, 0]) }
+  door_screw = cut(screw_plan, depth: 3 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

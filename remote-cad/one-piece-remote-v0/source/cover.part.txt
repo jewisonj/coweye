@@ -1,0 +1,21 @@
+partdown 3
+part "Cover" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#e8975a"
+  made by print(process: "SLA")
+  or made by print(walls: 3, infill: 100), material "PETG"
+
+  // rough: these match the board's sizes; change them together
+  param pitch = 16 mm in 14.5..24 mm "Distance between the two button centres"
+  param cover_l = 32 mm in 25..45 mm "Cover length"
+  param cover_w = 18.4 mm in 14..24 mm "Cover width"
+  param cover_t = 1.2 mm in 0.8..2 mm "Cover thickness"
+  param hole_d = 12.1 mm in 8..16 mm "Button hole diameter"
+
+  // why: traps the cap skirts, so the printed buttons stay in without glue on the switches
+  sketch plan on xy {
+    plate = rect(cover_l, cover_w, corner: 1.7 mm) - circle(d: hole_d, center: [-pitch / 2, 0 mm]) - circle(d: hole_d, center: [pitch / 2, 0 mm])
+  }
+  plate = extrude(plan, cover_t)
+  frame base = place(plate.bottom, at: [0, 0])
+}

@@ -1,0 +1,99 @@
+partdown 3
+part "Pack tray" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#d9772b"
+  made by print(process: "SLA")
+  or made by print(walls: 3, infill: 30), material "PETG"
+  or made by injection_mold, material "ABS"
+
+  // rough: how round the top of the forearm is where the pack sits; measure the arm and set this
+  param arm_r = 45 mm in 35..150 mm "Forearm curve under the pack (radius)"
+  param length = 88 mm in 88..100 mm "Length"
+  param width = 40 mm in 40..46 mm "Width"
+  param rim_z = 8.5 mm in 8.5..12 mm "Height of the tray rim"
+  param wall = 2 mm in 1.6..3 mm "Wall thickness"
+  param floor = 1.8 mm in 1.2..3 mm "Floor thickness at the middle"
+  param strap_w = 20 mm in 16..25 mm "Strap width"
+  param strap_gap = 44 mm in 36..50 mm "Distance between the two straps"
+  param wing = 10 mm in 9..14 mm "Reach of the strap wings"
+  param wing_t = 3 mm in 2..4 mm "Strap wing thickness"
+
+  let hx = length / 2
+  let hw = width / 2
+  let wing_hw = hw + wing
+  let drop = arm_r - sqrt(arm_r * arm_r - wing_hw * wing_hw) + 1 mm
+  // rough: battery is a 603450 pouch cell, 6 x 34 x 50 mm plus its protection board; bay is 53 long
+  let bat_x0 = -hx + 6 mm
+  let bat_x1 = bat_x0 + 53 mm
+  let gate_x1 = bat_x1 + 5.6 mm
+  let bay_w = width - 2 * wall
+  // where the radio board and the cords sit, across the pack
+  let board_y = 5 mm
+  let cord_y = -11.5 mm
+  let board_z = floor + 1.5 mm
+
+  // Body with the two strap wings, as one block
+  sketch plan on xy(-drop) {
+    body = rect(length, width, corner: 7 mm)
+    wings = rect(strap_gap + strap_w + 12 mm, 2 * wing_hw, corner: 5 mm)
+  }
+  block = extrude(plan, rim_z + drop)
+
+  // why: the underside is hollowed to the forearm's curve so the pack can't rock or roll
+  sketch arm_plan on yz { arm = circle(r: arm_r, center: [0, -arm_r]) }
+  arm_curve = cut(arm_plan)
+
+  // The wings are thin and follow the arm, so the straps pull them down flat
+  sketch wing_plan on yz {
+    over = rect(wing + 4 mm, rim_z + drop + 4 mm, center: [hw + wing / 2 + 2 mm, (rim_z - drop) / 2]) - circle(r: arm_r + wing_t, center: [0, -arm_r])
+    both = over + mirror(over, across: y)
+  }
+  wing_top = cut(wing_plan)
+
+  // One open cavity: battery toward the elbow, radio board toward the hand, two screw blocks between
+  sketch cavity_plan on xy(rim_z) {
+    room = rect(hx - wall - bat_x0, bay_w, center: [(hx - wall + bat_x0) / 2, 0], corner: 1.5 mm)
+    block_a = rect(gate_x1 - bat_x1, bay_w / 2 - 6 mm + 1 mm, center: [(bat_x1 + gate_x1) / 2, 6 mm + (bay_w / 2 - 6 mm + 1 mm) / 2])
+    hollow = room - block_a - mirror(block_a, across: x)
+  }
+  cavity = cut(cavity_plan, depth: rim_z - floor)
+
+  // Rails that lift the radio board so the battery wires can solder to its underside pads
+  sketch rail_plan on xy(floor - 0.2 mm) {
+    rail_a = rect(19 mm, 1.6 mm, center: [hx - wall - 10.5 mm, board_y + 8.1 mm])
+    rail_b = rect(19 mm, 1.6 mm, center: [hx - wall - 10.5 mm, board_y - 8.1 mm])
+  }
+  rails = extrude(rail_plan, board_z - floor + 0.2 mm)
+
+  // Cleat: a cable tie on the finger cords sits between this and the end wall, so a pull stops here
+  sketch cleat_plan on xy(floor - 0.2 mm) {
+    cleat_a = rect(1.6 mm, 5.5 mm, center: [hx - wall - 7 mm, cord_y - 4.2 mm])
+    cleat_b = rect(1.6 mm, 5.5 mm, center: [hx - wall - 7 mm, cord_y + 4.2 mm])
+  }
+  cleat = extrude(cleat_plan, 5.5 mm)
+
+  // Openings in the hand end: charging socket, and a drop-in notch for the two finger cords
+  sketch end_plan on yz(hx + 1 mm) {
+    usb = rect(10 mm, 4.2 mm, center: [board_y, board_z + 1 mm + 1.6 mm], corner: 1.8 mm)
+    cord = slot(from: [cord_y, floor + 3 mm], to: [cord_y, rim_z + 3 mm], width: 3.2 mm)
+  }
+  end_openings = cut(end_plan, depth: wall + 1.5 mm)
+
+  // Strap slots, two each side
+  sketch slot_plan on xy {
+    one = rect(strap_w + 1 mm, 3.2 mm, center: [strap_gap / 2, hw + 4.1 mm], corner: 1.2 mm)
+    four = one + mirror(one, across: x) + mirror(one + mirror(one, across: x), across: y)
+  }
+  strap_slots = cut(slot_plan)
+
+  // Pilot holes for four 2.2 mm thread-forming screws
+  let screw_points = [[-hx + 3 mm, 12 mm], [-hx + 3 mm, -12 mm], [(bat_x1 + gate_x1) / 2, 14.5 mm], [(bat_x1 + gate_x1) / 2, -14.5 mm]]
+  frame rim = place(origin: [0, 0, rim_z], z: [0, 0, 1], x: [1, 0, 0])
+  sketch pilot_plan on xy(rim_z) { pilots = repeat(circle(d: 1.8 mm), at: screw_points) }
+  screw_pilots = cut(pilot_plan, depth: 6 mm)
+
+  frame battery_seat = place(origin: [(bat_x0 + bat_x1) / 2, 0, floor], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [hx - wall - 10.5 mm, board_y, board_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame buzz_seat = place(origin: [hx - wall - 15.5 mm, cord_y, floor], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, rim_z], z: [0, 0, 1], x: [1, 0, 0])
+}

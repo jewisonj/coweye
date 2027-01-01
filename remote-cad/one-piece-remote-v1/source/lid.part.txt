@@ -1,0 +1,19 @@
+partdown 3
+part "Battery lid" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#e8975a"
+  made by print(process: "SLA")
+  or made by print(walls: 3, infill: 100), material "PETG"
+
+  // rough: these match the body's sizes; change them together
+  param lid_l = 39 mm in 28..50 mm "Lid length"
+  param lid_w = 33.2 mm in 18..38 mm "Lid width"
+  param lid_t = 1.5 mm in 1..2.5 mm "Lid thickness"
+
+  // why: closes the bay over the board and battery, and carries the antenna on its inside face; glued or taped for the first prototype
+  sketch plan on xy { plate = rect(lid_l, lid_w, corner: 3 mm) }
+  plate = extrude(plan, lid_t)
+  // why: nothing sharp on the outside of the finger
+  edge_soft = fillet(edges(plate.end), 0.6 mm)
+  frame base = place(plate.bottom, at: [0, 0])
+}
