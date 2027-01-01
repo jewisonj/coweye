@@ -1,0 +1,9 @@
+partdown 3
+assembly "Finger button holder proto 1B" {
+  use board = part("finger_board.part")
+  use hand_button = part("button.part")
+  use tip_button = part("button.part")
+  joint hand_fix = fixed(board.hand_seat, hand_button.base)
+  joint tip_fix = fixed(board.tip_seat, tip_button.base)
+  check no_collisions(sweep: [])
+}

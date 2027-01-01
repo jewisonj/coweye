@@ -1,0 +1,24 @@
+partdown 3
+assembly "Finger button holder proto 2B" {
+  use board = part("finger_board.part")
+  use hand_switch = part("switch.part")
+  use tip_switch = part("switch.part")
+  use hand_cap = part("cap.part")
+  use tip_cap = part("cap.part")
+  use cover = part("cover.part")
+  // the same holder with the optional one-piece lid
+  use flex_board = part("finger_board.part")
+  use flex_hand_switch = part("switch.part")
+  use flex_tip_switch = part("switch.part")
+  use flex_lid = part("flex_lid.part")
+  joint twin_fix = fixed(board.twin_at, flex_board.home)
+  joint flex_hand_switch_fix = fixed(flex_board.hand_switch_seat, flex_hand_switch.base)
+  joint flex_tip_switch_fix = fixed(flex_board.tip_switch_seat, flex_tip_switch.base)
+  joint flex_lid_fix = fixed(flex_board.cover_seat, flex_lid.base)
+  joint hand_switch_fix = fixed(board.hand_switch_seat, hand_switch.base)
+  joint tip_switch_fix = fixed(board.tip_switch_seat, tip_switch.base)
+  joint hand_cap_fix = fixed(board.hand_cap_seat, hand_cap.base)
+  joint tip_cap_fix = fixed(board.tip_cap_seat, tip_cap.base)
+  joint cover_fix = fixed(board.cover_seat, cover.base)
+  check no_collisions(sweep: [])
+}

@@ -1,0 +1,58 @@
+partdown 3
+part "Flex lid" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#3b3f45"
+  made by print(process: "SLA")
+  or made by print(walls: 3, infill: 100), material "PETG"
+
+  // rough: the first four match the board's sizes; change them together
+  param pitch = 16 mm in 14.5..24 mm "Distance between the two button centres"
+  param cover_l = 32 mm in 25..45 mm "Lid length"
+  param cover_w = 18.4 mm in 14..24 mm "Lid width"
+  param cover_t = 1.2 mm in 0.8..2 mm "Lid thickness"
+  param top_d = 11.6 mm in 8..13 mm "Button diameter"
+  param gap = 0.5 mm in 0.3..1 mm "Gap round each button"
+  param hinge_w = 8 mm in 5..10 mm "Hinge width"
+  param slot_l = 3.15 mm in 2..4.2 mm "Length of the straight slots beside each hinge"
+  param hinge_t = 0.6 mm in 0.5..1.2 mm "Hinge thickness"
+  param rise = 0.8 mm in 0.3..2 mm "Button edge height above the lid"
+  param dome = 0.5 mm in 0.2..1.5 mm "Dome rise"
+  param nub_h = 1 mm in 0.5..2 mm "Nub reaching down to the switch"
+
+  let bx = pitch / 2
+  let rb = top_d / 2
+  let slit_y = -sqrt(rb * rb - hinge_w * hinge_w / 4) + 0.3 mm
+  // why: Jack asked for slots about 25% shorter, which leaves a stronger bar along the lid edge
+  let y_in = slit_y - slot_l
+  let slit_x = hinge_w / 2 + gap / 2
+
+  sketch plate_plan on xy { outline = rect(cover_l, cover_w, corner: 1.7 mm) }
+  plate = extrude(plate_plan, cover_t)
+  // why: the hinges are thinned from below, so they bend easily and the top stays smooth
+  frame under_at = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, -1], x: [1, 0, 0])
+  sketch thin_plan on under_at {
+    hand_thin = rect(hinge_w + gap, y_in * -1 - 3 mm, center: [-bx, (3 mm - y_in) / 2])
+    tip_thin = rect(hinge_w + gap, y_in * -1 - 3 mm, center: [bx, (3 mm - y_in) / 2])
+  }
+  thin = cut(thin_plan, depth: cover_t - hinge_t)
+  // why: Jack asked for a gap round each button except at its short connection, so the button pivots down onto the switch
+  frame top_at = place(origin: [0 mm, 0 mm, cover_t], z: [0, 0, 1], x: [1, 0, 0])
+  sketch gap_plan on top_at {
+    hand_gap = (circle(r: rb + gap, center: [-bx, 0 mm]) - circle(r: rb, center: [-bx, 0 mm]) - rect(hinge_w, 20 mm, center: [-bx, -10 mm])) + rect(gap, slit_y - y_in, center: [-bx - slit_x, (slit_y + y_in) / 2]) + rect(gap, slit_y - y_in, center: [-bx + slit_x, (slit_y + y_in) / 2])
+    tip_gap = (circle(r: rb + gap, center: [bx, 0 mm]) - circle(r: rb, center: [bx, 0 mm]) - rect(hinge_w, 20 mm, center: [bx, -10 mm])) + rect(gap, slit_y - y_in, center: [bx - slit_x, (slit_y + y_in) / 2]) + rect(gap, slit_y - y_in, center: [bx + slit_x, (slit_y + y_in) / 2])
+  }
+  gaps = cut(gap_plan, depth: cover_t)
+  // Domed buttons, solid down to the lid's underside, each with a nub that rests just above its switch
+  let big = (rb * rb + dome * dome) / (2 * dome)
+  sketch hand_half on xz {
+    profile = path([-bx, -nub_h], line([-bx + 2.2 mm, -nub_h]), line([-bx + 2.5 mm, -nub_h + 0.3 mm]), line([-bx + 2.5 mm, 0]), line([-bx + rb, 0]), line([-bx + rb, cover_t + rise]), arc([-bx, cover_t + rise + dome], radius: big, way: ccw))
+  }
+  hand_button = revolve(hand_half, axis: y, at: -bx)
+  sketch tip_half on xz {
+    profile = path([bx, -nub_h], line([bx + 2.2 mm, -nub_h]), line([bx + 2.5 mm, -nub_h + 0.3 mm]), line([bx + 2.5 mm, 0]), line([bx + rb, 0]), line([bx + rb, cover_t + rise]), arc([bx, cover_t + rise + dome], radius: big, way: ccw))
+  }
+  tip_button = revolve(tip_half, axis: y, at: bx)
+  // why: a small round where each hinge bends, so a crack has no sharp corner to start from
+  hinge_soft = fillet(edges(thin), 0.3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}
