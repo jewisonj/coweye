@@ -1,0 +1,17 @@
+partdown 3
+part "Tact switch" {
+  material "Stainless steel"
+  color "#b9bcc0"
+  bought
+  designation "SMD tactile push button switch, 4 x 4 x 1.5 mm, 4 legs"
+
+  // Body and legs, from the listing: 4 x 4 x 1.5 mm
+  sketch legs_plan on xy { legs = rect(6.4 mm, 0.6 mm, center: [0, 1.5 mm]) + rect(6.4 mm, 0.6 mm, center: [0, -1.5 mm]) }
+  legs = extrude(legs_plan, 0.3 mm)
+  sketch body_plan on xy { outline = rect(4 mm, 4 mm, corner: 0.4 mm) }
+  body = extrude(body_plan, 1.5 mm)
+  // rough: the brass press point in the middle
+  sketch plunger_plan on body.top { dome = circle(d: 2 mm) }
+  plunger = extrude(plunger_plan, 0.2 mm)
+  frame base = place(body.bottom, at: [0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Small button cap" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#3b3f45"
+  made by print(process: "SLA")
+
+  // why: a thin skirt under the cover keeps the button from falling out
+  sketch skirt_plan on xy { skirt = circle(d: 7.2 mm) }
+  skirt = extrude(skirt_plan, 0.7 mm)
+  sketch top_plan on xy { top = circle(d: 5.4 mm) }
+  top = extrude(top_plan, 2.2 mm)
+  top_soft = fillet(edges(top.end), 0.3 mm)
+  // why: the switch's plunger sits in this dimple, which keeps the cap centred
+  dimple = hole(skirt.bottom, at: [0, 0], d: 3.9 mm, depth: 0.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Button cap" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#3b3f45"
+  made by print(process: "SLA")
+
+  param skirt_d = 12.6 mm in 8..16 mm "Skirt diameter"
+  param skirt_t = 0.8 mm in 0.5..1.5 mm "Skirt thickness"
+  param top_d = 10 mm in 6..14 mm "Button diameter"
+  param edge_h = 1.7 mm in 1..4 mm "Height at the button's edge"
+  param dome = 0.6 mm in 0.2..1.5 mm "Dome rise"
+  // why: Jack asked for round, domed buttons with a skirt; the skirt keeps the cap centred in its pocket and the dome stands above the rim so it is easy to press
+  sketch half on xz {
+    profile = path([0, 0], line([skirt_d / 2, 0]), line([skirt_d / 2, skirt_t]), line([top_d / 2, skirt_t]), line([top_d / 2, edge_h]), arc([0, edge_h + dome], radius: (top_d * top_d / 4 + dome * dome) / (2 * dome), way: ccw))
+  }
+  cap = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

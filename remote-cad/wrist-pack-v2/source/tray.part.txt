@@ -1,0 +1,157 @@
+partdown 3
+part "Pack tray" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#d9772b"
+  made by print(process: "SLA")
+  or made by print(walls: 3, infill: 30), material "PETG"
+  or made by injection_mold, material "ABS"
+
+  // Jack measured his forearm there at 4 to 4.5 inch across, so the middle of that is used
+  param arm_r = 54 mm in 35..150 mm "Forearm curve under the pack (radius)"
+  param length = 104 mm in 104..112 mm "Length"
+  param width = 40 mm in 40..46 mm "Width"
+  // why: the battery Jack bought is 10 mm thick, so the tray is 4 mm deeper than first drawn
+  param rim_z = 12.5 mm in 12.5..15 mm "Height of the tray rim"
+  param wall = 2 mm in 1.6..3 mm "Wall thickness"
+  param floor = 1.8 mm in 1.2..3 mm "Floor thickness at the middle"
+  // Jack chose one 2 inch (51 mm) elastic strap
+  param strap_w = 51 mm in 38..52 mm "Strap width"
+  // why: the strap sits toward the elbow so the hand end of one side is free for the cord coupler
+  param strap_mid = -14 mm in -16..-14 mm "Middle of the strap, along the pack"
+  // rough: head of the bought magnetic cord. Measure the real one and set these three
+  param head_l = 24.5 mm in 18..32 mm "Cord head: length"
+  param head_h = 5 mm in 3.5..8 mm "Cord head: height"
+  param head_sink = 3.5 mm in 1.5..5 mm "How deep the cord head sits in its pocket"
+  param cord_d = 3.2 mm in 2..5 mm "Cord diameter"
+  // rough: finger cord run straight in with no plug; set to the real cord
+  param wire_d = 4 mm in 2.5..6 mm "Plain finger cord: diameter"
+  // why: Jack asked for the strap loop about twice as heavy, so the bar outside the slot is 6.4 mm and the wings will not fit flat on a 65 mm print plate
+  param wing = 14.5 mm in 9..16 mm "Reach of the strap wings"
+  // Jack asked for wings half as thick again and a slot half as tall again, for a thicker strap
+  param wing_t = 6.5 mm in 2..8 mm "Strap wing thickness"
+  param slot_h = 6.3 mm in 3..7 mm "Strap slot: opening for the strap thickness"
+
+  let hx = length / 2
+  let hw = width / 2
+  let wing_hw = hw + wing
+  let drop = arm_r - sqrt(arm_r * arm_r - wing_hw * wing_hw) + 1 mm
+  // Battery is the 102050 cell Jack bought: 10 x 20 x 50 mm on the listing. The bay is 65 long and 36 wide,
+  // so 15 mm past its end and 15 mm beside it are left for its leads, its plug and the button wires
+  let bat_l = 50 mm
+  let bat_w = 20 mm
+  // why: the elbow wall is thick enough to park the charging plug in
+  let bat_x0 = -hx + 8 mm
+  let bat_x1 = bat_x0 + 65 mm
+  let gate_x1 = bat_x1 + 5.6 mm
+  let bay_w = width - 2 * wall
+  // where the radio board and the cords sit, across the pack
+  let board_y = 7 mm
+  let cord_y = -11.5 mm
+  let tail_y = 11.5 mm
+  let park_y = -8 mm
+  let bat_y = -hw + wall + 0.6 mm + bat_w / 2
+  let wire_y = -13 mm
+  let board_z = floor + 1.5 mm
+
+  // Body with the strap wings, as one block
+  sketch plan on xy(-drop) {
+    // why: Jack wants the hand end flat right across to the cord pocket, so this corner is square, not rounded
+    body = rect(length, width, corner: 7 mm) + rect(8 mm, 8 mm, center: [hx - 4 mm, -hw + 4 mm])
+    wings = rect(strap_w + 17 mm, 2 * wing_hw, center: [strap_mid, 0], corner: 5 mm)
+  }
+  block = extrude(plan, rim_z + drop)
+
+  // why: the underside is hollowed to the forearm's curve so the pack can't rock or roll
+  sketch arm_plan on yz { arm = circle(r: arm_r, center: [0, -arm_r]) }
+  arm_curve = cut(arm_plan)
+
+  // The wings are thin and follow the arm, so the straps pull them down flat
+  sketch wing_plan on yz {
+    over = rect(wing + 4 mm, rim_z + drop + 4 mm, center: [hw + wing / 2 + 2 mm, (rim_z - drop) / 2]) - circle(r: arm_r + wing_t, center: [0, -arm_r])
+    both = over + mirror(over, across: y)
+  }
+  wing_top = cut(wing_plan)
+  // why: Jack wants the wings rounded like the finger board, so they look finished and are kind to a sleeve
+  wing_root = fillet(edges(wing_top, concave), 2.5 mm)
+  wing_rim_top = fillet(edges(wing_top, block.sides), 1.5 mm)
+  wing_rim_under = fillet(edges(arm_curve, block.sides), 1.2 mm)
+
+  // why: Jack wants the coupler on the side so the cord runs straight to the hand, sunk in to stay clean
+  let shroud_x0 = hx - head_l - 6.5 mm
+  let ramp = 5.5 mm
+  sketch shroud_plan on xy(0.3 mm) {
+    pod = rect(head_l + 6.5 mm, 8 mm, center: [hx - (head_l + 6.5 mm) / 2, -hw - 1.5 mm], corner: 1.5 mm)
+    // a curved ramp from the body wall out to the pocket, so the two blend and nothing catches a sleeve
+    blend = rect(ramp + 1.5 mm, ramp, center: [shroud_x0 - ramp / 2 + 0.75 mm, -hw - ramp / 2]) - circle(r: ramp, center: [shroud_x0 - ramp, -hw - ramp])
+    shroud = pod + blend
+  }
+  shroud = extrude(shroud_plan, rim_z - 0.3 mm)
+  // why: Jack wants the cord pocket blended into the body, not stuck on
+  shroud_rim = fillet(edges(shroud.start, shroud.sides), 0.8 mm)
+
+  // One open cavity: battery toward the elbow, radio board toward the hand, two screw blocks between
+  sketch cavity_plan on xy(rim_z) {
+    room = rect(hx - wall - bat_x0, bay_w, center: [(hx - wall + bat_x0) / 2, 0], corner: 1.5 mm)
+    block_a = rect(gate_x1 - bat_x1, bay_w / 2 - 6 mm + 1 mm, center: [(bat_x1 + gate_x1) / 2, 6 mm + (bay_w / 2 - 6 mm + 1 mm) / 2])
+    hollow = room - block_a - mirror(block_a, across: x)
+  }
+  cavity = cut(cavity_plan, depth: rim_z - floor)
+
+  // Rails that lift the radio board so the battery wires can solder to its underside pads
+  sketch rail_plan on xy(floor - 0.2 mm) {
+    rail_a = rect(19 mm, 1.6 mm, center: [hx - wall - 12 mm, board_y + 8.1 mm])
+    rail_b = rect(19 mm, 1.6 mm, center: [hx - wall - 12 mm, board_y - 8.1 mm])
+  }
+  rails = extrude(rail_plan, board_z - floor + 0.2 mm)
+
+  // Low rib that keeps the battery against its side wall, leaving the other side as the wire run
+  sketch rib_plan on xy(floor - 0.2 mm) { rib = rect(36 mm, 1.6 mm, center: [bat_x0 + bat_l / 2 + 0.5 mm, bat_y + bat_w / 2 + 1.5 mm]) }
+  battery_rib = extrude(rib_plan, 4.2 mm)
+
+  // Pocket the cord head drops into, with the cord leaving straight toward the hand
+  let head_x = hx - 1 mm - (head_l + 1 mm) / 2
+  let head_z = 4.3 mm
+  sketch pocket_plan on xz(hw + 5.6 mm) {
+    seat = rect(head_l + 1 mm, head_h + 0.6 mm, center: [head_x, head_z], corner: 1 mm)
+    lead_out = rect(6 mm, cord_d + 0.8 mm, center: [hx, head_z])
+  }
+  head_pocket = cut(pocket_plan, depth: head_sink + 0.1 mm)
+  // Hole for the pack half of the coupler, its face flush with the pocket floor
+  // rough: body 23.3 x 4 mm from one seller's drawing; make it fit the bought part
+  sketch socket_plan on xz(hw + 5.5 mm - head_sink) { socket = rect(23.6 mm, 4.3 mm, center: [head_x, head_z], corner: 0.4 mm) }
+  socket_hole = cut(socket_plan, depth: 5.5 mm - head_sink + wall + 0.5 mm)
+
+  // why: Jack may skip the magnetic plug, so the finger cord can also lie in this notch and run straight inside
+  sketch wire_plan on xy(rim_z) { wire = rect(6 mm, wire_d + 0.4 mm, center: [hx - 1 mm, wire_y]) }
+  cord_entry = cut(wire_plan, depth: (wire_d + 0.4 mm) / 2)
+  sketch wire_round_plan on yz(hx + 1 mm) { round = circle(d: wire_d + 0.4 mm, center: [wire_y, rim_z - (wire_d + 0.4 mm) / 2]) }
+  cord_entry_round = cut(wire_round_plan, depth: wall + 2 mm)
+
+  // why: Jack's idea. A short charging tail leaves the elbow end here and is sealed in with glue, so there is no open socket
+  sketch tail_plan on xy(rim_z) { tail = rect(12 mm, 3.4 mm, center: [-hx + 4 mm, tail_y]) }
+  tail_exit = cut(tail_plan, depth: 3.4 mm)
+  // Blind pocket that the USB-C plug parks in when it is not charging
+  // rough: a USB-C plug's metal shell is 8.3 x 2.6 x 6.7 mm; fit to be tuned on a print
+  sketch park_plan on yz(-hx + 7 mm) { park = rect(8.7 mm, 3 mm, center: [park_y, 4.6 mm], corner: 1.4 mm) }
+  plug_park = cut(park_plan, depth: 9 mm)
+
+  // One wide strap slot each side
+  sketch slot_plan on xy {
+    one = rect(strap_w + 1.5 mm, slot_h, center: [strap_mid, hw + 1.8 mm + slot_h / 2], corner: 1.5 mm)
+    both_slots = one + mirror(one, across: x)
+  }
+  strap_slots = cut(slot_plan)
+  slot_soft = fillet(edges(strap_slots), 0.8 mm)
+
+  // Pilot holes for four 2.2 mm thread-forming screws
+  let screw_points = [[-hx + 3.5 mm, 15.5 mm], [-hx + 3.5 mm, -15.5 mm], [(bat_x1 + gate_x1) / 2, 14.5 mm], [(bat_x1 + gate_x1) / 2, -14.5 mm]]
+  frame rim = place(origin: [0, 0, rim_z], z: [0, 0, 1], x: [1, 0, 0])
+  sketch pilot_plan on xy(rim_z) { pilots = repeat(circle(d: 1.8 mm), at: screw_points) }
+  screw_pilots = cut(pilot_plan, depth: 6 mm)
+
+  frame battery_seat = place(origin: [bat_x0 + bat_l / 2 + 0.5 mm, bat_y, floor], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [hx - wall - 12 mm, board_y, board_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame plug_seat = place(origin: [head_x, -hw - 5.5 mm + head_sink, head_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, rim_z], z: [0, 0, 1], x: [1, 0, 0])
+}

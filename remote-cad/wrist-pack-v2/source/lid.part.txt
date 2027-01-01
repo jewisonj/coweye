@@ -1,0 +1,84 @@
+partdown 3
+part "Button lid" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#e58a3c"
+  made by print(process: "SLA")
+  or made by print(walls: 3, infill: 30), material "PETG"
+  or made by injection_mold, material "ABS"
+
+  use tray = part("tray.part")
+  param button = 18 mm in 16..20 mm "Button body size"
+  // why: Jack wants the top to meet the start of the bevel on the buttons
+  param lid_h = 6 mm in 6..10 mm "Lid height"
+  param deck = 1.5 mm in 1.2..2.5 mm "Deck under the buttons"
+  param pitch = 21 mm in 20.5..22 mm "Button spacing"
+  param first_x = -27 mm in -32..-23 mm "First button: along the pack"
+
+  let pocket = button + 0.4 mm
+  let hx = tray.length / 2
+  let mid_x = -hx + 8 mm + 65 mm + 2.8 mm
+  let centers = [[first_x, 0], [first_x + pitch, 0], [first_x + 2 * pitch, 0]]
+
+  // why: the lid reaches over the cord pocket so the antenna film has a flat 40 mm seat clear of the battery and buttons
+  let ear_l = tray.head_l + 6.5 mm
+  let ramp = 5.5 mm
+  sketch plan on xy {
+    ear = rect(ear_l, 8 mm, center: [hx - ear_l / 2, -tray.width / 2 - 1.5 mm], corner: 1.5 mm)
+    // the same curved ramp as the tray below, so the ear blends into the lid
+    blend = rect(ramp + 1.5 mm, ramp, center: [hx - ear_l - ramp / 2 + 0.75 mm, -tray.width / 2 - ramp / 2]) - circle(r: ramp, center: [hx - ear_l - ramp, -tray.width / 2 - ramp])
+    outline = rect(tray.length, tray.width, corner: 7 mm) + ear + blend + rect(8 mm, 8 mm, center: [hx - 4 mm, -tray.width / 2 + 4 mm])
+  }
+  cover = extrude(plan, lid_h)
+  soft_top = fillet(edges(cover.end, cover.sides), 2.5 mm)
+
+  // why: the buttons sit deep so only the plungers show, to stop a rein or sleeve pressing one
+  sketch pocket_plan on xy(lid_h) { pockets = repeat(rect(pocket, pocket, corner: 2.7 mm), at: centers) }
+  pockets = cut(pocket_plan, depth: lid_h - deck)
+
+  // Cord exits from each pocket into one wire channel; the charging tail's wires share it from the elbow end
+  // why: Jack wants no cable notch showing on top, so each cable leaves through a tunnel at the pocket floor
+  // why: Jack wants rounded cable openings with the floor cut back, so the cable turns down easily into the wire run
+  sketch notch_plan on xy(4.5 mm) { notches = repeat(rect(5 mm, 5.6 mm, center: [0, pocket / 2 - 0.6 mm], corner: 2 mm), at: centers) }
+  cord_notches = cut(notch_plan, depth: 4.5 mm)
+  sketch channel_plan on xy(4.5 mm) { run = rect(hx + 28 mm, 2.6 mm, center: [(28 mm - hx) / 2 + 1 mm, pocket / 2 + 2.3 mm]) }
+  wire_channel = cut(channel_plan, depth: 4.5 mm)
+  // why: Jack wants every corner of the cable holes rounded so the cord slides through without catching
+  hole_mouths = fillet(edges(cord_notches, pockets, vertical), 1 mm)
+  hole_exits = fillet(edges(cord_notches, wire_channel, vertical), 0.8 mm)
+  hole_roofs = fillet(edges(cord_notches.start, hole_mouths + hole_exits), 0.8 mm)
+
+  // Shallow seat under the hand end for the stick-on antenna film
+  // rough: film 40 x 20 mm from Seeed's sheet for their A-01 antenna
+  param ant_l = 40 mm in 20..40 mm "Antenna film: length"
+  param ant_w = 20 mm in 5..20 mm "Antenna film: width"
+  let ant_x = hx - 5.4 mm - (ant_w + 0.6 mm) / 2
+  let ant_y = -3 mm
+  sketch ant_plan on xy(0.6 mm) { ant = rect(ant_w + 0.6 mm, ant_l + 0.6 mm, center: [ant_x, ant_y], corner: 2 mm) }
+  antenna_seat = cut(ant_plan, depth: 0.6 mm)
+
+  // Status light, at the hand end past the antenna
+  sketch light_plan on xy(lid_h) { light = circle(d: 3.1 mm, center: [hx - 3.2 mm, -8 mm]) }
+  light_hole = cut(light_plan, depth: lid_h)
+
+  // Four screws, heads sunk below the top
+  let screw_points = [[-hx + 3.5 mm, 15.5 mm], [-hx + 3.5 mm, -15.5 mm], [mid_x, 14.5 mm], [mid_x, -14.5 mm]]
+  sketch shank_plan on xy(lid_h) { shanks = repeat(circle(d: 2.5 mm), at: screw_points) }
+  screw_shanks = cut(shank_plan, depth: lid_h)
+  sketch head_plan on xy(lid_h) { heads = repeat(circle(d: 4.6 mm), at: screw_points) }
+  screw_heads = cut(head_plan, depth: 2.2 mm)
+
+  // Marks by feel and by eye
+  sketch mark_plan on xy(lid_h) {
+    minus = text("-", height: 5 mm, font: bold, at: [first_x, -15 mm], align: center)
+    stop = text("STOP", height: 3.2 mm, font: bold, at: [first_x + pitch, -15.6 mm], align: center)
+    plus = text("+", height: 5 mm, font: bold, at: [first_x + 2 * pitch - 6 mm, -16 mm], align: center)
+  }
+  marks = cut(mark_plan, depth: 0.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat_down = place(origin: [first_x, 0, deck], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat_stop = place(origin: [first_x + pitch, 0, deck], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat_up = place(origin: [first_x + 2 * pitch, 0, deck], z: [0, 0, 1], x: [1, 0, 0])
+  frame ant_seat = place(origin: [ant_x, ant_y, 0.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,142 @@
+partdown 3
+part "Pack tray" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#d9772b"
+  made by print(process: "SLA")
+  or made by print(walls: 3, infill: 30), material "PETG"
+  or made by injection_mold, material "ABS"
+
+  // Jack measured his forearm there at 4 to 4.5 inch across, so the middle of that is used
+  param arm_r = 54 mm in 35..150 mm "Forearm curve under the pack (radius)"
+  param length = 114 mm in 114..118 mm "Length"
+  param width = 45 mm in 45..48 mm "Width"
+  param rim_z = 8.5 mm in 8.5..12 mm "Height of the tray rim"
+  param wall = 2 mm in 1.6..3 mm "Wall thickness"
+  param floor = 1.8 mm in 1.2..3 mm "Floor thickness at the middle"
+  // Jack chose one 2 inch (51 mm) elastic strap
+  param strap_w = 51 mm in 38..52 mm "Strap width"
+  // why: the strap stops short of the cord pocket on the hand end of one side
+  param strap_mid = -9 mm in -14..-9 mm "Middle of the strap, along the pack"
+  // rough: head of the bought magnetic cord. Measure the real one and set these
+  param head_l = 24.5 mm in 18..32 mm "Cord head: length"
+  param head_h = 5 mm in 3.5..8 mm "Cord head: height"
+  param head_sink = 3.5 mm in 1.5..5 mm "How deep the cord head sits in its pocket"
+  param cord_d = 3.2 mm in 2..5 mm "Cord diameter"
+  // why: Jack asked for the strap loop about twice as heavy, so the bar outside the slot is 6.4 mm and the wings will not fit flat on a 65 mm print plate
+  param wing = 14.5 mm in 9..16 mm "Reach of the strap wings"
+  // Jack asked for wings half as thick again and a taller slot, for a thicker strap
+  param wing_t = 6.5 mm in 2..8 mm "Strap wing thickness"
+  param slot_h = 6.3 mm in 3..7 mm "Strap slot: opening for the strap thickness"
+
+  let hx = length / 2
+  let hw = width / 2
+  let wing_hw = hw + wing
+  let drop = arm_r - sqrt(arm_r * arm_r - wing_hw * wing_hw) + 1 mm
+  let bay_w = width - 2 * wall
+  // why: Jack wants a battery he can swap, 123A size, so it lies across the elbow end under its own door
+  let cell_x0 = -hx + 6 mm
+  let cell_x1 = cell_x0 + 18 mm
+  let cell_x = (cell_x0 + cell_x1) / 2
+  let room_x0 = cell_x1 + 4 mm
+  let board_y = 7 mm
+  let board_z = floor + 1.5 mm
+  let post = 5.5 mm
+  let post_y = bay_w / 2 - 4.2 mm
+  // why: the hand-end screws sit inboard so the antenna film has the whole hand end of the lid
+  let post_x = hx - 30.2 mm
+
+  // Body with the strap wings, as one block
+  sketch plan on xy(-drop) {
+    // why: Jack wants the hand end flat right across to the cord pocket, so this corner is square, not rounded
+    body = rect(length, width, corner: 6 mm) + rect(7 mm, 7 mm, center: [hx - 3.5 mm, -hw + 3.5 mm])
+    wings = rect(strap_w + 17 mm, 2 * wing_hw, center: [strap_mid, 0], corner: 5 mm)
+  }
+  block = extrude(plan, rim_z + drop)
+
+  // why: the underside is hollowed to the forearm's curve so the pack can't rock or roll
+  sketch arm_plan on yz { arm = circle(r: arm_r, center: [0, -arm_r]) }
+  arm_curve = cut(arm_plan)
+
+  // The wings are thin and follow the arm, so the straps pull them down flat
+  sketch wing_plan on yz {
+    over = rect(wing + 4 mm, rim_z + drop + 4 mm, center: [hw + wing / 2 + 2 mm, (rim_z - drop) / 2]) - circle(r: arm_r + wing_t, center: [0, -arm_r])
+    both = over + mirror(over, across: y)
+  }
+  wing_top = cut(wing_plan)
+  // why: Jack wants the wings rounded like the finger board
+  wing_root = fillet(edges(wing_top, concave), 2.5 mm)
+  wing_rim_top = fillet(edges(wing_top, block.sides), 1.5 mm)
+  wing_rim_under = fillet(edges(arm_curve, block.sides), 1.2 mm)
+
+  // why: Jack wants the coupler on the side so the cord runs straight to the hand, sunk in to stay clean
+  let shroud_x0 = hx - head_l - 6.5 mm
+  let ramp = 5.5 mm
+  sketch shroud_plan on xy(0.3 mm) {
+    pod = rect(head_l + 6.5 mm, 8 mm, center: [hx - (head_l + 6.5 mm) / 2, -hw - 1.5 mm], corner: 1.5 mm)
+    // a curved ramp from the body wall out to the pocket, so the two blend and nothing catches a sleeve
+    blend = rect(ramp + 1.5 mm, ramp, center: [shroud_x0 - ramp / 2 + 0.75 mm, -hw - ramp / 2]) - circle(r: ramp, center: [shroud_x0 - ramp, -hw - ramp])
+    shroud = pod + blend
+  }
+  shroud = extrude(shroud_plan, rim_z - 0.3 mm)
+
+  // Battery bay across the elbow end
+  sketch cell_plan on xy(rim_z) { bay = rect(cell_x1 - cell_x0, bay_w, center: [cell_x, 0], corner: 1 mm) }
+  cell_bay = cut(cell_plan, depth: rim_z - floor)
+
+  // Electronics room under the buttons, with a screw post in each corner
+  sketch room_plan on xy(rim_z) {
+    room = rect(hx - wall - room_x0, bay_w, center: [(hx - wall + room_x0) / 2, 0], corner: 1.5 mm)
+    post_a = rect(post, 4.2 mm, center: [room_x0 + post / 2, post_y + 2.1 mm])
+    post_b = rect(post, 4.2 mm, center: [post_x, post_y + 2.1 mm])
+    posts = post_a + post_b + mirror(post_a + post_b, across: x)
+    hollow = room - posts
+  }
+  cavity = cut(room_plan, depth: rim_z - floor)
+
+  // Wire pass from the battery to the electronics
+  sketch pass_plan on xy(rim_z) { pass = rect(8 mm, 4 mm, center: [(cell_x1 + room_x0) / 2, 12 mm]) }
+  wire_pass = cut(pass_plan, depth: 3.5 mm)
+
+  // Rails that lift the radio board clear of its underside pads
+  sketch rail_plan on xy(floor - 0.2 mm) {
+    rail_a = rect(19 mm, 1.6 mm, center: [hx - wall - 12 mm, board_y + 8.1 mm])
+    rail_b = rect(19 mm, 1.6 mm, center: [hx - wall - 12 mm, board_y - 8.1 mm])
+  }
+  rails = extrude(rail_plan, board_z - floor + 0.2 mm)
+
+  // Pocket the cord head drops into, with the cord leaving straight toward the hand
+  let head_x = hx - 1 mm - (head_l + 1 mm) / 2
+  let head_z = 4.3 mm
+  sketch pocket_plan on xz(hw + 5.6 mm) {
+    seat = rect(head_l + 1 mm, head_h + 0.6 mm, center: [head_x, head_z], corner: 1 mm)
+    lead_out = rect(6 mm, cord_d + 0.8 mm, center: [hx, head_z])
+  }
+  head_pocket = cut(pocket_plan, depth: head_sink + 0.1 mm)
+  // Hole for the pack half of the coupler, its face flush with the pocket floor
+  // rough: body 23.3 x 4 mm from one seller's drawing; make it fit the bought part
+  sketch socket_plan on xz(hw + 5.5 mm - head_sink) { socket = rect(23.6 mm, 4.3 mm, center: [head_x, head_z], corner: 0.4 mm) }
+  socket_hole = cut(socket_plan, depth: 5.5 mm - head_sink + wall + 0.5 mm)
+
+  // One wide strap slot each side
+  sketch slot_plan on xy {
+    one = rect(strap_w + 1.5 mm, slot_h, center: [strap_mid, hw + 1.8 mm + slot_h / 2], corner: 1.5 mm)
+    both_slots = one + mirror(one, across: x)
+  }
+  strap_slots = cut(slot_plan)
+  slot_soft = fillet(edges(strap_slots), 0.8 mm)
+
+  // Pilot holes for four 2.2 mm thread-forming lid screws
+  let screw_points = [[room_x0 + 2.6 mm, post_y + 2.1 mm], [room_x0 + 2.6 mm, -post_y - 2.1 mm], [post_x, post_y + 2.1 mm], [post_x, -post_y - 2.1 mm]]
+  sketch pilot_plan on xy(rim_z) { pilots = repeat(circle(d: 1.8 mm), at: screw_points) }
+  screw_pilots = cut(pilot_plan, depth: 6 mm)
+  // One M3 screw holds the battery door; glue a brass M3 insert in here so it survives many openings
+  sketch door_plan on xy(rim_z) { insert = circle(d: 4 mm, center: [-hx + 3 mm, 0]) }
+  door_insert = cut(door_plan, depth: 6 mm)
+
+  frame rim = place(origin: [0, 0, rim_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame cell_seat = place(origin: [cell_x, 0, floor + 8.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [hx - wall - 12 mm, board_y, board_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame boost_seat = place(origin: [room_x0 + 16 mm, 9 mm, floor], z: [0, 0, 1], x: [1, 0, 0])
+  frame plug_seat = place(origin: [head_x, -hw - 5.5 mm + head_sink, head_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, rim_z], z: [0, 0, 1], x: [1, 0, 0])
+}

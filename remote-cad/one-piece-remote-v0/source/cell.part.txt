@@ -1,0 +1,12 @@
+partdown 3
+part "LiPo cell 500 mAh" {
+  material "Lithium polymer cell" (density: 2300 kg/m3)
+  color "#b8bcc2"
+  bought
+  designation "502535 LiPo, 3.7 V 500 mAh, with protection board and leads"
+
+  // rough: the common 502535 size, 5 x 25 x 35 mm; set from the cell Jack buys
+  sketch plan on xy { outline = rect(35 mm, 25 mm, corner: 1.5 mm) }
+  cell = extrude(plan, 5 mm)
+  frame base = place(cell.bottom, at: [0, 0])
+}

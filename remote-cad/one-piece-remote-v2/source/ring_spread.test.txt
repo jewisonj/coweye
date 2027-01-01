@@ -1,0 +1,46 @@
+{
+ "title": "Ring opened 2 mm",
+ "format": "5.163",
+ "target": 1.5,
+ "body": "body",
+ "inputs": [
+  "body.channel_d",
+  "body.ring_t",
+  "body.ring_w",
+  "body.gap"
+ ],
+ "partMaterial": "Tough resin",
+ "madeFor": {
+  "loads": "source=dccx29v2166136261;axis=z;parts=3iv3f,1,1 4w1e5,1,1 6rznd,1,1 bpv4o,1,1 fqvky,2,2 r7baz,1,1 rrmd8,2,2 vg95y,2,2 ymnw8,2,2;3iv3f:contact=-19.5,19.5,-16,16 -12.8,17.2,-9.2,9.2 -14.4,18.8,17.6,18.8;4w1e5:contact=-19.5,19.5,-19.5,19.5 -12.8,17.2,16.4,17.2 -14.4,18.8,-14.3,18.4;6rznd:contact=-19.5,19.5,0,17.8 -12.8,17.2,12.6,17 -14.4,18.8,-14.2,8.1;bpv4o:contact=-19.5,19.5,-17.8,-0.8 -12.8,17.2,12.2,16.2 -14.4,18.8,-12.8,17.2;fqvky:contact=-19.5,19.5,-14.8,1.2,-1.2,14.8 -12.8,17.2,-6.8,-6.8,6.8,6.8 -14.4,18.8,16.5,16.5,18.8,18.8;r7baz:contact=-19.5,19.5,-18,18 -12.8,17.2,17.2,17.2 -14.4,18.8,-12.5,7.5;rrmd8:contact=-19.5,19.5,-14,2,-2,14 -12.8,17.2,-6.7,-6.7,6.7,6.7 -14.4,18.8,12,12,16.5,16.5;vg95y:contact=-19.5,19.5,1.3,9.9,8.5,17.1 -12.8,17.2,17.2,17.2,17.2,17.2 -14.4,18.8,8.8,8.8,16,16;ymnw8:contact=-19.5,19.5,1.9,10.5,7.9,16.5 -12.8,17.2,12.6,12.6,17.2,17.2 -14.4,18.8,9.4,9.4,15.4,15.4;3iv3f:material=Tough resin;body.channel_d @ body.channel_d:mm1:22 @ body.channel_d=22;body.ring_t @ body.ring_t:mm1:1.8 @ body.ring_t=1.8;body.ring_w @ body.ring_w:mm1:15 @ body.ring_w=15;body.gap @ body.gap:mm1:6.5 @ body.gap=6.5;#=13ggbwr",
+  "touches": "0=0.29;0:3iv3f=0.29;1=0",
+  "strength": "formed=",
+  "answer": "source=dccx29v2166136261;axis=z;solid=604187923;strength=1462020708;up=[0,0,1];asked=3786634189;seconds=10",
+  "edges": "1a6aig0=x 0~0 -18.8~18.8 middle max0:-6.8 min1:6.8,y 0~0 -11~11 near min2:0.75 min:-11,z -11~-11 -11~11 near min:-11 min:-11|bore_soft curved [-0.65,0.37,0.43] from [-7.5,-11.66,-11.7] to [-6.8,1,-0.94] 0t7z-rlyc-14-pt2o-6fuq-@sbqf|bore_soft curved [0.65,0.37,0.43] from [6.8,-11.66,-11.7] to [7.5,1,-0.94] 0t7z-h147-14-l8kd-32dz-@ng97|bore_soft convex [-1,0,0] from [-0.5,0.75,-11.67] to [0.5,1.5,-10.97] 0t7z-m3x4-153-bl1b-@0z9j"
+ },
+ "partBox": [
+  [-19.5,-12.8,-14.4],
+  [19.5,17.25,18.8]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "loadDuration": "5 s",
+ "temperature": "25 °C",
+ "clamps": [
+  {
+   "name": "Held body",
+   "faces": [
+    "form flat [0,0,1] from [-17.5,-9.8,18.8] to [17.5,15.4,18.8] 0t7z-lpm3-32-@buqe"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Knuckle",
+   "faces": [
+    "channel hole [-1,0,0] from [-18.8,-11,-11] to [18.8,11,11] 0t7z-lpm3-193-@6t4h"
+   ],
+   "spot": [0,0,"-11 mm"],
+   "force": [0,0,"-11.4 N"]
+  }
+ ]
+}

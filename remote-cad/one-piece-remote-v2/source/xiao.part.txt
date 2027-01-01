@@ -1,0 +1,17 @@
+partdown 3
+part "XIAO ESP32-C3" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f2328"
+  bought
+  designation "Seeed Studio XIAO ESP32-C3, 21 x 17.8 mm"
+
+  sketch board_plan on xy { outline = rect(21 mm, 17.8 mm, corner: 1.5 mm) }
+  board = extrude(board_plan, 1.2 mm)
+  // rough: USB-C socket overhanging the end by about 1.3 mm
+  sketch usb_plan on board.top { socket = rect(7.4 mm, 9 mm, corner: 0.8 mm, center: [8.1 mm, 0 mm]) }
+  usb = extrude(usb_plan, 3.2 mm)
+  // rough: radio shield can
+  sketch can_plan on board.top { can = rect(10 mm, 12 mm, center: [-4.5 mm, 0 mm]) }
+  can = extrude(can_plan, 2 mm)
+  frame base = place(board.bottom, at: [0, 0])
+}

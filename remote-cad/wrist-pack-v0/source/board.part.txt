@@ -1,0 +1,19 @@
+partdown 3
+part "Radio board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f6b4a"
+  bought
+  mass 3 g
+  designation "Seeed XIAO ESP32-C3, 21 x 17.8 mm"
+  sketch plan on xy { outline = rect(21 mm, 17.8 mm, corner: 1.5 mm) }
+  pcb = extrude(plan, 1 mm)
+  // rough: charging socket, overhanging the hand end of the board
+  sketch usb_plan on xy(1 mm) { usb = rect(7.3 mm, 8.9 mm, center: [8.2 mm, 0], corner: 0.4 mm) }
+  usb = extrude(usb_plan, 3.2 mm)
+  // rough: radio shield can
+  sketch can_plan on xy(1 mm) { can = rect(10 mm, 10 mm, center: [-3 mm, 0]) }
+  can = extrude(can_plan, 2 mm)
+  color usb "#c9ccd1"
+  color can "#c9ccd1"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "LiPo cell" {
+  material "Lithium polymer cell" (density: 2150 kg/m3)
+  color "#b9bec6"
+  bought
+  designation "102050 LiPo, 3.7 V 1000 mAh, with protection board, leads to a 1.25 mm 2-pin plug"
+  // 10 x 20 x 50 mm from the listing of the cell Jack bought; real cells vary by about a millimetre
+  sketch plan on xy { outline = rect(50 mm, 20 mm, corner: 2 mm) }
+  cell = extrude(plan, 10 mm)
+  soft = fillet(edges(cell.end, cell.sides), 1 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

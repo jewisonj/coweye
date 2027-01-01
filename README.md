@@ -15,6 +15,7 @@ not yet on hardware, and no board has been ordered.
 | Prototype carrier board | **Rev C** | `pcb/carrier/revC/` | Round 90 mm 2-layer board the prototype modules solder onto; mounts on the motor with the encoder under it, slot under the G2 power holes. Drawn, not yet ordered. |
 | Head enclosure CAD | **v4** | `head-cad/v4/` | Drawn around the rev A board; not yet updated for rev B. |
 | Firmware (head + remote) | **0.4.0** | `firmware/` | Runs on the prototype hardware (DevKitC + Pololu G2). Not yet ported to the rev B board. History in `firmware/CHANGELOG.md`. |
+| Remote CAD | **one-piece v2**, finger holder **proto 2B**, wrist pack **v2** | `remote-cad/` | Alternatives, not one set: the one-piece remote replaces the holder and pack. One-piece v2 is frozen and being printed; v2b is the same remote with the bought square buttons. |
 | Phone app | cache `coweye-v3` | `firmware/app/` | Published automatically, see below. |
 
 The rule in every folder: each revision has its own subfolder, the README at the top says which one is
@@ -28,6 +29,7 @@ current, and any picture at the top level is a copy of the current revision's.
 | `firmware/app/` | CowEye Control, the phone app (a single web page that talks Bluetooth to the remote). |
 | `pcb/` | The head control board. One folder per revision (`revA/`, `revB/`), each with `kicad/` (the KiCad project), `generator/` (the Python scripts that produced it), `images/` (renders), `pcbway/` (the order bundle), the schematic PDF, parts list and rule-check reports. Start with `pcb/README.md`. |
 | `head-cad/` | The control head enclosure that sits on the motor end cap. `v4/` is the current version and matches the rev A board (not yet updated for rev B); `v0/`, `v1/` and `v3/` are earlier versions kept for reference. `head_preview.png` at the top level shows the current version. Each has STEP and STL files and the CadQuery script that made them. |
+| `remote-cad/` | The rider's remote: finger button holders, wrist packs and the one-piece finger remote, one folder per revision. Start with `remote-cad/README.md`. |
 | `motor-cad/` | A model of the MY1016-style 24 V scooter motor used for the prototype, with its sprocket. |
 | `flag-spec/` | Drawings that go with the product spec. |
 

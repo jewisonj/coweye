@@ -1,0 +1,250 @@
+partdown 3
+part "Finger board proto 2" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#d9772b"
+  made by print(process: "SLA")
+  or made by print(walls: 3, infill: 30), material "PETG"
+  or made by injection_mold, material "ABS"
+
+  // rough: index finger width where the board sits; measure the finger and set this
+  param finger_d = 22 mm in 16..30 mm "Finger width"
+  param button = 12.6 mm in 8..16 mm "Cap skirt diameter"
+  // why: proto 2 uses bare 4 x 4 x 1.5 mm switches under flush caps, so the holders are small and low
+  param switch_size = 4 mm in 3..7 mm "Switch body size"
+  param switch_drop = 1.2 mm in 0.8..2 mm "How far the switch sits below the cap pocket"
+  param wire_d = 2 mm in 1.2..3.6 mm "Hidden wire run diameter"
+  param cable_d = 3.3 mm in 2..6 mm "Cable jacket diameter"
+  // why: Jack asked for the cord to go straight into the board with no boss around it, a little steeper, so nothing stands in the way; resin can blend it afterwards
+  param entry_tilt = 40 deg in 0..75 deg "Cable entry: tilt up from flat"
+  param entry_len = 5 mm in 3..10 mm "Cable entry: socket length"
+
+  // why: Jack wants to move each button freely and have the board follow, so each has its own place
+  param hand_along = -9.5 mm in -30..0 mm "Hand button: along the finger"
+  param hand_around = -15 deg in -70..70 deg "Hand button: around the finger"
+  param hand_lean = 10 deg in -25..25 deg "Hand button: lean along the finger"
+  param hand_turn = -22.5 deg in -90..90 deg "Hand button: turn in place"
+  param tip_along = 9.5 mm in 0..30 mm "Tip button: along the finger"
+  param tip_around = -15 deg in -70..70 deg "Tip button: around the finger"
+  param tip_lean = -10 deg in -25..25 deg "Tip button: lean along the finger"
+  param tip_turn = 22.5 deg in -90..90 deg "Tip button: turn in place"
+
+  // why: Jack holds it across the middle knuckle, so the finger channel bends there, toward the front
+  param knuckle_angle = 150 deg in 120..240 deg "Angle of the finger at the knuckle"
+  param knuckle = 0 mm in -15..15 mm "Knuckle: along the finger"
+
+  param pocket_depth = 1.5 mm in 1..4 mm "Pocket depth"
+  // why: the switch pocket goes below the cap pocket, so there has to be body under it
+  param floor = 1.2 mm in -2..4 mm "Gap between a button's lowest point and the finger"
+  param shell = 2.5 mm in 1.5..4 mm "Shell thickness"
+  param front_slot = 68 deg in 40..85 deg "Front strap slot: how far round the finger"
+  param hug = 2 mm in 1..6 mm "Body margin around the buttons"
+  param corner_r = 4 mm in 1..8 mm "Corner rounding"
+  param edge_r = 0.8 mm in 0.3..1.1 mm "Rounding of the outline's top and bottom edges"
+  param blend_r = 0.7 mm in 0.3..0.8 mm "Blend where the button holders meet the body"
+  param strap_w = 16 mm in 10..20 mm "Strap width"
+  param cable_w = 4 mm in 2..6 mm "Cord exit width"
+  param wall = 1.3 mm in 1..2.5 mm "Pocket rim thickness"
+  param flare = 0.4 mm in 0.2..0.4 mm "Round where a notch meets the rim"
+
+  let fit = 0.3 mm
+  let r = finger_d / 2 + 0.4 mm
+  let rr = r + shell
+  let pocket = button + fit
+  let pad = pocket + 2 * wall
+  let h = pad / 2
+  let sink = 3 mm
+  let above = 8 mm
+  let bend = (180 deg - knuckle_angle) / 2
+  let cb = cos(bend)
+  let sb = sin(bend)
+  let tb = tan(bend)
+  // why: the buttons keep the angle to each other that Jack set, however much the knuckle bends
+  let h_turn = hand_turn - bend
+  let t_turn = tip_turn + bend
+  let slot_l = strap_w + 1 mm
+  let tab_half = slot_l / 2 + 3 mm
+
+  // Hand button: where it sits on its own straight stretch of finger
+  let h_lift = floor + pocket / 2 / max(cos(abs(h_turn)), sin(abs(h_turn))) * sin(abs(hand_lean))
+  let h_y0 = (r + h_lift) * sin(hand_around)
+  // why: placed so the button stays where Jack put it along the board when the knuckle angle changes
+  let h_s = (hand_along - knuckle) / cb + (1) * h_y0 * tb
+  let h_z0 = [sin(hand_lean), cos(hand_lean) * sin(hand_around), cos(hand_lean) * cos(hand_around)]
+  let h_x0 = [cos(hand_lean), -sin(hand_lean) * sin(hand_around), -sin(hand_lean) * cos(hand_around)]
+  let h_xt0 = [cos(h_turn) * cos(hand_lean), sin(h_turn) * cos(hand_around) - cos(h_turn) * sin(hand_lean) * sin(hand_around), -sin(h_turn) * sin(hand_around) - cos(h_turn) * sin(hand_lean) * cos(hand_around)]
+  // the same, swung round the knuckle
+  let h_z = [h_z0[0] * cb - (1) * h_z0[1] * sb, (1) * h_z0[0] * sb + h_z0[1] * cb, h_z0[2]]
+  let h_x = [h_x0[0] * cb - (1) * h_x0[1] * sb, (1) * h_x0[0] * sb + h_x0[1] * cb, h_x0[2]]
+  let h_xt = [h_xt0[0] * cb - (1) * h_xt0[1] * sb, (1) * h_xt0[0] * sb + h_xt0[1] * cb, h_xt0[2]]
+  let h_seat = [knuckle + h_s * cb - (1) * h_y0 * sb, (1) * h_s * sb + h_y0 * cb, (r + h_lift) * cos(hand_around) - r]
+  let h_reach = (cos(abs(hand_turn)) + sin(abs(hand_turn))) / 2
+
+  // Tip button: where it sits on its own straight stretch of finger
+  let t_lift = floor + pocket / 2 / max(cos(abs(t_turn)), sin(abs(t_turn))) * sin(abs(tip_lean))
+  let t_y0 = (r + t_lift) * sin(tip_around)
+  // why: placed so the button stays where Jack put it along the board when the knuckle angle changes
+  let t_s = (tip_along - knuckle) / cb + (-1) * t_y0 * tb
+  let t_z0 = [sin(tip_lean), cos(tip_lean) * sin(tip_around), cos(tip_lean) * cos(tip_around)]
+  let t_x0 = [cos(tip_lean), -sin(tip_lean) * sin(tip_around), -sin(tip_lean) * cos(tip_around)]
+  let t_xt0 = [cos(t_turn) * cos(tip_lean), sin(t_turn) * cos(tip_around) - cos(t_turn) * sin(tip_lean) * sin(tip_around), -sin(t_turn) * sin(tip_around) - cos(t_turn) * sin(tip_lean) * cos(tip_around)]
+  // the same, swung round the knuckle
+  let t_z = [t_z0[0] * cb - (-1) * t_z0[1] * sb, (-1) * t_z0[0] * sb + t_z0[1] * cb, t_z0[2]]
+  let t_x = [t_x0[0] * cb - (-1) * t_x0[1] * sb, (-1) * t_x0[0] * sb + t_x0[1] * cb, t_x0[2]]
+  let t_xt = [t_xt0[0] * cb - (-1) * t_xt0[1] * sb, (-1) * t_xt0[0] * sb + t_xt0[1] * cb, t_xt0[2]]
+  let t_seat = [knuckle + t_s * cb - (-1) * t_y0 * sb, (-1) * t_s * sb + t_y0 * cb, (r + t_lift) * cos(tip_around) - r]
+  let t_reach = (cos(abs(tip_turn)) + sin(abs(tip_turn))) / 2
+
+  let x_start = h_seat[0] - pad * h_reach - 0.5 mm
+  let x_end = t_seat[0] + pad * t_reach + 0.5 mm
+  let x_mid = (h_seat[0] + t_seat[0]) / 2
+
+  // Where the pads' back edges are, seen from above, so the back strap slot sits right behind them
+  let h_in_x = h_seat[0] + h * (cos(hand_turn) - sin(hand_turn))
+  let h_in_y = h_seat[1] + cos(hand_around) * (h * (sin(hand_turn) + cos(hand_turn)) + max(0 mm, h_in_x - x_mid + slot_l / 2) * tan(abs(hand_turn)))
+  let h_out_y = h_seat[1] + cos(hand_around) * h * (cos(hand_turn) - sin(hand_turn))
+  let t_in_x = t_seat[0] - h * (cos(tip_turn) + sin(tip_turn))
+  let t_in_y = t_seat[1] + cos(tip_around) * (h * (cos(tip_turn) - sin(tip_turn)) + max(0 mm, x_mid + slot_l / 2 - t_in_x) * tan(abs(tip_turn)))
+  let t_out_y = t_seat[1] + cos(tip_around) * h * (cos(tip_turn) + sin(tip_turn))
+  let back_slot_y = max(h_in_y, t_in_y) + 1 mm
+
+  // Where the front trim starts at each end, just under the pads' outer front corners
+  let front_bottom = rr * cos(front_slot + 4.3 mm / rr * 1 rad) - r
+  let h_front_z = rr * cos(hand_around - atan2(h * (sin(h_turn) + cos(h_turn)), r + h_lift)) - r - 1 mm
+  let t_front_z = rr * cos(tip_around - atan2(h * (cos(t_turn) - sin(t_turn)), r + t_lift)) - r - 1 mm
+
+  let hx = x_start - 4 mm
+  let tx = x_end + 4 mm
+  let saddle = formula(y, is: move(ellipse(2 * rr / cb, 2 * rr), by: [y, -r]) & rect(8 * r, shell - front_bottom + 6 mm, center: [0, (shell + front_bottom - 6 mm) / 2]))
+  let bore = formula(y, is: move(ellipse(2 * r / cb, 2 * r), by: [y, -r]))
+
+  // Saddle shell in two straight stretches that meet at the knuckle, reaching down the front as far as the strap slot
+  sketch knuckle_plan on yz(knuckle) { outline = saddle(0 mm) }
+  sketch hand_end_plan on yz(hx) { outline = saddle(-(knuckle - hx) * tb) }
+  sketch tip_end_plan on yz(tx) { outline = saddle(-(tx - knuckle) * tb) }
+  hand_body = loft([hand_end_plan, knuckle_plan])
+  tip_body = loft([knuckle_plan, tip_end_plan])
+
+  // why: Jack asked for the outline to follow the buttons, with rounded corners, and the back trimmed right up to them
+  sketch outline_plan on xy {
+    keep_area = round(offset(
+      move(circle(d: pad), by: [h_seat[0], h_seat[1]])
+      + move(circle(d: pad), by: [t_seat[0], t_seat[1]])
+      + rect(slot_l + 2 mm, back_slot_y + 3.6 mm - min(h_seat[1], t_seat[1]), center: [x_mid, (back_slot_y + 3.6 mm + min(h_seat[1], t_seat[1])) / 2])
+      + polygon([
+        [h_seat[0] - h * (cos(hand_turn) + sin(hand_turn)), h_seat[1] + h * (cos(hand_turn) - sin(hand_turn))],
+        [x_mid - slot_l / 2 - 1 mm, back_slot_y + 3.6 mm],
+        [x_mid + slot_l / 2 + 1 mm, back_slot_y + 3.6 mm],
+        [t_seat[0] + h * (cos(tip_turn) - sin(tip_turn)), t_seat[1] + h * (cos(tip_turn) + sin(tip_turn))],
+        [t_seat[0], t_seat[1]],
+        [h_seat[0], h_seat[1]]])
+      + rect(2 * tab_half - 4 mm, 80 mm, center: [x_mid, max(h_seat[1], t_seat[1]) - 40 mm]), hug), corner_r)
+  }
+  outline_trim = cut(outline_plan, outside: true)
+
+  // why: Jack asked for the front strap bar to run straight across the knuckle, so the strap lies flat
+  let bar_y = -max(0 mm, tab_half * tb) - 0.3 mm
+  sketch bar_plan on yz(x_mid - tab_half) {
+    bar_ring = (move(circle(r: rr), by: [bar_y, -r]) - move(circle(r: r), by: [bar_y, -r])) & rect(4 * r, rr * cos(front_slot - 12 deg) - r - front_bottom, center: [bar_y - 2 * r, (rr * cos(front_slot - 12 deg) - r + front_bottom) / 2])
+  }
+  straight_bar = extrude(bar_plan, 2 * tab_half)
+
+  // why: Jack asked for the front corners taken off, leaving a rounded tab for the strap
+  sketch front_plan on xz(60 mm) {
+    cutter = rect(300 mm, 300 mm) - round(polygon([[hx - 2 mm, 60 mm], [hx - 2 mm, h_front_z], [x_mid - tab_half, front_bottom], [x_mid + tab_half, front_bottom], [tx + 2 mm, t_front_z], [tx + 2 mm, 60 mm]]), corner_r)
+  }
+  front_trim = cut(front_plan, depth: 60 mm)
+
+  // Pads that rise from the shell to carry each button where it was placed
+  frame hand_base = place(origin: [h_seat[0] - (h_lift + sink) * h_z[0], h_seat[1] - (h_lift + sink) * h_z[1], h_seat[2] - (h_lift + sink) * h_z[2]], z: h_z, x: h_x)
+  sketch hand_pad_plan on hand_base { outline = circle(d: pad) }
+  hand_pad = extrude(hand_pad_plan, h_lift + sink + pocket_depth)
+  frame tip_base = place(origin: [t_seat[0] - (t_lift + sink) * t_z[0], t_seat[1] - (t_lift + sink) * t_z[1], t_seat[2] - (t_lift + sink) * t_z[2]], z: t_z, x: t_x)
+  sketch tip_pad_plan on tip_base { outline = circle(d: pad) }
+  tip_pad = extrude(tip_pad_plan, t_lift + sink + pocket_depth)
+
+  // why: Jack asked for one cable entry between the buttons, behind them, with a hidden wire run to each switch in place of the open cutouts
+  let e_pt = [x_mid, back_slot_y - 1.6 mm - entry_len * cos(entry_tilt), 2.4 mm]
+  let b_pt = [x_mid, back_slot_y - 1.6 mm, 2.4 mm + entry_len * sin(entry_tilt)]
+  let hs_pt = [h_seat[0] - 0.3 mm * h_z[0], h_seat[1] - 0.3 mm * h_z[1], h_seat[2] - 0.3 mm * h_z[2]]
+  let ts_pt = [t_seat[0] - 0.3 mm * t_z[0], t_seat[1] - 0.3 mm * t_z[1], t_seat[2] - 0.3 mm * t_z[2]]
+  // why: Jack asked for each switch turned square to its wire run
+  let h_c = [((e_pt[1] - hs_pt[1]) * h_z[2] - (e_pt[2] - hs_pt[2]) * h_z[1]), ((e_pt[2] - hs_pt[2]) * h_z[0] - (e_pt[0] - hs_pt[0]) * h_z[2]), ((e_pt[0] - hs_pt[0]) * h_z[1] - (e_pt[1] - hs_pt[1]) * h_z[0])]
+  let h_cl = sqrt(h_c[0] * h_c[0] + h_c[1] * h_c[1] + h_c[2] * h_c[2])
+  let h_sx = [h_c[0] / h_cl, h_c[1] / h_cl, h_c[2] / h_cl]
+  // why: Jack asked for each switch turned square to its wire run
+  let t_c = [((e_pt[1] - ts_pt[1]) * t_z[2] - (e_pt[2] - ts_pt[2]) * t_z[1]), ((e_pt[2] - ts_pt[2]) * t_z[0] - (e_pt[0] - ts_pt[0]) * t_z[2]), ((e_pt[0] - ts_pt[0]) * t_z[1] - (e_pt[1] - ts_pt[1]) * t_z[0])]
+  let t_cl = sqrt(t_c[0] * t_c[0] + t_c[1] * t_c[1] + t_c[2] * t_c[2])
+  let t_sx = [t_c[0] / t_cl, t_c[1] / t_cl, t_c[2] / t_cl]
+  hand_spine = tube(along: [e_pt, hs_pt], d: wire_d + 2.4 mm)
+  tip_spine = tube(along: [e_pt, ts_pt], d: wire_d + 2.4 mm)
+
+  // Channel for the finger, bent at the knuckle
+  sketch knuckle_bore_plan on yz(knuckle) { outline = bore(0 mm) }
+  sketch hand_bore_plan on yz(hx - 15 mm) { outline = bore(-(knuckle - hx + 15 mm) * tb) }
+  sketch tip_bore_plan on yz(tx + 15 mm) { outline = bore(-(tx + 15 mm - knuckle) * tb) }
+  hand_channel = cut(loft: [hand_bore_plan, knuckle_bore_plan])
+  tip_channel = cut(loft: [knuckle_bore_plan, tip_bore_plan])
+
+  // Clear way for the strap under the straight bar and up into its slot
+  sketch strap_way_plan on yz(x_mid + slot_l / 2 + 0.5 mm) {
+    way = move(circle(r: r), by: [bar_y, -r]) & rect(4 * r, 40 mm, center: [bar_y - 2 * r, rr * cos(front_slot - 5 deg) - r - 20 mm])
+  }
+  strap_way = cut(strap_way_plan, depth: slot_l + 1 mm)
+  // why: Jack asked for these edges rounded, so the strap has nothing sharp to rub on
+  strap_way_soft = fillet(edges(strap_way), 0.8 mm)
+
+  // Strap slots in the body itself: one behind the buttons, one in the front tab
+  sketch back_slot_plan on xy(20 mm) { back_slot = rect(slot_l, 2.6 mm, center: [x_mid, back_slot_y + 1.3 mm], corner: 1 mm) }
+  back_slot = cut(back_slot_plan, depth: 40 mm)
+  frame front_slot_place = place(origin: [x_mid, bar_y - (rr + 6 mm) * sin(front_slot), (rr + 6 mm) * cos(front_slot) - r], z: [0, -sin(front_slot), cos(front_slot)], x: [1, 0, 0])
+  sketch front_slot_plan on front_slot_place { front_slot_hole = rect(slot_l, 2.6 mm, corner: 1 mm) }
+  front_strap_slot = cut(front_slot_plan, depth: shell + 9 mm)
+
+  // why: Jack asked for the button holders blended into the body all the way round
+  hand_pad_blend = fillet(edges(hand_pad.sides, hand_body, concave), blend_r)
+  tip_pad_blend = fillet(edges(tip_pad.sides, tip_body, concave), blend_r)
+
+  // Pockets for the glued-in buttons, cut clear of everything above
+  frame hand_top = place(origin: [h_seat[0] + above * h_z[0], h_seat[1] + above * h_z[1], h_seat[2] + above * h_z[2]], z: h_z, x: h_x)
+  sketch hand_pocket_plan on hand_top { outline = circle(d: pocket) }
+  hand_pocket = cut(hand_pocket_plan, depth: above)
+  let h_yt = [h_z[1] * h_xt[2] - h_z[2] * h_xt[1], h_z[2] * h_xt[0] - h_z[0] * h_xt[2], h_z[0] * h_xt[1] - h_z[1] * h_xt[0]]
+  frame tip_top = place(origin: [t_seat[0] + above * t_z[0], t_seat[1] + above * t_z[1], t_seat[2] + above * t_z[2]], z: t_z, x: t_x)
+  sketch tip_pocket_plan on tip_top { outline = circle(d: pocket) }
+  tip_pocket = cut(tip_pocket_plan, depth: above)
+  let t_yt = [t_z[1] * t_xt[2] - t_z[2] * t_xt[1], t_z[2] * t_xt[0] - t_z[0] * t_xt[2], t_z[0] * t_xt[1] - t_z[1] * t_xt[0]]
+
+  // why: Jack asked for a round on the outline's top and bottom edges
+  rim_top = fillet(edges(outline_trim, hand_body + tip_body), edge_r)
+  rim_bottom = fillet(edges(outline_trim, hand_channel + tip_channel), edge_r)
+
+  frame hand_seat = place(origin: h_seat, z: h_z, x: h_xt)
+  frame tip_seat = place(origin: t_seat, z: t_z, x: t_xt)
+  let cap_lift = 1.5 mm + 0.2 mm - switch_drop
+  // Switch pocket under each cap, with room for the legs and a channel for its wires out to the cord exit; fill with potting once wired
+  frame hand_sw = place(origin: h_seat, z: h_z, x: h_sx)
+  sketch hand_switch_plan on hand_sw { outline = rect(switch_size + 0.4 mm, switch_size + 0.4 mm, corner: 0.5 mm) + rect(switch_size + 3 mm, switch_size - 0.4 mm) }
+  hand_switch_pocket = cut(hand_switch_plan, depth: switch_drop)
+  frame hand_switch_seat = place(origin: [h_seat[0] - switch_drop * h_z[0], h_seat[1] - switch_drop * h_z[1], h_seat[2] - switch_drop * h_z[2]], z: h_z, x: h_sx)
+  frame hand_cap_seat = place(origin: [h_seat[0] + cap_lift * h_z[0], h_seat[1] + cap_lift * h_z[1], h_seat[2] + cap_lift * h_z[2]], z: h_z, x: h_xt)
+  // Switch pocket under each cap, with room for the legs and a channel for its wires out to the cord exit; fill with potting once wired
+  frame tip_sw = place(origin: t_seat, z: t_z, x: t_sx)
+  sketch tip_switch_plan on tip_sw { outline = rect(switch_size + 0.4 mm, switch_size + 0.4 mm, corner: 0.5 mm) + rect(switch_size + 3 mm, switch_size - 0.4 mm) }
+  tip_switch_pocket = cut(tip_switch_plan, depth: switch_drop)
+  frame tip_switch_seat = place(origin: [t_seat[0] - switch_drop * t_z[0], t_seat[1] - switch_drop * t_z[1], t_seat[2] - switch_drop * t_z[2]], z: t_z, x: t_sx)
+  frame tip_cap_seat = place(origin: [t_seat[0] + cap_lift * t_z[0], t_seat[1] + cap_lift * t_z[1], t_seat[2] + cap_lift * t_z[2]], z: t_z, x: t_xt)
+  // The cable socket and the two wire runs; strip the jacket back, feed a pair to each switch, then fill the socket with potting
+  let b_out = [b_pt[0], b_pt[1] + cos(entry_tilt) * 2 mm, b_pt[2] + sin(entry_tilt) * 2 mm]
+  let cable_socket_len = sqrt((b_out[0] - e_pt[0]) * (b_out[0] - e_pt[0]) + (b_out[1] - e_pt[1]) * (b_out[1] - e_pt[1]) + (b_out[2] - e_pt[2]) * (b_out[2] - e_pt[2]))
+  frame cable_socket_start = place(origin: b_out, z: [(b_out[0] - e_pt[0]) / cable_socket_len, (b_out[1] - e_pt[1]) / cable_socket_len, (b_out[2] - e_pt[2]) / cable_socket_len])
+  sketch cable_socket_plan on cable_socket_start { bore = circle(d: cable_d + 0.3 mm) }
+  cable_socket = cut(cable_socket_plan, depth: cable_socket_len)
+  let hand_run_len = sqrt((e_pt[0] - hs_pt[0]) * (e_pt[0] - hs_pt[0]) + (e_pt[1] - hs_pt[1]) * (e_pt[1] - hs_pt[1]) + (e_pt[2] - hs_pt[2]) * (e_pt[2] - hs_pt[2]))
+  frame hand_run_start = place(origin: e_pt, z: [(e_pt[0] - hs_pt[0]) / hand_run_len, (e_pt[1] - hs_pt[1]) / hand_run_len, (e_pt[2] - hs_pt[2]) / hand_run_len])
+  sketch hand_run_plan on hand_run_start { bore = circle(d: wire_d) }
+  hand_run = cut(hand_run_plan, depth: hand_run_len)
+  let tip_run_len = sqrt((e_pt[0] - ts_pt[0]) * (e_pt[0] - ts_pt[0]) + (e_pt[1] - ts_pt[1]) * (e_pt[1] - ts_pt[1]) + (e_pt[2] - ts_pt[2]) * (e_pt[2] - ts_pt[2]))
+  frame tip_run_start = place(origin: e_pt, z: [(e_pt[0] - ts_pt[0]) / tip_run_len, (e_pt[1] - ts_pt[1]) / tip_run_len, (e_pt[2] - ts_pt[2]) / tip_run_len])
+  sketch tip_run_plan on tip_run_start { bore = circle(d: wire_d) }
+  tip_run = cut(tip_run_plan, depth: tip_run_len)
+}

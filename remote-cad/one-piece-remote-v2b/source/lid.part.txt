@@ -1,0 +1,58 @@
+partdown 3
+part "Back cover" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#e8975a"
+  made by print(process: "SLA")
+  or made by print(walls: 3, infill: 100), material "PETG"
+
+  // rough: the sizes down to the end rounding match the body; change them together
+  param channel_d = 22 mm in 18..28 mm "Ring size (inside diameter)"
+  param button = 18 mm in 16..18.5 mm "Button body size, measured"
+  param cell_l = 17 mm in 10..24 mm "Battery size along the finger"
+  param cell_w = 30 mm in 20..34 mm "Battery size across the finger"
+  param bay_d = 5.2 mm in 5..9 mm "Depth of the bay for the board and battery"
+  param lid_t = 2.2 mm in 1.8..3 mm "Back cover thickness"
+  param wall = 1.3 mm in 1..2 mm "Outer wall thickness"
+  param end_round = 2 mm in 0.5..2.4 mm "Rounding at the two ends"
+  let r = channel_d / 2
+  let fit = 0.3 mm
+  let board_w = 17.8 mm
+  let pocket = button + fit
+  // why: whichever needs more length wins, the two buttons side by side or the battery beside the board
+  let len = max(2 * pocket + 3 * wall, cell_l + board_w + 1.6 mm + 2 * wall)
+  let seat_z = r + 1 mm
+  let top_z = seat_z + 6.8 mm
+  let pod_y0 = r + 1 mm
+  let split_y = pod_y0 + bay_d
+  let back = split_y + lid_t
+  let pod_w = cell_w + 0.6 mm + 2 * wall
+  let pod_lo = top_z - pod_w
+  let pod_zc = top_z - pod_w / 2
+
+  // the two small switches sit in the free corner above the board
+  let sw2_z = pod_lo + 26.8 mm
+  let sw2_x = len / 2 - wall - 9 mm
+  let sw2_gap = 8.6 mm
+  let ant_z = pod_lo + wall + 10.6 mm
+  // The same outer shape as the body, so the rounding runs on across the joint
+  sketch form_plan on yz(-len / 2) { outline = rect(back - 8 mm, pod_w, corner: [3 mm, 3 mm, 4 mm, 3 mm], center: [(back + 8 mm) / 2, pod_zc]) }
+  form = extrude(form_plan, len)
+  end_soft = fillet(edges(form.start) + edges(form.end), end_round)
+  // Everything on the finger side of the joint belongs to the body
+  frame split_at = place(origin: [0 mm, split_y, 0 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch split_plan on split_at { all = rect(200 mm, 200 mm) }
+  joint_cut = cut(split_plan, depth: 40 mm)
+  // why: the stick-on antenna lies in here, as far from the hand and the battery as it can be
+  frame pocket_at = place(origin: [0 mm, split_y, pod_zc], z: [0, -1, 0], x: [1, 0, 0])
+  sketch pocket_plan on pocket_at { hole = rect(len - 2 * wall, 20.8 mm, corner: 1 mm, center: [0 mm, ant_z - pod_zc]) }
+  antenna_pocket = cut(pocket_plan, depth: 0.8 mm)
+  // why: the small buttons poke through here, trapped by their skirts and level with the cover so they are hard to bump
+  sketch button_plan on pocket_at { holes = circle(d: 6 mm, center: [sw2_x - sw2_gap / 2, sw2_z - pod_zc]) + circle(d: 6 mm, center: [sw2_x + sw2_gap / 2, sw2_z - pod_zc]) }
+  button_holes = cut(button_plan, depth: 10 mm)
+  sketch skirt_plan on pocket_at { wells = circle(d: 7.8 mm, center: [sw2_x - sw2_gap / 2, sw2_z - pod_zc]) + circle(d: 7.8 mm, center: [sw2_x + sw2_gap / 2, sw2_z - pod_zc]) }
+  skirt_wells = cut(skirt_plan, depth: 0.9 mm)
+  // why: this rib drops inside the top wall, so the cover finds its place before it is glued or taped
+  sketch rib_plan on pocket_at { rib = rect(len - 2 * wall - 6 mm, 1.2 mm, center: [0 mm, pod_w / 2 - wall - 0.75 mm]) }
+  rib = extrude(rib_plan, 0.8 mm)
+  frame base = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

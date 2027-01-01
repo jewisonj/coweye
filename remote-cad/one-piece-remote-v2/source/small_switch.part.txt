@@ -1,0 +1,15 @@
+partdown 3
+part "Tact switch 6 mm" {
+  material "ABS"
+  color "#2b2d31"
+  bought
+  designation "Tactile push button switch, 6 x 6 x 5 mm, 4 legs"
+
+  // Jack's size: 6 x 6 mm body, 5 mm to the top of the plunger
+  sketch body_plan on xy { outline = rect(6 mm, 6 mm, corner: 0.3 mm) }
+  body = extrude(body_plan, 3.5 mm)
+  // rough: 3.5 mm plunger
+  sketch plunger_plan on body.top { top = circle(d: 3.5 mm) }
+  plunger = extrude(plunger_plan, 1.5 mm)
+  frame base = place(body.bottom, at: [0, 0])
+}
