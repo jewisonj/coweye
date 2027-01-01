@@ -1,4 +1,6 @@
-# One-piece finger remote, concept v2 (2026-12-31) - CURRENT
+# One-piece finger remote, v2 - FROZEN 2027-01-01, being printed
+
+Do not change these files or the live model (version 1798769764-f8fc). New work goes in a new revision folder and a new model. The version with the bought square buttons is `../one-piece-remote-v2b/`.
 
 The whole remote on one finger: no wrist pack, no cord, no strap. An open ring holds it on, and the button holder and battery box share one rounded shape. Supersedes `../one-piece-remote-v1/`.
 
@@ -26,4 +28,4 @@ The lid has a rib along its top edge that locates it; glue or tape it. Bend the 
 - Guesses to measure: ring size, small switch plunger (3.5 mm across, 5 mm total height), which side is the back of the finger.
 - The stock XIAO ESP32-C3 charger is too strong for a 150 mAh cell. Do not charge the cell from it unchanged.
 - Antenna range is untested, there are no seals, and the sleep, speed and off/on firmware for this remote is not written.
-- Not printed or fit-checked. Have someone qualified check the design before it is used.
+- Being printed; not fit-checked yet. Have someone qualified check the design before it is used.

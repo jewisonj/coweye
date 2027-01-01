@@ -1,0 +1,20 @@
+partdown 3
+part "Stick-on push button" {
+  material "ABS"
+  color "#26282b"
+  bought
+  designation "Momentary surface-mount push button, 18 x 18 x 6 mm, pre-wired"
+
+  let size = 18 mm
+  // Housing, from the listing: 18 x 18 x 6 mm
+  sketch housing_plan on xy { outline = rect(size, size, corner: 2.5 mm) }
+  housing = extrude(housing_plan, 6 mm)
+  bevel = chamfer(edges(housing.end, housing.sides), 1.5 mm)
+  // 11 mm plunger
+  sketch plunger_plan on housing.top { cap = circle(d: 11 mm) }
+  plunger = extrude(plunger_plan, 1.2 mm)
+  plunger_rim = fillet(edges(plunger.end, plunger.sides), 0.6 mm)
+  // rough: the cable's outer jacket cut off just past the housing; only its thin wires go on into the trough
+  cable = tube(along: [[0, 8 mm, 1.6 mm], [0, 11.2 mm, 1.6 mm]], d: 2.6 mm)
+  frame base = place(housing.bottom, at: [0, 0])
+}
