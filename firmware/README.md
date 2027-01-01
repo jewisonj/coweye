@@ -322,3 +322,8 @@ source here, always the latest; older versions are in the git history, not in se
 - `coweye_head/motion.h`, `coweye_head/travel.h`, `coweye_head/head_buttons.h`, `coweye_remote/control_logic.h`: the behaviour rules, with no hardware code in them.
 - `tools/coweye_log.ps1`: the data logger for Windows.
 - `tests/`: PC tests for those two files and a browser test for the app.
+
+## Radio ranging test (`uwb_test/`)
+
+Separate test sketches for the UWB radios that will sense the horse for "cow mode": two wall units and a rider unit.
+They do not talk to the head. Wiring and test steps are in [uwb_test/README.md](uwb_test/README.md).
