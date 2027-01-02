@@ -8,7 +8,7 @@ part "Back cover" {
   // rough: the sizes down to the end rounding match the body; change them together
   param channel_d = 22 mm in 18..28 mm "Ring size (inside diameter)"
   param button = 18 mm in 16..18.5 mm "Button body size, measured"
-  param bay_w = 31 mm in 28..36 mm "Width of the bay inside, across the finger"
+  param bay_w = 31.8 mm in 28..36 mm "Width of the bay inside, across the finger"
   param bay_d = 11.6 mm in 11.6..16 mm "Depth of the bay for the battery and the boards"
   param lid_t = 2.2 mm in 1.8..3 mm "Back cover thickness"
   param wall = 1.3 mm in 1..2 mm "Outer wall thickness"
@@ -28,9 +28,9 @@ part "Back cover" {
   let pod_zc = top_z - pod_w / 2
 
   // the two back switches stand above the board, clear of the battery
-  let sw2_z = pod_lo + 28.7 mm
-  let sw2_x = len / 2 - wall - 8.5 mm
-  let sw2_gap = 8.3 mm
+  let sw2_z = pod_lo + 29.8 mm
+  let sw2_x = 4.6 mm
+  let sw2_gap = 8 mm
   let ant_z = pod_lo + wall + 10.6 mm
   // The same outer shape as the body, so the rounding runs on across the joint
   sketch form_plan on yz(-len / 2) { outline = rect(back - 8 mm, pod_w, corner: [3 mm, 3 mm, 4 mm, 3 mm], center: [(back + 8 mm) / 2, pod_zc]) }

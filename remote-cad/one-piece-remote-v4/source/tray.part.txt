@@ -16,7 +16,7 @@ part "Board tray" {
   sketch stop_plan on plate.top { stop = rect(14 mm, 1 mm, center: [9.65 mm, -9.1 mm]) }
   stop = extrude(stop_plan, 1.6 mm)
   // why: the radio board rests on its two long edges, clear of the small parts and pin stubs on its back
-  sketch uwb_plan on plate.top { rails = rect(1 mm, 20 mm, center: [-17.6 mm, 1 mm]) + rect(1 mm, 20 mm, center: [-1.6 mm, 1 mm]) }
+  sketch uwb_plan on plate.top { rails = rect(1 mm, 20 mm, center: [-18.1 mm, 1 mm]) + rect(1 mm, 20 mm, center: [-2.1 mm, 1 mm]) }
   uwb_rails = extrude(uwb_plan, 1 mm)
   // why: a ridge between the two boards
   sketch ridge_plan on plate.top { ridge = rect(0.8 mm, 14 mm, center: [-0.2 mm, 2 mm]) }

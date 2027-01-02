@@ -7,7 +7,7 @@ part "One-piece remote body, slimmer back" {
 
   param channel_d = 22 mm in 18..28 mm "Ring size (inside diameter)"
   param button = 18 mm in 16..18.5 mm "Button body size, measured"
-  param bay_w = 31 mm in 28..36 mm "Width of the bay inside, across the finger"
+  param bay_w = 31.8 mm in 28..36 mm "Width of the bay inside, across the finger"
   param bay_d = 11.6 mm in 11.6..16 mm "Depth of the bay for the battery and the boards"
   param lid_t = 2.2 mm in 1.8..3 mm "Back cover thickness"
   param wall = 1.3 mm in 1..2 mm "Outer wall thickness"
@@ -37,9 +37,12 @@ part "One-piece remote body, slimmer back" {
   let pod_lo = top_z - pod_w
   let pod_zc = top_z - pod_w / 2
   // the two back switches stand above the board, clear of the battery
-  let sw2_z = pod_lo + 28.7 mm
-  let sw2_x = len / 2 - wall - 8.5 mm
-  let sw2_gap = 8.3 mm
+  let sw2_z = pod_lo + 29.8 mm
+  // why: Jack wants these in the middle; the radio board's antenna end stops them 4.6 mm short of it
+  let sw2_x = 4.6 mm
+  let sw2_gap = 8 mm
+  // the fingertip button's cable passes beside the switch posts
+  let tip_wire_x = 15.4 mm
   let ant_z = pod_lo + wall + 10.6 mm
   let ro = r + ring_t
   // why: the front wall runs straight down into the ring, with no step between them
@@ -111,9 +114,12 @@ part "One-piece remote body, slimmer back" {
     tip_hole = rect(pocket, pocket, corner: 2.6 mm, center: [bx, 0 mm])
   }
   pockets = cut(pocket_plan, depth: rim_z - seat_z)
-  // why: a hidden trough behind both buttons takes their wires to the middle, so one hole serves all four
+  // why: a short trough behind each button lets its cable turn straight back into the box
   frame trough_at = place(origin: [0 mm, ty - 0.5 mm, seat_z + 1.6 mm], z: [0, -1, 0], x: [1, 0, 0])
-  sketch trough_plan on trough_at { run = rect(2 * bx + 4 mm, 3.2 mm, corner: 0.8 mm) }
+  sketch trough_plan on trough_at {
+    hand_run = rect(4 mm, 3.2 mm, corner: 0.8 mm, center: [-bx, 0 mm])
+    tip_run = rect(tip_wire_x - bx + 3.8 mm, 3.2 mm, corner: 0.8 mm, center: [(bx + tip_wire_x) / 2, 0 mm])
+  }
   trough = cut(trough_plan, depth: trough_w + 0.5 mm)
   // why: the cable cannot bend under the trough's roof as the button goes in, so each one drops through a notch from above, filled with glue afterwards
   frame notch_at = place(origin: [0 mm, ty + trough_w / 2 - 0.5 mm, top_z + 1 mm], z: [0, 0, 1], x: [1, 0, 0])
@@ -125,11 +131,14 @@ part "One-piece remote body, slimmer back" {
 
   // Open bay for the battery and the radio board, side by side
   frame bay_at = place(origin: [0 mm, split_y, pod_zc], z: [0, 1, 0], x: [1, 0, 0])
-  sketch bay_plan on bay_at { hole = rect(len - 2 * wall, pod_w - 2 * wall, corner: 1.5 mm) }
+  sketch bay_plan on bay_at { hole = rect(len - 2 * wall, pod_w - 2 * wall, corner: 0.8 mm) }
   bay = cut(bay_plan, depth: bay_d)
-  // why: both button cables pass here side by side, into the free strip beside the battery, so there is no outside cord
-  frame wire_at = place(origin: [-1.1 mm, ty + trough_w - 0.5 mm, seat_z + 1.6 mm], z: [0, -1, 0], x: [1, 0, 0])
-  sketch wire_plan on wire_at { hole = rect(5.6 mm, 3.2 mm, corner: 0.8 mm) }
+  // why: each button cable goes straight back into the free strip beside the battery, so there is no outside cord
+  frame wire_at = place(origin: [0 mm, ty + trough_w - 0.5 mm, seat_z + 1.6 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch wire_plan on wire_at {
+    hand_wire = rect(3.4 mm, 3.2 mm, corner: 0.8 mm, center: [-bx, 0 mm])
+    tip_wire = rect(3.4 mm, 3.2 mm, corner: 0.8 mm, center: [tip_wire_x, 0 mm])
+  }
   wire_hole = cut(wire_plan, depth: pod_y0 - ty - trough_w + 1 mm)
   // why: a press on a stem lands on a solid post standing on the floor of the bay, not on the battery or the cover
   frame small_at = place(origin: [sw2_x, pod_y0, sw2_z], z: [0, 1, 0], x: [1, 0, 0])
@@ -150,7 +159,7 @@ part "One-piece remote body, slimmer back" {
   frame cell_seat = place(origin: [0 mm, pod_y0 + 0.2 mm, pod_lo + wall + 12.8 mm], z: [0, 1, 0], x: [1, 0, 0])
   frame tray_seat = place(origin: [0 mm, tray_y, pod_lo + wall + 12.8 mm], z: [0, 1, 0], x: [1, 0, 0])
   frame board_seat = place(origin: [board_x, xiao_y, pod_lo + wall + 10.7 mm], z: [0, 1, 0], x: [0, 0, -1])
-  frame uwb_seat = place(origin: [-board_x + 0.05 mm, uwb_y, pod_zc], z: [0, 1, 0], x: [1, 0, 0])
+  frame uwb_seat = place(origin: [-board_x - 0.45 mm, uwb_y, pod_zc - 0.5 mm], z: [0, 1, 0], x: [1, 0, 0])
   frame antenna_seat = place(origin: [0 mm, split_y + 0.6 mm, ant_z], z: [0, 1, 0], x: [1, 0, 0])
   frame up_seat = place(origin: [sw2_x + sw2_gap / 2, sw2_y, sw2_z], z: [0, 1, 0], x: [1, 0, 0])
   frame down_seat = place(origin: [sw2_x - sw2_gap / 2, sw2_y, sw2_z], z: [0, 1, 0], x: [1, 0, 0])
