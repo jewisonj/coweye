@@ -15,7 +15,7 @@ not yet on hardware, and no board has been ordered.
 | Prototype carrier board | **Rev C** | `pcb/carrier/revC/` | Round 90 mm 2-layer board the prototype modules solder onto; mounts on the motor with the encoder under it, slot under the G2 power holes. Drawn, not yet ordered. |
 | Head enclosure CAD | **v4** | `head-cad/v4/` | Drawn around the rev A board; not yet updated for rev B. |
 | Firmware (head + remote) | **0.4.0** | `firmware/` | Runs on the prototype hardware (DevKitC + Pololu G2). Not yet ported to the rev B board. History in `firmware/CHANGELOG.md`. |
-| Remote CAD | **one-piece v4**, finger holder **proto 2B**, wrist pack **v2** | `remote-cad/` | Alternatives, not one set: the one-piece remote replaces the holder and pack. One-piece v4 holds a bigger battery and the UWB radio, not yet printed; v3 is the thicker first try, being printed; v2b was printed and its ring fits. |
+| Remote CAD | **one-piece v4**, finger holder **proto 2B**, wrist pack **v2** | `remote-cad/` | Alternatives, not one set: the one-piece remote replaces the holder and pack. One-piece v4 holds a bigger battery and the UWB radio, and is locked for printing; v3 is the thicker first try; v2b was printed and its ring fits. |
 | Phone app | cache `coweye-v3` | `firmware/app/` | Published automatically, see below. |
 
 The rule in every folder: each revision has its own subfolder, the README at the top says which one is
