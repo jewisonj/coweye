@@ -1,0 +1,18 @@
+partdown 3
+part "Tact switch 6 mm, long stem" {
+  material "ABS"
+  color "#2b2d31"
+  bought
+  designation "Tactile push button switch, 6 x 6 x 8 mm, 4 through-hole legs"
+
+  param stem_h = 8 mm in 7.5..8.5 mm "Height to the top of the stem"
+  sketch body_plan on xy { outline = rect(6 mm, 6 mm, corner: 0.3 mm) }
+  body = extrude(body_plan, 3.5 mm)
+  // rough: 3.5 mm stem
+  sketch stem_plan on body.top { top = circle(d: 3.5 mm) }
+  stem = extrude(stem_plan, stem_h - 3.5 mm)
+  // why: the legs are folded up against the sides, so no sharp end points at the battery
+  sketch legs_plan on xy { legs = rect(0.5 mm, 0.7 mm, center: [3.25 mm, 2.25 mm]) + rect(0.5 mm, 0.7 mm, center: [3.25 mm, -2.25 mm]) + rect(0.5 mm, 0.7 mm, center: [-3.25 mm, 2.25 mm]) + rect(0.5 mm, 0.7 mm, center: [-3.25 mm, -2.25 mm]) }
+  legs = extrude(legs_plan, 3 mm)
+  frame base = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

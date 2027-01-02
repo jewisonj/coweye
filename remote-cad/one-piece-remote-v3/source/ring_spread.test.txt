@@ -1,0 +1,46 @@
+{
+ "title": "Ring opened 2 mm",
+ "format": "5.163",
+ "target": 1.5,
+ "body": "body",
+ "inputs": [
+  "body.channel_d",
+  "body.ring_t",
+  "body.ring_w",
+  "body.gap"
+ ],
+ "partMaterial": "Tough resin",
+ "madeFor": {
+  "loads": "source=d1y14p2b2166136261;axis=z;parts=4w1e5,1,1 5cmzm,2,2 6rznd,1,1 bpv4o,1,1 r7baz,1,1 rvfg0,1,1 u4t2g,1,1 yk7b0,2,2;4w1e5:contact=-20.3,20.3,-20.3,20.3 -12.8,25,24.2,25 -14.4,18.8,-14.3,18.4;5cmzm:contact=-20.3,20.3,2.8,11.1,9.8,18.1 -12.8,25,20.4,20.4,25,25 -14.4,18.8,10.9,10.9,16.9,16.9;6rznd:contact=-20.3,20.3,0.8,18.5 -12.8,25,19.6,24 -14.4,18.8,-14.2,8.1;bpv4o:contact=-20.3,20.3,-18.3,18.3 -12.8,25,12.2,18.2 -14.4,18.8,-12.8,12.2;r7baz:contact=-20.3,20.3,-18,18 -12.8,25,25,25 -14.4,18.8,-12.5,7.5;rvfg0:contact=-20.3,20.3,-18.6,18.6 -12.8,25,18.6,20.8 -14.4,18.8,-12.8,12.2;u4t2g:contact=-20.3,20.3,-18.6,-0.6 -12.8,25,19.6,23 -14.4,18.8,-8.9,17.1;yk7b0:contact=-20.3,20.3,-18.8,0.8,-0.8,18.8 -12.8,25,-10.5,-10.5,9.7,9.7 -14.4,18.8,12,12,18.8,18.8;yk7b0:material=ABS;body.channel_d @ body.channel_d:mm1:22 @ body.channel_d=22;body.ring_t @ body.ring_t:mm1:1.8 @ body.ring_t=1.8;body.ring_w @ body.ring_w:mm1:15 @ body.ring_w=15;body.gap @ body.gap:mm1:6.5 @ body.gap=6.5;#=1i0r30z",
+  "strength": "formed=",
+  "answer": "source=d1y14p2b2166136261;axis=z;solid=3461119493;strength=4280462421;up=[0,0,1];asked=1073294533;seconds=8",
+  "edges": "xutg5w=x 0~0 -19.55~19.55 middle max0:-0.5 min1:0.5,y 0~0 -11~11 near min2:0.75 min0:-5.5,z -11~-11 -11~11 near min:-11 min:-11|tip_cut convex [0,0,1] from [-7.5,-5.5,-12.2] to [-0.5,1.5,-10.33] 0t7z-m3x4-12-7j5q-@eikx|tip_cut convex [0,0,1] from [0.5,-5.5,-12.2] to [7.5,1.5,-10.33] 0t7z-s0yb-12-msm7-@op8q|bore_soft convex [-1,0,0] from [-0.5,0.75,-11.67] to [0.5,1.5,-10.97] 0t7z-eikz-153-bl1b-j7hu-@0z9j"
+ },
+ "partBox": [
+  [-20.25,-12.8,-14.4],
+  [20.25,25.02,18.8]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "loadDuration": "5 s",
+ "temperature": "25 °C",
+ "clamps": [
+  {
+   "name": "Held body",
+   "faces": [
+    "form flat [0,0,1] from [-18.25,11.05,18.8] to [18.25,23.2,18.8] 0t7z-o91d-100-iqm7-2rib-@76av",
+    "form flat [0,0,1] from [-8.2,-9.8,16.5] to [8.2,8.25,16.5] 0t7z-r8c9-12-yvsp-2rib-@o83k"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Knuckle",
+   "faces": [
+    "channel hole [-1,0,0] from [-19.55,-11,-11] to [19.55,11,11] 0t7z-lpm3-191-@6t4h"
+   ],
+   "spot": [0,0,"-11 mm"],
+   "force": [0,0,"-11.4 N"]
+  }
+ ]
+}

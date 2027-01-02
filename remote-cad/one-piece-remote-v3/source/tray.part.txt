@@ -1,0 +1,16 @@
+partdown 3
+part "Board tray" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#e8b48a"
+  made by print(process: "SLA")
+  or made by print(walls: 3, infill: 100), material "PETG"
+
+  // why: keeps the solder points of both boards off the soft battery
+  param plate_t = 1 mm in 0.8..1.5 mm "Plate thickness"
+  sketch plate_plan on xy { outline = rect(37.3 mm, 25 mm, corner: 1.5 mm) - rect(13 mm, 13 mm, corner: 1 mm, center: [9.65 mm, -1 mm]) }
+  plate = extrude(plate_plan, plate_t)
+  // why: a ridge between the boards, and one behind the XIAO that takes the push of the USB plug
+  sketch ridge_plan on plate.top { ridges = rect(0.7 mm, 16 mm, center: [0.1 mm, 0 mm]) + rect(14 mm, 1 mm, center: [9.65 mm, -9.2 mm]) }
+  ridges = extrude(ridge_plan, 1.2 mm)
+  frame base = place(plate.bottom, at: [0, 0])
+}
