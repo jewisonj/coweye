@@ -1,6 +1,15 @@
-// CowEye radio ranging test: RIDER unit.
+// CowEye radio ranging test: RIDER unit, and the optional FLAG unit.
 // Asks wall unit 1 and wall unit 2 for a distance in turn, as fast as they answer, works out where
 // it is (x along the wall, y out from the wall), prints it and broadcasts it over ESP-NOW.
+//
+// The same sketch runs the FLAG unit (the radio that rides on the flag line). Two units asking at
+// the same moment would spoil each other's readings, so they take turns: the rider measures most of
+// the time and hands the flag unit one turn in every FLAG_EVERY rounds. A flag unit that hears no
+// rider measures by itself, so it can be tested alone.
+//
+// BEFORE UPLOADING: leave UNIT_IS_FLAG at 0 for the rider unit. Set it to 1 for the flag unit.
+#define UNIT_IS_FLAG 0
+#define FLAG_EVERY 4             // rider unit: give the flag unit one turn in this many rounds
 //
 // Board: XIAO ESP32-C3 or XIAO ESP32-S3 (pick the right one in the IDE), or an ESP32-S3 DevKitC-1.
 // Core esp32 3.3.x. Wiring is in uwb_common.h and in ../README.md.
@@ -13,6 +22,9 @@
 #include "uwb_common.h"
 
 #define RANGE_TIMEOUT_MS 150     // give up on one request after this long
+#define FLAG_TURN_WAIT_MS 350     // rider: longest wait for the flag unit to finish its turn
+
+#define UNIT_NAME (UNIT_IS_FLAG ? "FLAG" : "RIDER")
 
 static Preferences prefs;
 static float gapCm = 1828.8f;            // distance between the two wall units (60 ft until set)
@@ -26,6 +38,27 @@ static float rateHz[2] = {0, 0};
 static int   lastRaw[2] = {-1, -1};      // last raw reading in cm, -1 = missed
 static int   lastRssi[2] = {0, 0};
 static uint16_t seq = 0;
+
+// Turn-taking and the other unit's latest result, filled in by the ESP-NOW receive callback.
+static volatile bool otherSeen = false;      // a packet from the other unit arrived
+static volatile bool myTurn = false;         // flag unit: the rider said "your turn"
+static volatile uint32_t otherSeenMs = 0;
+static UwbPkt otherPkt;
+
+static void onReceive(const esp_now_recv_info_t *info, const uint8_t *data, int len) {
+  (void)info;
+  if (len != (int)sizeof(UwbPkt)) return;
+  UwbPkt p;
+  memcpy(&p, data, sizeof(p));
+  if (p.magic != UWB_PKT_MAGIC) return;
+  if (p.unit == (UNIT_IS_FLAG ? UWB_UNIT_FLAG : UWB_UNIT_RIDER)) return;   // our own kind
+  otherPkt = p;
+  otherSeenMs = millis();
+  otherSeen = true;
+  if (UNIT_IS_FLAG && (p.flags & UWB_FLAG_YOUR_TURN)) myTurn = true;
+}
+
+static void pollSerial();
 
 // Calibration run: average a number of raw readings against a tape-measured distance.
 static int   calWall = -1, calN = 0;
@@ -104,14 +137,14 @@ static void handleLine(String s) {
 void setup() {
   Serial.begin(115200);
   delay(300);
-  Serial.printf("\nCowEye radio test " UWB_TEST_VERSION ": RIDER unit on a %s\n", UWB_BOARD_NAME);
+  Serial.printf("\nCowEye radio test " UWB_TEST_VERSION ": %s unit on a %s\n", UNIT_NAME, UWB_BOARD_NAME);
 
   prefs.begin("uwbtest", false);
   gapCm = prefs.getFloat("gap", gapCm);
   offCm[0] = prefs.getFloat("off1", 0);
   offCm[1] = prefs.getFloat("off2", 0);
 
-  bool ok = uwbSetup(true, UWB_ADDR_RIDER);
+  bool ok = uwbSetup(true, UNIT_IS_FLAG ? UWB_ADDR_FLAG : UWB_ADDR_RIDER);
   if (!ok) Serial.println("!! The radio module did not answer. Check the 5 wires: 3V3, GND, RXD, TXD, NRST.");
   uwbAT("AT+RSSI=1", 1);          // ask for signal strength with each distance (ignored if not supported)
 
@@ -122,6 +155,7 @@ void setup() {
     memcpy(peer.peer_addr, BROADCAST, 6);
     peer.channel = UWB_ESPNOW_CHANNEL;
     espnowOk = esp_now_add_peer(&peer) == ESP_OK;
+    esp_now_register_recv_cb(onReceive);
   }
   printSettings();
   help();
@@ -129,6 +163,12 @@ void setup() {
 }
 
 void loop() {
+#if UNIT_IS_FLAG
+  // Flag unit: measure when the rider hands over a turn. With no rider around, measure freely.
+  if (!myTurn && millis() - otherSeenMs < 1500) { pollSerial(); delay(1); return; }
+  myTurn = false;
+#endif
+
   // One round: wall 1, then wall 2.
   static const char *ADDR[2] = {UWB_ADDR_WALL1, UWB_ADDR_WALL2};
   float d[2] = {-1, -1};
@@ -162,6 +202,15 @@ void loop() {
 
   UwbPkt p = {};
   p.magic = UWB_PKT_MAGIC; p.seq = seq++; p.ms = millis();
+  p.unit = UNIT_IS_FLAG ? UWB_UNIT_FLAG : UWB_UNIT_RIDER;
+#if !UNIT_IS_FLAG
+  // Rider: offer the flag unit a turn every FLAG_EVERY rounds. If it has not answered three offers
+  // in a row, assume there is no flag unit and only offer every 3 s, so no time is wasted waiting.
+  static uint8_t flagNoShow = 0;
+  static uint32_t lastOfferMs = 0;
+  bool offer = (p.seq % FLAG_EVERY) == 0 && (flagNoShow < 3 || millis() - lastOfferMs > 3000);
+  if (offer) p.flags |= UWB_FLAG_YOUR_TURN;
+#endif
   p.d1_cm = d[0] >= 0 ? (int16_t)constrain(d[0], 0, 32000) : -1;
   p.d2_cm = d[1] >= 0 ? (int16_t)constrain(d[1], 0, 32000) : -1;
   p.x_cm = have ? (int16_t)constrain(x, -32000, 32000) : INT16_MIN;
@@ -178,6 +227,15 @@ void loop() {
     Serial.printf("%d,%d\n", lastRssi[0], lastRssi[1]);
   }
 
+#if !UNIT_IS_FLAG
+  if (offer && espnowOk) {
+    lastOfferMs = millis();
+    otherSeen = false;
+    while (!otherSeen && millis() - lastOfferMs < FLAG_TURN_WAIT_MS) { pollSerial(); delay(1); }
+    if (otherSeen) flagNoShow = 0; else if (flagNoShow < 3) flagNoShow++;
+  }
+#endif
+
   // Once a second: answers per second and misses, the first things this test is for.
   static uint32_t lastReport = 0, lastOk[2] = {0, 0}, lastMiss[2] = {0, 0};
   uint32_t now = millis();
@@ -189,7 +247,19 @@ void loop() {
                   rateHz[1], (unsigned long)(missCount[1] - lastMiss[1]));
     for (int w = 0; w < 2; w++) { lastOk[w] = okCount[w]; lastMiss[w] = missCount[w]; }
     lastReport = now;
+#if !UNIT_IS_FLAG
+    // With a flag unit running: where the flag is, and where this unit is relative to it.
+    if (millis() - otherSeenMs < 2000 && otherSeenMs && otherPkt.x_cm != INT16_MIN) {
+      Serial.printf("# flag is %.1f ft along the wall", otherPkt.x_cm / 30.48);
+      if (have) Serial.printf("; rider is %+.1f ft along from the flag and %.1f ft out", (x - otherPkt.x_cm) / 30.48, y / 30.48);
+      Serial.println();
+    }
+#endif
   }
+  pollSerial();
+}
+
+static void pollSerial() {
 
   static String in;
   while (Serial.available()) {
