@@ -1,0 +1,25 @@
+partdown 3
+part "Board tray" {
+  material "Tough resin" (density: 1180 kg/m3)
+  color "#e8b48a"
+  made by print(process: "SLA")
+  or made by print(walls: 3, infill: 100), material "PETG"
+
+  // why: an unbroken sheet keeps the solder points of both boards off the soft battery
+  param plate_t = 0.6 mm in 0.5..0.6 mm "Sheet thickness"
+  sketch plate_plan on xy { outline = rect(37.3 mm, 25 mm, corner: 1.5 mm) }
+  plate = extrude(plate_plan, plate_t)
+  // why: the XIAO rests on its two ends, clear of the solder joints along its sides and its battery pads
+  sketch xiao_plan on plate.top { rails = rect(14 mm, 1.8 mm, center: [9.65 mm, 11.2 mm]) + rect(14 mm, 1.8 mm, center: [9.65 mm, -7.4 mm]) }
+  xiao_rails = extrude(xiao_plan, 0.5 mm)
+  // why: takes the push of the USB plug
+  sketch stop_plan on plate.top { stop = rect(14 mm, 1 mm, center: [9.65 mm, -9.1 mm]) }
+  stop = extrude(stop_plan, 1.6 mm)
+  // why: the radio board rests on its two long edges, clear of the small parts and pin stubs on its back
+  sketch uwb_plan on plate.top { rails = rect(1 mm, 20 mm, center: [-17.6 mm, 1 mm]) + rect(1 mm, 20 mm, center: [-1.6 mm, 1 mm]) }
+  uwb_rails = extrude(uwb_plan, 1 mm)
+  // why: a ridge between the two boards
+  sketch ridge_plan on plate.top { ridge = rect(0.8 mm, 14 mm, center: [-0.2 mm, 2 mm]) }
+  ridge = extrude(ridge_plan, 1.8 mm)
+  frame base = place(plate.bottom, at: [0, 0])
+}
