@@ -1,5 +1,7 @@
 # One-piece finger remote, v4: slimmer back, real UWB board (2027-01-01)
 
+**LOCKED (2027-01-01): this is the version Jack is printing.** Do not change it; the next changes go in a new folder.
+
 The same layout as `../one-piece-remote-v3/`, with 1.4 mm taken out of the back and the UWB board drawn to its real size.
 
 - Live, editable model: https://claude.ai/artifact/5SBRHP3pPA9xcKujSZBFur
