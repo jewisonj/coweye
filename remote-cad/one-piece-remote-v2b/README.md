@@ -1,5 +1,7 @@
 # One-piece finger remote, v2b: bought square buttons (2027-01-01)
 
+**Printed and tried on 2027-01-01:** the 22 mm ring fits well; the printed caps for the back switches did not work well. Superseded by `../one-piece-remote-v3/`.
+
 The same remote as `../one-piece-remote-v2/` (frozen, being printed), but with the two bought 18 x 18 x 6 mm stick-on buttons from proto 1B in place of the 12 mm switches, printed caps and button cover.
 
 - Live, editable model: https://claude.ai/artifact/PYB3UnmCvYaHon1MA87qBe
@@ -21,4 +23,4 @@ The same remote as `../one-piece-remote-v2/` (frozen, being printed), but with t
 - Simulated only, with assumed tough-resin figures (1500 MPa stiffness, 35 MPa strength): about 11 N opens the ring 2 mm with a margin of about 3, the same as v2. Repeated use is not tested.
 - Measure the buttons first: the pockets are 18.3 mm, for the 18 mm in the listing. The cable's place (middle of one side, about 1.6 mm up) and thickness (2.6 mm) are guesses.
 - The open points in the v2 README apply here too: ring size, charging current for the small cell, antenna range, no seals, firmware not written.
-- Not printed or fit-checked. Have someone qualified check the design before it is used.
+- Have someone qualified check the design before it is used.

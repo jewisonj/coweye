@@ -1,0 +1,19 @@
+partdown 3
+part "UWB radio, space reserved" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2a6b4f"
+  bought
+  designation "REYAX RYUW122_Lite, header pins left off"
+
+  // rough: the small board's size is a guess until one is measured; the module on it is 13 x 16.7 mm from its datasheet
+  param board_l = 26 mm in 18..27 mm "Board length, a guess"
+  param board_w = 18 mm in 13..18 mm "Board width, a guess"
+  sketch board_plan on xy { outline = rect(board_w, board_l, corner: 1 mm) }
+  board = extrude(board_plan, 1.2 mm)
+  // The module, antenna end flush with the end of the board
+  sketch module_plan on board.top { outline = rect(13 mm, 16.7 mm, center: [0 mm, 8.35 mm - board_l / 2]) }
+  module = extrude(module_plan, 0.8 mm)
+  sketch can_plan on module.top { outline = rect(11.6 mm, 10.4 mm, center: [0 mm, 10.8 mm - board_l / 2]) }
+  can = extrude(can_plan, 1.4 mm)
+  frame base = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

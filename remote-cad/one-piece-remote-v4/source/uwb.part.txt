@@ -1,0 +1,22 @@
+partdown 3
+part "UWB radio RYUW122_Lite" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2a6b4f"
+  bought
+  designation "REYAX RYUW122_Lite, header pins snipped off at the plastic"
+
+  // Sizes from the maker's 3D model: 17 x 25 mm board, with the antenna 5.2 mm past its end
+  sketch board_plan on xy { outline = rect(17 mm, 25 mm, center: [0 mm, 2.6 mm]) }
+  board = extrude(board_plan, 1 mm)
+  sketch module_plan on board.top { outline = rect(13 mm, 11.5 mm, center: [0.6 mm, -4.15 mm]) + rect(11.4 mm, 5.3 mm, center: [0.6 mm, -12.45 mm]) }
+  module = extrude(module_plan, 0.8 mm)
+  sketch can_plan on module.top { outline = rect(11.5 mm, 10.4 mm, center: [0.6 mm, -4.3 mm]) }
+  can = extrude(can_plan, 1.4 mm)
+  // The antenna chip at the very end
+  sketch chip_plan on module.top { outline = rect(6 mm, 5 mm, center: [3 mm, -12.5 mm]) }
+  chip = extrude(chip_plan, 0.5 mm)
+  // The plastic bar of the pin header
+  sketch header_plan on board.top { outline = rect(14 mm, 2.5 mm, center: [0.1 mm, 12.5 mm]) }
+  header = extrude(header_plan, 2.5 mm)
+  frame base = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

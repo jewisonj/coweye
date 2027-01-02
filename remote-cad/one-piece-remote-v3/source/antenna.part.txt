@@ -1,0 +1,12 @@
+partdown 3
+part "Stick-on antenna" {
+  material "Polyimide" (density: 1420 kg/m3)
+  color "#c9a227"
+  bought
+  designation "2.4 GHz FPC antenna, 40 x 20 mm, U.FL lead"
+
+  // rough: the real strip is 40 mm long; it is drawn at the 36 mm that lies flat, and the last 2 mm at each end curls up the end walls
+  sketch plan on xy { strip = rect(36 mm, 20 mm, corner: 1 mm) }
+  strip = extrude(plan, 0.2 mm)
+  frame base = place(strip.bottom, at: [0, 0])
+}
