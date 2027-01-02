@@ -1,6 +1,6 @@
 // CowEye radio ranging test: WALL unit.
 // Two of these go on the wall. Each one answers the rider unit's distance requests.
-// Plugged into a PC, a wall unit also prints the rider's results (they arrive over ESP-NOW),
+// Plugged into a PC, a wall unit also prints the rider's and the flag unit's results (they arrive over ESP-NOW),
 // so the laptop can sit at the wall while the rider unit is out in the arena.
 //
 // Board: ESP32-S3 DevKitC-1 ("ESP32S3 Dev Module") or a XIAO ESP32-C3 / S3. Core esp32 3.3.x.
@@ -19,8 +19,8 @@
 #endif
 
 static uint32_t answers = 0, lastAnswerMs = 0;
-static volatile bool pktReady = false;
-static UwbPkt pkt;
+static volatile bool pktReady[2] = {false, false};   // [0] rider, [1] flag
+static UwbPkt pkt[2];
 static bool showData = true;
 
 static void led(uint8_t r, uint8_t g, uint8_t b) {
@@ -37,8 +37,9 @@ static void onReceive(const esp_now_recv_info_t *info, const uint8_t *data, int 
   UwbPkt p;
   memcpy(&p, data, sizeof(p));
   if (p.magic != UWB_PKT_MAGIC) return;
-  pkt = p;
-  pktReady = true;
+  int u = p.unit == UWB_UNIT_FLAG ? 1 : 0;
+  pkt[u] = p;
+  pktReady[u] = true;
 }
 
 static void arm() { UwbSerial.print("AT+TAG_SEND=1,W\r\n"); }   // load the 1-byte answer for the next request
@@ -62,7 +63,8 @@ void setup() {
   else Serial.println("!! ESP-NOW did not start. Distances still work; rider results will not show here.");
 
   Serial.println(ok ? "Ready. Waiting for the rider unit." : "NOT ready.");
-  Serial.println("Rider results print below as: D,ms,d1_ft,d2_ft,x_ft,y_ft,rate1,rate2   (type q to hide or show them)");
+  Serial.println("Results print below as: D,ms,d1_ft,d2_ft,x_ft,y_ft,rate1,rate2   (type q to hide or show them)");
+  Serial.println("Lines starting D are the rider unit. Lines starting F are the flag unit.");
   if (ok) led(0, 8, 0); else led(30, 0, 0);     // green = ready, red = module not answering
 }
 
@@ -82,10 +84,11 @@ void loop() {
   static uint32_t lastRearm = 0;
   if (millis() - lastAnswerMs > 1000 && millis() - lastRearm > 1000) { lastRearm = millis(); arm(); }
 
-  if (pktReady) {
-    UwbPkt p = pkt; pktReady = false;
+  for (int u = 0; u < 2; u++) {
+    if (!pktReady[u]) continue;
+    UwbPkt p = pkt[u]; pktReady[u] = false;
     if (showData) {
-      Serial.printf("D,%lu,", (unsigned long)p.ms);
+      Serial.printf("%c,%lu,", u ? 'F' : 'D', (unsigned long)p.ms);
       if (p.d1_cm >= 0) Serial.printf("%.2f,", p.d1_cm / 30.48); else Serial.print(",");
       if (p.d2_cm >= 0) Serial.printf("%.2f,", p.d2_cm / 30.48); else Serial.print(",");
       if (p.x_cm != INT16_MIN) Serial.printf("%.2f,%.2f,", p.x_cm / 30.48, p.y_cm / 30.48); else Serial.print(",,");
